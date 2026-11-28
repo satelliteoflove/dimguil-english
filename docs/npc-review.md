@@ -177,7 +177,13 @@ NPC_MES5 (Zaril, Fritillaria, Gaura)
 - ~~NPC_MES3 82: "Whose side are you on?" or "Don't encourage him!"~~ Settled
   2026-11-28 (voice-fontana-1): "Hey, don't you start on me too." 追い討ち is a second blow,
   and he's the one just told he's unfit to lead (Chris).
-- Marguda and Arabik (NPC_MES4 12): a name easter egg; source unknown.
+- Marguda and Arabik (NPC_MES4 12): a name easter egg. Found 2026-11-28: マルグダ and
+  アラビク are Princess Margda and Prince Alavik of Llylgamyn, from Wizardry II: The Knight
+  of Diamonds (Margda is the elder sister; Alavik vanished underground with Davalpus and the
+  Staff of Gnilda, and Margda rebuilt the kingdom). Bergamot greets a party with members
+  of those names as the royal pair, politely (さん, ですが), having heard they'd gone
+  missing. Sources: wizardry.wiki.gg "Alavik"; Japanese Wikipedia's character list
+  (via Weblio). The English should likely use Sir-Tech's spellings, Margda and Alavik.
 - Bergamot's ジジイ: "old coot" or "old geezer"?
 - Fritillaria's ザリルさん: plain "Zaril", or "Mister Zaril" in his lines only?
 

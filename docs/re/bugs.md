@@ -1222,8 +1222,10 @@ None is fixed; each needs Chris's call.
   `addiu v1, 8` at 0x800d8874 / 0x800d8888, `slti 7` / `addiu 7` at 0x800d88f4 /
   0x800d8908, `slti 10` / `addiu 10` at 0x800d8d80 / 0x800d8d94.
   1. Make the three loads `lbu` (one word each), as Lychee's fix did.
-  2. Put the names in Latin: MARGUDA (7 letters + ff 40 = 9 bytes) and ARABIK (8 bytes),
-     with each loop's two length words raised to match. DIMGUIL keeps its bytes.
+  2. Put the names in Latin. They're Princess Margda and Prince Alavik of Wizardry II
+     (npc-review.md), so Sir-Tech's spellings: MARGDA (6 letters + ff 40 = 8 bytes, the
+     same length as now) and ALAVIK (8 bytes; that loop's two length words go 7 to 8).
+     DIMGUIL keeps its bytes.
   3. Letter case: the rude-name list matched ALL CAPS and Capitalized by holding both
      spellings; these have one slot each. Either keep ALL CAPS only (the change above,
      nothing else), or fold case with a short hook in each loop (a name byte in a-z,
@@ -1238,9 +1240,8 @@ None is fixed; each needs Chris's call.
      the Decipher table finished (1 in 5), so it's tested by setting those in RAM.
   6. Build, read the whole log, run a suite round on that disc (asm/ changed), then
      publish_test.sh; log it in bugs.md, engine-notes and writeup-notes.
-  The English lines already name them (4:12, 4:14, 4:21); nothing to retranslate. Who
-  Marguda and Arabik are is unknown: the names appear nowhere else in the game's text, and
-  a web search found nothing.
+  4:12's English says "Marguda and Arabik"; it would change to Margda and Alavik, a
+  translation edit for Chris to approve.
 - **Cresson's "frightening person" topic (4:111-113) can't come up**: it needs the
   WAREHOUSE word typed in Area X (story_flags bit 6), but the test runs only for parties
   that haven't entered Area X yet (0x800d788c-0x800d78ec).
