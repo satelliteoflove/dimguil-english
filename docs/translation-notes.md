@@ -1035,6 +1035,8 @@ lift heavy gear (持てません); the English already said so, and an echo of 3
 just a girl") was dropped as unsupported (Chris). いいですよ is "Of course." again (3:145),
 3:146 follows Rosea's identical 2:136, and やっぱりダメでした is the full sentence "It didn't
 work after all." (3:149).
+Part 3 (voice-cephala-3): 3:259's pause sits on the same page as "Apparently I was
+born with strong magic.", as in the Japanese (Chris). The other three stay.
 
 The "news" Talk topic (topic-news, 2026-11-09). The bottom-bar line 何か新しい情報はないかと
 尋ねてみた was "We asked if they had any news." 情報 is "information", wider than news, and
