@@ -1056,6 +1056,10 @@ what makes it exciting, after all." (Chris), where "there's no thrill in it" lef
 hanging. 参りましたね is "Oh, man." (3:160), not an old lady's "Oh, dear". 3:197 is two
 plain sentences, a hurt kid's mutter rather than a relative clause; 3:111, 3:155 and
 3:201 are rewrapped.
+Part 3 (voice-fontana-3): 剣ぐらいしか取り柄がない is a modest "The sword's about the only
+thing I'm good at." (3:237), since "A sword is about all I'm good for" can read as being
+useful only as a weapon. The rest stays; "Fontana" is only ever explained by his own
+secondhand 3:221, and nothing else in the game names Zaril's homeland.
 
 The "news" Talk topic (topic-news, 2026-11-09). The bottom-bar line 何か新しい情報はないかと
 尋ねてみた was "We asked if they had any news." 情報 is "information", wider than news, and
