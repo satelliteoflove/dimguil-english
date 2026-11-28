@@ -482,8 +482,11 @@ What: 150 you meet Zaril's party; they flee in terror into the dark; huge footst
 you see them twisted together into one; they come at you as a huge fiend. 194 the same
 with an unnamed party (if you never met Zaril's). 151 the fiend's bones knit back
 together; 152 bones creak, "It's him!" (やつだ, "that one", not necessarily a person).
-Afterward Zaril's party reappears, alive (NPC5 118-121: Gaura groans, Zaril yells,
-Fritillaria cries for help, "a party suddenly appeared"; Enc. "Zaril party rescue").
+NPC5 118-121 come first, not afterward: stepping onto the square runs talk handler 28
+(Gaura groans, Zaril yells, Fritillaria cries for help, "A party suddenly appeared before
+us."), and only when it ends does EV 150 (or 194) play and the fight start; story_flags
+0x1000 is set after the fight (MAZE square_arrive case 0x69, read 2026-11-28). The
+Encyclopedia's "Zaril party rescue" label doesn't match that order.
 Zaril walks out on Fontana's party earlier, in Area A B2 at x6y11 (NPC3 75-89;
 Walkthrough), and the NPC parties trade members after it (see "Zaril's party").
 Links: Catalog 12:27 (a chimera warrior made by heretics with three adventurers trapped

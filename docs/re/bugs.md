@@ -1187,6 +1187,37 @@ The table is plain data: MCARD 0x800a8988 + 200 x block (file offset 0x7988), ha
 ops; the bar operand is the second halfword of a block, each say operand follows its
 opcode 2. The handler copies it to the stack (sp+0x3d8) each frame.
 
+### 2.11 Found by the "when it plays" check (2026-11-28): not decided, nothing changed
+
+Three agents checked the review tool's notes for the 377 lines not yet reviewed against
+the code (results in `docs/re/whenplays/`). These came up along the way. Unless marked
+confirmed, each is one agent's code read, not yet re-read or tried in the emulator.
+None is fixed; each needs Chris's call.
+
+- **Zaril's 3:36-38 never play** (confirmed, FUN_800d3fd4). The picker sets 36 (fine
+  equipment), 37 (a high kill count) or 38 ("comrade"), then falls through and always
+  overwrites talk_str_a with 3:33-35. The one early return needs a Ninja count that is
+  always 0: `(class_sex & 0x80) == 0xc`, the slip from 1.17 (engine-notes line 872).
+- **Zaril's own party never greets with 5:20-25**: greet_zaril uses only 5:0-2 for him.
+- **Cresson's and Bergamot's name checks (4:12, 4:14, and so 4:21) can't match**: signed
+  loads (lb at 0x800d8d64, 0x800d8858, 0x800d88d8) against unsigned name bytes, the
+  fault in 2.9; DIMGUIL's compare includes the 0xff end marker.
+- **Cresson's "frightening person" topic (4:111-113) can't come up**: it needs the
+  WAREHOUSE word typed in Area X (story_flags bit 6), but the test runs only for parties
+  that haven't entered Area X yet (0x800d788c-0x800d78ec).
+- **Guy's 1:15 shows Lilia's face with Artemisia's name**: at Guy's stage 3 the second
+  greeter can be Lilia (portrait 12), and the line is a copy of Artemisia's "Hello."
+  (2:10, 3:40) with her name tag. Translation could give it Lilia's tag.
+- **Zaril's 5:5 goodbye is keyed on Gaura**: "Big Dracon: See ya." plays when nobody has
+  met Gaura, even right after Zaril greeted the party by name.
+- **The scholars' 4:121-125 sit under "We asked about other parties."** though Cleo talks
+  about their own party, the kind of misplacement 2.10 fixed for Zaril.
+- **Smaller**: the scholars still offer healing after the control-room battle (Bergamot's
+  Kadorto 4:74 plays only then); a never-seen party gets Cleo's named 4:0; the stage-2
+  farewell picks named or unnamed Cresson by whether you've met Cleo.
+- **Doc correction**: C-talk.md says Fontana's party uses Cephala at stage 3 only; the
+  greeting code uses her 50/50 with Artemisia at stages 1-2 and always at stage 3.
+
 ## Group 3: fixes that would change how the game plays
 
 ### 3.1 A wipe destroys only one character's items

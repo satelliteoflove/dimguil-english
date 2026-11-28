@@ -1,0 +1,1150 @@
+[
+ {
+  "ref": "4:0",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Greeting on the party's first visit to the archive: nobody in the party has been seen by the scholars before (unless the one-time 'maze has changed' greeting is due, which comes first). Quirk: a never-seen party gets this Cleo line even after the control-room battle (Cleo and Bergamot gone).",
+  "evidence": "greet_cresson 0x800d8210 block 2 (no member has talk_flags 8; sets it)"
+ },
+ {
+  "ref": "4:1",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Greeting on a return visit before the control-room battle when nobody in the party has been introduced to all three scholars yet (Cleo unnamed, 'Robed elf').",
+  "evidence": "greet_cresson 0x800d8210 block 3"
+ },
+ {
+  "ref": "4:2",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Cleo's hello on a return visit before the control-room battle, once someone in the party has been introduced to all three scholars. She picks 4:2, 4:4 or 4:56 at random; 1 time in 3 she speaks alone, otherwise Bergamot or Cresson adds a line after hers (4:9-21, 4:134).",
+  "evidence": "greet_cleo_line 0x800d9a68 (talk_str_b 2/4/0x38); greet_cresson 0x800d8210 blocks 4/5"
+ },
+ {
+  "ref": "4:3",
+  "note": "Greetings and farewells",
+  "verdict": "incomplete",
+  "actual": "Never plays. Cleo's greeting picks only 4:2, 4:4 or 4:56; nothing stores 3. The unnamed greeting the game uses is 4:1.",
+  "evidence": "greet_cleo_line 0x800d9a68 stores only 0x38/2/4"
+ },
+ {
+  "ref": "4:4",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Cleo's hello on a return visit before the control-room battle, once someone in the party has been introduced to all three scholars. She picks 4:2, 4:4 or 4:56 at random; 1 time in 3 she speaks alone, otherwise Bergamot or Cresson adds a line after hers (4:9-21, 4:134).",
+  "evidence": "greet_cleo_line 0x800d9a68 (talk_str_b 2/4/0x38); greet_cresson 0x800d8210 blocks 4/5"
+ },
+ {
+  "ref": "4:5",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Farewell (Leave) before the control-room battle when nobody in the party has been introduced to Cleo (unnamed 'Robed elf').",
+  "evidence": "talk_cresson 0x800d65c8 state 0x5a, talk_str_b 5"
+ },
+ {
+  "ref": "4:6",
+  "note": "Greetings and farewells",
+  "verdict": "incomplete",
+  "actual": "Never plays. The farewell code uses only 4:5, 4:7 (before the battle) and 4:154/4:155 (after it). By wording, 4:6/4:7 and 4:5/4:8 look like unnamed/named pairs, but the code pairs 4:5 with 4:7.",
+  "evidence": "talk_cresson 0x800d65c8 state 0x5a stores only 5, 7, 0x9a, 0x9b"
+ },
+ {
+  "ref": "4:7",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Farewell (Leave) before the control-room battle when someone in the party has been introduced to Cleo.",
+  "evidence": "talk_cresson 0x800d65c8 state 0x5a, talk_str_b 7"
+ },
+ {
+  "ref": "4:8",
+  "note": "Greetings and farewells",
+  "verdict": "incomplete",
+  "actual": "Never plays. The farewell code uses only 4:5, 4:7 (before the battle) and 4:154/4:155 (after it). By wording, 4:6/4:7 and 4:5/4:8 look like unnamed/named pairs, but the code pairs 4:5 with 4:7.",
+  "evidence": "talk_cresson 0x800d65c8 state 0x5a stores only 5, 7, 0x9a, 0x9b"
+ },
+ {
+  "ref": "4:9",
+  "note": "Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Bergamot's line right after Cleo's greeting hello (4:2/4:4/4:56; Bergamot is picked as the second speaker 1 time in 3), when every member of the party is 50 or older.",
+  "evidence": "greet_bergamot_line 0x800d85e8, talk_str_a 9"
+ },
+ {
+  "ref": "4:10",
+  "note": "Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Bergamot's line right after Cleo's greeting hello (4:2/4:4/4:56; Bergamot is picked as the second speaker 1 time in 3), when someone in the party is under 50 and someone knows every spell in all four schools.",
+  "evidence": "greet_bergamot_line 0x800d85e8, talk_str_a 10"
+ },
+ {
+  "ref": "4:11",
+  "note": "Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Bergamot's line right after Cleo's greeting hello (4:2/4:4/4:56; Bergamot is picked as the second speaker 1 time in 3), when someone is under 50, nobody knows every spell, and the Decipher table is still entirely blank (nothing guessed yet). So it's his usual line until you start using camp Decipher.",
+  "evidence": "greet_bergamot_line 0x800d85e8, talk_str_a 0xb"
+ },
+ {
+  "ref": "4:12",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Never plays. Written for a party with members named Marguda (マルグダ) and Arabik (アラビク), but the name check loads the stored names signed (lb), so kana bytes of 0x80 and up never match (the same fault as bugs.md 2.9's name checks). Code read; not in bugs.md yet.",
+  "evidence": "greet_bergamot_line 0x800d85e8: lb at 0x800d8858/0x800d88d8 vs lbu name; talk_str_a 0xc"
+ },
+ {
+  "ref": "4:13",
+  "note": "Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Bergamot's line right after Cleo's greeting hello (4:2/4:4/4:56; Bergamot is picked as the second speaker 1 time in 3), naming one member with one exact profile: a level-5, 18-year-old female Elf Priest with STR 5, IQ 18, PIE 18, VIT 5, AGI 5, LUK 18 (also needs nobody knowing every spell and the Decipher table started). STR/VIT/AGI 5 are below an Elf's starting values, so it may be next to impossible in normal play.",
+  "evidence": "greet_bergamot_line 0x800d85e8 stat test 0x800d8918-0x800d89d0, talk_str_a 0xd"
+ },
+ {
+  "ref": "4:14",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Never plays. Written for a party with a member named DIMGUIL, but the check compares 10 bytes including the name's end marker 0xff, with the list loaded signed (lb), so it never matches. Code read; not in bugs.md yet.",
+  "evidence": "greet_cresson_line 0x800d8c98: lb at 0x800d8d64 vs lbu name; talk_str_a 0xe"
+ },
+ {
+  "ref": "4:15",
+  "note": "Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Cresson's line right after Cleo's greeting hello (4:2/4:4/4:56; Cresson is picked as the second speaker 1 time in 3), when some member has max HP over 9,999.",
+  "evidence": "greet_cresson_line 0x800d8c98, talk_str_a 0xf"
+ },
+ {
+  "ref": "4:16",
+  "note": "Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Cresson's line right after Cleo's greeting hello (4:2/4:4/4:56; Cresson is picked as the second speaker 1 time in 3), when every member is level 100 or higher (and nobody has max HP over 9,999).",
+  "evidence": "greet_cresson_line 0x800d8c98, talk_str_a 0x10"
+ },
+ {
+  "ref": "4:17",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Never plays. Cresson's greeting code picks only 4:14-16, 4:18-21 (and 4:152); nothing stores 0x11.",
+  "evidence": "greet_cresson_line 0x800d8c98 (disassembly 0x800d8e64-0x800d9010)"
+ },
+ {
+  "ref": "4:18",
+  "note": "Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Cresson's line right after Cleo's greeting hello (4:2/4:4/4:56; Cresson is picked as the second speaker 1 time in 3), his usual one (someone under level 100, nobody over 9,999 max HP). In the patch, only when the party has no women (the original used it for every party).",
+  "evidence": "greet_cresson_line talk_str_a 0x12; asm/bugfix_cresson_greeting.asm, bugs.md 2.4"
+ },
+ {
+  "ref": "4:19",
+  "note": "Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Cresson's line right after Cleo's greeting hello (4:2/4:4/4:56; Cresson is picked as the second speaker 1 time in 3), the usual one when every member of the party is female. Never played in the original; the patch reopens it.",
+  "evidence": "greet_cresson_line talk_str_a 0x13 (patched s0/s1); bugs.md 2.4"
+ },
+ {
+  "ref": "4:20",
+  "note": "Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Cresson's line right after Cleo's greeting hello (4:2/4:4/4:56; Cresson is picked as the second speaker 1 time in 3), the usual one when the party has both men and women. Never played in the original; the patch reopens it.",
+  "evidence": "greet_cresson_line talk_str_a 0x14 (patched); bugs.md 2.4"
+ },
+ {
+  "ref": "4:21",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Never plays. Its only working route is the DIMGUIL branch (1 in 5, with max HP over 9,999, everyone level 100+ and every Decipher entry filled in), and the DIMGUIL name check can never match (see 4:14). Its other route needs a flag (t6) that's never set.",
+  "evidence": "greet_cresson_line 0x800d8e64 (rand_upto(4) case 4) and 0x800d8fe0"
+ },
+ {
+  "ref": "4:22",
+  "note": "Cleo after the maze changes",
+  "verdict": "right",
+  "actual": "One-time greeting (once per game) on the first archive visit after the maze has changed (the metal walls), before the control-room battle, when nobody in the party has been introduced to all three; Cleo unnamed ('Robed elf').",
+  "evidence": "greet_cresson 0x800d8210 block 0 (sets oneshot_flags bit 4)"
+ },
+ {
+  "ref": "4:23",
+  "note": "Cleo after the maze changes",
+  "verdict": "right",
+  "actual": "The same one-time greeting after the maze has changed, when someone in the party has been introduced to all three; Cleo named.",
+  "evidence": "greet_cresson 0x800d8210 block 1"
+ },
+ {
+  "ref": "4:24",
+  "note": "Cresson's epilogue",
+  "verdict": "right",
+  "actual": "Cresson alone at the archive, on the first visit after the control-room battle (Cleo and Bergamot gone), for a party none of whose members has heard it; then his menu. In the original, a party that hit 100% on Cresson's glyph check never heard it; the patch fixes that.",
+  "evidence": "handler 22 0x800d902c (npc_flags bit 2, marks[0] bit 1); bugs.md 1.7"
+ },
+ {
+  "ref": "4:25",
+  "note": "Cresson's epilogue",
+  "verdict": "right",
+  "actual": "Cresson alone at the archive, on the first visit after the control-room battle (Cleo and Bergamot gone), for a party none of whose members has heard it; then his menu. In the original, a party that hit 100% on Cresson's glyph check never heard it; the patch fixes that.",
+  "evidence": "handler 22 0x800d902c (npc_flags bit 2, marks[0] bit 1); bugs.md 1.7"
+ },
+ {
+  "ref": "4:26",
+  "note": "Cresson's epilogue",
+  "verdict": "right",
+  "actual": "Cresson alone at the archive, on the first visit after the control-room battle (Cleo and Bergamot gone), for a party none of whose members has heard it; then his menu. In the original, a party that hit 100% on Cresson's glyph check never heard it; the patch fixes that.",
+  "evidence": "handler 22 0x800d902c (npc_flags bit 2, marks[0] bit 1); bugs.md 1.7"
+ },
+ {
+  "ref": "4:27",
+  "note": "Cresson's epilogue",
+  "verdict": "right",
+  "actual": "Cresson alone at the archive, on the first visit after the control-room battle (Cleo and Bergamot gone), for a party none of whose members has heard it; then his menu. In the original, a party that hit 100% on Cresson's glyph check never heard it; the patch fixes that.",
+  "evidence": "handler 22 0x800d902c (npc_flags bit 2, marks[0] bit 1); bugs.md 1.7"
+ },
+ {
+  "ref": "4:28",
+  "note": "Cresson's epilogue",
+  "verdict": "right",
+  "actual": "Cresson alone at the archive, on the first visit after the control-room battle (Cleo and Bergamot gone), for a party none of whose members has heard it; then his menu. In the original, a party that hit 100% on Cresson's glyph check never heard it; the patch fixes that.",
+  "evidence": "handler 22 0x800d902c (npc_flags bit 2, marks[0] bit 1); bugs.md 1.7"
+ },
+ {
+  "ref": "4:29",
+  "note": "Cresson's epilogue",
+  "verdict": "right",
+  "actual": "Cresson alone at the archive, on the first visit after the control-room battle (Cleo and Bergamot gone), for a party none of whose members has heard it; then his menu. In the original, a party that hit 100% on Cresson's glyph check never heard it; the patch fixes that.",
+  "evidence": "handler 22 0x800d902c (npc_flags bit 2, marks[0] bit 1); bugs.md 1.7"
+ },
+ {
+  "ref": "4:30",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "One-time scene at the pedestal of 26 glyph tablets in Area X (E11 N12), when someone in the party has been introduced to Cleo (names shown).",
+  "evidence": "handler 23 0x800d9334 block 0; npc_flags bit 14"
+ },
+ {
+  "ref": "4:31",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "One-time scene at the pedestal of 26 glyph tablets in Area X (E11 N12), when someone in the party has been introduced to Cleo (names shown).",
+  "evidence": "handler 23 0x800d9334 block 0; npc_flags bit 14"
+ },
+ {
+  "ref": "4:32",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "One-time scene at the pedestal of 26 glyph tablets in Area X (E11 N12), when someone in the party has been introduced to Cleo (names shown).",
+  "evidence": "handler 23 0x800d9334 block 0; npc_flags bit 14"
+ },
+ {
+  "ref": "4:33",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "One-time scene at the pedestal of 26 glyph tablets in Area X (E11 N12), when someone in the party has been introduced to Cleo (names shown).",
+  "evidence": "handler 23 0x800d9334 block 0; npc_flags bit 14"
+ },
+ {
+  "ref": "4:34",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "One-time scene at the pedestal of 26 glyph tablets in Area X (E11 N12), when someone in the party has been introduced to Cleo (names shown).",
+  "evidence": "handler 23 0x800d9334 block 0; npc_flags bit 14"
+ },
+ {
+  "ref": "4:35",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "One-time scene at the pedestal of 26 glyph tablets in Area X (E11 N12), when someone in the party has been introduced to Cleo (names shown).",
+  "evidence": "handler 23 0x800d9334 block 0; npc_flags bit 14"
+ },
+ {
+  "ref": "4:36",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "The same one-time Area X tablet scene when nobody in the party has been introduced to Cleo (unnamed: Robed elf, Robed man, Old man).",
+  "evidence": "handler 23 0x800d9334 block 1"
+ },
+ {
+  "ref": "4:37",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "The same one-time Area X tablet scene when nobody in the party has been introduced to Cleo (unnamed: Robed elf, Robed man, Old man).",
+  "evidence": "handler 23 0x800d9334 block 1"
+ },
+ {
+  "ref": "4:38",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "The same one-time Area X tablet scene when nobody in the party has been introduced to Cleo (unnamed: Robed elf, Robed man, Old man).",
+  "evidence": "handler 23 0x800d9334 block 1"
+ },
+ {
+  "ref": "4:39",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "The same one-time Area X tablet scene when nobody in the party has been introduced to Cleo (unnamed: Robed elf, Robed man, Old man).",
+  "evidence": "handler 23 0x800d9334 block 1"
+ },
+ {
+  "ref": "4:40",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "The same one-time Area X tablet scene when nobody in the party has been introduced to Cleo (unnamed: Robed elf, Robed man, Old man).",
+  "evidence": "handler 23 0x800d9334 block 1"
+ },
+ {
+  "ref": "4:41",
+  "note": "The tablet at the central computer",
+  "verdict": "right",
+  "actual": "The same one-time Area X tablet scene when nobody in the party has been introduced to Cleo (unnamed: Robed elf, Robed man, Old man).",
+  "evidence": "handler 23 0x800d9334 block 1"
+ },
+ {
+  "ref": "4:42",
+  "note": "Cleo after the maze changes",
+  "verdict": "incomplete",
+  "actual": "A one-time meeting with Cleo alone at a fixed spot in Area E B2F (E12 N14), before the control room; she excuses herself to go report to the King. Named because someone in the party has met Cleo. It's a separate encounter, not the archive greeting after the maze change.",
+  "evidence": "handler 24 0x800d9558 talk_str_b 0x2a; A-maze fixed meeting 0x18"
+ },
+ {
+  "ref": "4:43",
+  "note": "Cleo after the maze changes",
+  "verdict": "incomplete",
+  "actual": "The same one-time meeting with Cleo in Area E B2F (E12 N14), when nobody in the party has met Cleo (unnamed 'Robed elf'). A separate encounter, not the archive greeting after the maze change.",
+  "evidence": "handler 24 0x800d9558 talk_str_b 0x2b"
+ },
+ {
+  "ref": "4:45",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:46",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:47",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:48",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:49",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:50",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:51",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:52",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:53",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:54",
+  "note": "The control room",
+  "verdict": "right",
+  "actual": "The control room in Area E B4F: Cleo and Bergamot reveal themselves, then the battle. Plays when someone in the party has been introduced to Cleo.",
+  "evidence": "handler 25 0x800d97e4 block 1"
+ },
+ {
+  "ref": "4:55",
+  "note": "The control room",
+  "verdict": "incomplete",
+  "actual": "The control room in Area E B4F for a party nobody in which has met Cleo: this narration plays on its own instead of the reveal (4:45-54), then the battle starts. It doesn't follow the reveal.",
+  "evidence": "handler 25 0x800d97e4 block 0"
+ },
+ {
+  "ref": "4:56",
+  "note": "Introductions",
+  "verdict": "wrong",
+  "actual": "Not an introduction: it's one of Cleo's three greeting hellos (with 4:2 and 4:4), on a return visit before the control-room battle, once someone in the party has been introduced to all three scholars, picked at random. Bergamot or Cresson may add a line after it.",
+  "evidence": "greet_cleo_line 0x800d9a68 talk_str_b 0x38; greet_cresson 0x800d8210 blocks 4/5"
+ },
+ {
+  "ref": "4:57",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Talk, before the control-room battle, when nobody in the party has met any of the three: the full introductions (Cleo, Bergamot, Cresson).",
+  "evidence": "talk_cresson 0x800d65c8 intro block 0"
+ },
+ {
+  "ref": "4:58",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Talk, before the control-room battle, when nobody in the party has met any of the three: the full introductions (Cleo, Bergamot, Cresson).",
+  "evidence": "talk_cresson 0x800d65c8 intro block 0"
+ },
+ {
+  "ref": "4:59",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Talk, when nobody in the party has met any of the scholars: Cresson's part of the full introductions before the control-room battle, and his introduction alone after the control-room battle (Cleo and Bergamot gone).",
+  "evidence": "talk_cresson 0x800d65c8 intro blocks 0, 1"
+ },
+ {
+  "ref": "4:60",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Talk, before the control-room battle, when some members have met the scholars and some haven't (newcomers): the re-introduction.",
+  "evidence": "talk_cresson 0x800d65c8 intro block 2"
+ },
+ {
+  "ref": "4:61",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Talk, before the control-room battle, when some members have met the scholars and some haven't (newcomers): the re-introduction.",
+  "evidence": "talk_cresson 0x800d65c8 intro block 2"
+ },
+ {
+  "ref": "4:62",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Talk, before the control-room battle, when some members have met the scholars and some haven't (newcomers): the re-introduction.",
+  "evidence": "talk_cresson 0x800d65c8 intro block 2"
+ },
+ {
+  "ref": "4:63",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Talk, when some members have met the scholars and some haven't: Cresson's part of the re-introduction before the control-room battle, and alone after the control-room battle (Cleo and Bergamot gone).",
+  "evidence": "talk_cresson 0x800d65c8 intro blocks 2, 3"
+ },
+ {
+  "ref": "4:64",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Cleo's heal offer, before you pick a member. Heal offer: on Talk (everyone introduced, primer given), when a member has a status ailment or HP at 1/5 of max or less, 1 time in 4; Cleo or Bergamot 50/50. (The code doesn't check the stage, so the offer can also come after the control-room battle (Cleo and Bergamot gone).)",
+  "evidence": "talk_cresson 0x800d65c8 heal block 0"
+ },
+ {
+  "ref": "4:65",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Cleo, when the member you picked doesn't need it (full HP and no status, or full HP with only a status Madi doesn't cover); you pick again.",
+  "evidence": "talk_cresson 0x800d65c8 state 0x32, heal block 1"
+ },
+ {
+  "ref": "4:66",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Cleo casts Madi on a poisoned, paralyzed or stoned member.",
+  "evidence": "talk_cresson 0x800d65c8 heal block 2 (status & 0x64)"
+ },
+ {
+  "ref": "4:67",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Cleo casts Kadorto on a dead or ashed member, at any stage (it always works, despite her warning).",
+  "evidence": "talk_cresson 0x800d65c8 heal block 3 (status & 0x180)"
+ },
+ {
+  "ref": "4:68",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Cleo's 20% 'no healing magic left' roll after you pick a member who needs help; nothing is healed.",
+  "evidence": "talk_cresson 0x800d65c8 heal block 4"
+ },
+ {
+  "ref": "4:69",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Cleo casts Madi to restore HP for a member below max HP with no curable status.",
+  "evidence": "talk_cresson 0x800d65c8 heal block 5"
+ },
+ {
+  "ref": "4:70",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Cleo, when you cancel the member pick.",
+  "evidence": "talk_cresson 0x800d65c8 heal block 6"
+ },
+ {
+  "ref": "4:71",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Bergamot's heal offer, before you pick a member. Heal offer: on Talk (everyone introduced, primer given), when a member has a status ailment or HP at 1/5 of max or less, 1 time in 4; Cleo or Bergamot 50/50. (The code doesn't check the stage, so the offer can also come after the control-room battle (Cleo and Bergamot gone).)",
+  "evidence": "talk_cresson 0x800d65c8 heal block 7"
+ },
+ {
+  "ref": "4:72",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Bergamot, when the member you picked doesn't need it; you pick again.",
+  "evidence": "talk_cresson 0x800d65c8 heal block 8"
+ },
+ {
+  "ref": "4:73",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Bergamot casts Madi on a poisoned, paralyzed or stoned member (stoned only after the control-room battle; before it, stone gets 4:75).",
+  "evidence": "talk_cresson 0x800d65c8 heal block 9"
+ },
+ {
+  "ref": "4:74",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Bergamot casts Kadorto on a dead or ashed member; only after the control-room battle (Cleo and Bergamot gone) (before it he can't, 4:75). Always works despite his warning.",
+  "evidence": "talk_cresson 0x800d65c8 heal block 10 (npc_stage 0x400 clear)"
+ },
+ {
+  "ref": "4:75",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Bergamot's 20% 'out of magic' roll, or, before the control-room battle, a stoned, dead or ashed member.",
+  "evidence": "talk_cresson 0x800d65c8 heal block 11"
+ },
+ {
+  "ref": "4:76",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Bergamot casts Madi to restore HP for a member below max HP with no curable status.",
+  "evidence": "talk_cresson 0x800d65c8 heal block 12"
+ },
+ {
+  "ref": "4:77",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Bergamot, when you cancel the member pick.",
+  "evidence": "talk_cresson 0x800d65c8 heal block 13"
+ },
+ {
+  "ref": "4:78",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. The identify service was never coded, and it was left unused (Chris's decision, bugs.md 2.1).",
+  "evidence": "no handler stores it; bugs.md 2.1"
+ },
+ {
+  "ref": "4:79",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. The identify service was never coded, and it was left unused (Chris's decision, bugs.md 2.1).",
+  "evidence": "no handler stores it; bugs.md 2.1"
+ },
+ {
+  "ref": "4:80",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. The identify service was never coded, and it was left unused (Chris's decision, bugs.md 2.1).",
+  "evidence": "no handler stores it; bugs.md 2.1"
+ },
+ {
+  "ref": "4:81",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. The identify service was never coded, and it was left unused (Chris's decision, bugs.md 2.1).",
+  "evidence": "no handler stores it; bugs.md 2.1"
+ },
+ {
+  "ref": "4:82",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. The identify service was never coded, and it was left unused (Chris's decision, bugs.md 2.1).",
+  "evidence": "no handler stores it; bugs.md 2.1"
+ },
+ {
+  "ref": "4:83",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. The identify service was never coded, and it was left unused (Chris's decision, bugs.md 2.1).",
+  "evidence": "no handler stores it; bugs.md 2.1"
+ },
+ {
+  "ref": "4:84",
+  "note": "The glyph check",
+  "verdict": "right",
+  "actual": "On Talk, after the primer and once everyone is introduced: when no heal offer is made, a 50% roll brings up Cresson comparing your Decipher table with theirs (about 1 Talk press in 4 with nobody hurt), at any stage. This line when the match is under 100%; {ff11} is the percentage (correct letters x 100 / 26, so 0% for a blank table).",
+  "evidence": "talk_cresson 0x800d65c8 state 0x3c, decipher block 0"
+ },
+ {
+  "ref": "4:85",
+  "note": "The glyph check",
+  "verdict": "right",
+  "actual": "On Talk, after the primer and once everyone is introduced: when no heal offer is made, a 50% roll brings up Cresson comparing your Decipher table with theirs (about 1 Talk press in 4 with nobody hurt), at any stage. This line at a 100% match.",
+  "evidence": "talk_cresson 0x800d65c8 state 0x3c, decipher block 1"
+ },
+ {
+  "ref": "4:86",
+  "note": "Talk: news and told them",
+  "verdict": "wrong",
+  "actual": "Chat topic 'We asked them something personal.' (4:160), all three brushing you off. As the chat fallback before the control-room battle: about 1 chat in 20 (the 10% reroll, then 50/50 with the 'nothing new' block).",
+  "evidence": "talk_cresson 0x800d65c8 chat block 0"
+ },
+ {
+  "ref": "4:87",
+  "note": "Talk: news and told them",
+  "verdict": "wrong",
+  "actual": "Chat topic 'We asked them something personal.' (4:160), all three brushing you off. As the chat fallback before the control-room battle: about 1 chat in 20 (the 10% reroll, then 50/50 with the 'nothing new' block).",
+  "evidence": "talk_cresson 0x800d65c8 chat block 0"
+ },
+ {
+  "ref": "4:88",
+  "note": "Talk: news and told them",
+  "verdict": "wrong",
+  "actual": "Chat topic 'We asked them something personal.' (4:160). As the chat fallback before the control-room battle: about 1 chat in 20 (the 10% reroll, then 50/50 with the 'nothing new' block). Also after the control-room battle (Cleo and Bergamot gone), Cresson alone says it as half of his chats.",
+  "evidence": "talk_cresson 0x800d65c8 chat blocks 0, 1"
+ },
+ {
+  "ref": "4:89",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): their reactions to your news. Plays on the second Talk press of a visit (90%), before the control-room battle and before you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 2 (talk_count == 2)"
+ },
+ {
+  "ref": "4:90",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): their reactions to your news. Plays on the second Talk press of a visit (90%), before the control-room battle and before you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 2 (talk_count == 2)"
+ },
+ {
+  "ref": "4:91",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): their reactions to your news. Plays on the second Talk press of a visit (90%), before the control-room battle and before you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 2 (talk_count == 2)"
+ },
+ {
+  "ref": "4:92",
+  "note": "Talk: news and told them",
+  "verdict": "wrong",
+  "actual": "Chat topic 'We asked them about themselves.' (4:158): all three brush it off. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 3"
+ },
+ {
+  "ref": "4:93",
+  "note": "Talk: news and told them",
+  "verdict": "wrong",
+  "actual": "Chat topic 'We asked them about themselves.' (4:158): all three brush it off. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 3"
+ },
+ {
+  "ref": "4:94",
+  "note": "Talk: news and told them",
+  "verdict": "wrong",
+  "actual": "Chat topic 'We asked them about themselves.' (4:158): all three brush it off. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 3"
+ },
+ {
+  "ref": "4:95",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Guy (Gaillardia) and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 4"
+ },
+ {
+  "ref": "4:96",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Guy (Gaillardia) and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 4"
+ },
+ {
+  "ref": "4:97",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Guy (Gaillardia) and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 4"
+ },
+ {
+  "ref": "4:98",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Guy (Gaillardia) and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 4"
+ },
+ {
+  "ref": "4:99",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Guy (Gaillardia) and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 4"
+ },
+ {
+  "ref": "4:100",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Balbo and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 5"
+ },
+ {
+  "ref": "4:101",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Balbo and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 5"
+ },
+ {
+  "ref": "4:102",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Balbo and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 5"
+ },
+ {
+  "ref": "4:103",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Balbo and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 5"
+ },
+ {
+  "ref": "4:104",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Balbo and his party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 5"
+ },
+ {
+  "ref": "4:105",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Fontana's young party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 6"
+ },
+ {
+  "ref": "4:106",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Fontana's young party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 6"
+ },
+ {
+  "ref": "4:107",
+  "note": "",
+  "verdict": "incomplete",
+  "actual": "No note yet. Chat topic 'We asked about other parties.' (4:159), about Fontana's young party. After you first enter Area X (before the control-room battle), one of three topics picked at random (Guy's, Balbo's, Fontana's party); not in the stretch between typing LABORATORY at Area X's pedestal and first entering Area C, when Zaril's topic (4:108-110) plays instead.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 6"
+ },
+ {
+  "ref": "4:108",
+  "note": "Other parties: Guy (95-99), Balbo (100-104), Fontana (105-107), Zaril",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked about other parties.' (4:159): Zaril's new party. before the control-room battle, after LABORATORY has been typed at Area X's pedestal (opening Area B) and until you first enter Area C; nearly every chat in that stretch.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 7 (story_flags bit 5, progress_bits 0x80 clear)"
+ },
+ {
+  "ref": "4:109",
+  "note": "Other parties: Guy (95-99), Balbo (100-104), Fontana (105-107), Zaril",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked about other parties.' (4:159): Zaril's new party. before the control-room battle, after LABORATORY has been typed at Area X's pedestal (opening Area B) and until you first enter Area C; nearly every chat in that stretch.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 7 (story_flags bit 5, progress_bits 0x80 clear)"
+ },
+ {
+  "ref": "4:110",
+  "note": "Other parties: Guy (95-99), Balbo (100-104), Fontana (105-107), Zaril",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked about other parties.' (4:159): Zaril's new party. before the control-room battle, after LABORATORY has been typed at Area X's pedestal (opening Area B) and until you first enter Area C; nearly every chat in that stretch.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 7 (story_flags bit 5, progress_bits 0x80 clear)"
+ },
+ {
+  "ref": "4:111",
+  "note": "Cresson's frightening person",
+  "verdict": "incomplete",
+  "actual": "Never plays. Topic 'We asked about other parties.' (4:159). It's set to play once WAREHOUSE has been typed at Area X's pedestal (story_flags bit 6), but that test sits in the branch for parties that haven't entered Area X yet, so it can't come up. Code read 2026-11-28; not in bugs.md yet.",
+  "evidence": "talk_cresson 0x800d65c8 0x800d788c-0x800d78ec (progress_bits & 0x10 clear, then story_flags & 0x40)"
+ },
+ {
+  "ref": "4:112",
+  "note": "Cresson's frightening person",
+  "verdict": "incomplete",
+  "actual": "Never plays. Topic 'We asked about other parties.' (4:159). It's set to play once WAREHOUSE has been typed at Area X's pedestal (story_flags bit 6), but that test sits in the branch for parties that haven't entered Area X yet, so it can't come up. Code read 2026-11-28; not in bugs.md yet.",
+  "evidence": "talk_cresson 0x800d65c8 0x800d788c-0x800d78ec (progress_bits & 0x10 clear, then story_flags & 0x40)"
+ },
+ {
+  "ref": "4:113",
+  "note": "Cresson's frightening person",
+  "verdict": "incomplete",
+  "actual": "Never plays. Topic 'We asked about other parties.' (4:159). It's set to play once WAREHOUSE has been typed at Area X's pedestal (story_flags bit 6), but that test sits in the branch for parties that haven't entered Area X yet, so it can't come up. Code read 2026-11-28; not in bugs.md yet.",
+  "evidence": "talk_cresson 0x800d65c8 0x800d788c-0x800d78ec (progress_bits & 0x10 clear, then story_flags & 0x40)"
+ },
+ {
+  "ref": "4:114",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): nothing has changed. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 9"
+ },
+ {
+  "ref": "4:115",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): nothing has changed. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 9"
+ },
+ {
+  "ref": "4:116",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): nothing has changed. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 9"
+ },
+ {
+  "ref": "4:117",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): their reactions. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 10"
+ },
+ {
+  "ref": "4:118",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): their reactions. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 10"
+ },
+ {
+  "ref": "4:119",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): their reactions. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 10"
+ },
+ {
+  "ref": "4:120",
+  "note": "Talk: news and told them",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): their reactions. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 10"
+ },
+ {
+  "ref": "4:121",
+  "note": "Talk: about themselves",
+  "verdict": "wrong",
+  "actual": "The bottom-bar topic is 'We asked about other parties.' (4:159), though they answer about their own party. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 11"
+ },
+ {
+  "ref": "4:122",
+  "note": "Talk: about themselves",
+  "verdict": "wrong",
+  "actual": "The bottom-bar topic is 'We asked about other parties.' (4:159), though they answer about their own party. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 11"
+ },
+ {
+  "ref": "4:123",
+  "note": "Talk: about themselves",
+  "verdict": "wrong",
+  "actual": "The bottom-bar topic is 'We asked about other parties.' (4:159), though they answer about their own party. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 11"
+ },
+ {
+  "ref": "4:124",
+  "note": "Talk: about themselves",
+  "verdict": "wrong",
+  "actual": "The bottom-bar topic is 'We asked about other parties.' (4:159), though they answer about their own party. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 11"
+ },
+ {
+  "ref": "4:125",
+  "note": "Talk: about themselves",
+  "verdict": "wrong",
+  "actual": "The bottom-bar topic is 'We asked about other parties.' (4:159), though they answer about their own party. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 11"
+ },
+ {
+  "ref": "4:126",
+  "note": "Talk: about themselves",
+  "verdict": "wrong",
+  "actual": "Chat topic 'We asked them something personal.' (4:160), not 'about themselves': their fields of study. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 12"
+ },
+ {
+  "ref": "4:127",
+  "note": "Talk: about themselves",
+  "verdict": "wrong",
+  "actual": "Chat topic 'We asked them something personal.' (4:160), not 'about themselves': their fields of study. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 12"
+ },
+ {
+  "ref": "4:128",
+  "note": "Talk: about themselves",
+  "verdict": "wrong",
+  "actual": "Chat topic 'We asked them something personal.' (4:160), not 'about themselves': their fields of study. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 12"
+ },
+ {
+  "ref": "4:129",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): nothing new. As the chat fallback before the control-room battle: about 1 chat in 20 (the 10% reroll, then 50/50 with the 'something personal' brush-off).",
+  "evidence": "talk_cresson 0x800d65c8 chat block 13"
+ },
+ {
+  "ref": "4:130",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): nothing new. As the chat fallback before the control-room battle: about 1 chat in 20 (the 10% reroll, then 50/50 with the 'something personal' brush-off).",
+  "evidence": "talk_cresson 0x800d65c8 chat block 13"
+ },
+ {
+  "ref": "4:131",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): nothing new. As the chat fallback before the control-room battle (about 1 chat in 20), and after the control-room battle (Cleo and Bergamot gone) Cresson alone says it as half of his chats.",
+  "evidence": "talk_cresson 0x800d65c8 chat blocks 13, 14"
+ },
+ {
+  "ref": "4:132",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): Cleo on monster parties, which leads into Bergamot's tea cakes (4:134-140) in the same chat. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 15"
+ },
+ {
+  "ref": "4:133",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): Cleo on monster parties, which leads into Bergamot's tea cakes (4:134-140) in the same chat. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 15"
+ },
+ {
+  "ref": "4:134",
+  "note": "The tea cakes",
+  "verdict": "incomplete",
+  "actual": "Two places. Mostly it's Bergamot's usual line right after Cleo's greeting hello (on a return visit before the control-room battle, once someone in the party has been introduced to all three scholars), once the Decipher table has been started and none of his special cases apply. It's also his opening in the tea-cakes chat (topic 'We asked if they had any news.', after Cleo's monster-party lines).",
+  "evidence": "greet_bergamot_line talk_str_a 0x86; talk_cresson 0x800d65c8 chat block 15"
+ },
+ {
+  "ref": "4:135",
+  "note": "The tea cakes",
+  "verdict": "right",
+  "actual": "The tea cakes, in the chat topic 'We asked if they had any news.' (4:156), after Cleo's monster-party lines. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 15"
+ },
+ {
+  "ref": "4:136",
+  "note": "The tea cakes",
+  "verdict": "right",
+  "actual": "The tea cakes, in the chat topic 'We asked if they had any news.' (4:156), after Cleo's monster-party lines. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 15"
+ },
+ {
+  "ref": "4:137",
+  "note": "The tea cakes",
+  "verdict": "right",
+  "actual": "The tea cakes, in the chat topic 'We asked if they had any news.' (4:156), after Cleo's monster-party lines. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 15"
+ },
+ {
+  "ref": "4:138",
+  "note": "The tea cakes",
+  "verdict": "right",
+  "actual": "The tea cakes, in the chat topic 'We asked if they had any news.' (4:156), after Cleo's monster-party lines. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 15"
+ },
+ {
+  "ref": "4:139",
+  "note": "The tea cakes",
+  "verdict": "right",
+  "actual": "The tea cakes, in the chat topic 'We asked if they had any news.' (4:156), after Cleo's monster-party lines. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 15"
+ },
+ {
+  "ref": "4:140",
+  "note": "Cresson's warnings and the Training Maze",
+  "verdict": "incomplete",
+  "actual": "The last line of the tea-cakes chat (topic 'We asked if they had any news.'): after Bergamot apologizes, Cresson adds his warning about the heretics. Not part of the Training Maze chat. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 15"
+ },
+ {
+  "ref": "4:141",
+  "note": "Cresson's warnings and the Training Maze",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): the Training Maze, and Cresson wondering where the other two really go. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 16"
+ },
+ {
+  "ref": "4:142",
+  "note": "Cresson's warnings and the Training Maze",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): the Training Maze, and Cresson wondering where the other two really go. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 16"
+ },
+ {
+  "ref": "4:143",
+  "note": "Cresson's warnings and the Training Maze",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): the Training Maze, and Cresson wondering where the other two really go. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 16"
+ },
+ {
+  "ref": "4:144",
+  "note": "Ask the others; told me already",
+  "verdict": "incomplete",
+  "actual": "Never plays: no script or code in the scholars' handlers uses it.",
+  "evidence": "not in any handler-3 script array; no talk_str store"
+ },
+ {
+  "ref": "4:146",
+  "note": "Ask the others; told me already",
+  "verdict": "incomplete",
+  "actual": "Never plays: no script or code in the scholars' handlers uses it.",
+  "evidence": "not in any handler-3 script array; no talk_str store"
+ },
+ {
+  "ref": "4:147",
+  "note": "Ask the others; told me already",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): they've heard it before. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 17"
+ },
+ {
+  "ref": "4:148",
+  "note": "Ask the others; told me already",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): they've heard it before. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 17"
+ },
+ {
+  "ref": "4:149",
+  "note": "Ask the others; told me already",
+  "verdict": "right",
+  "actual": "Chat topic 'We told them everything we knew.' (4:157): they've heard it before. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 17"
+ },
+ {
+  "ref": "4:150",
+  "note": "Cresson's history of Ganess",
+  "verdict": "right",
+  "actual": "Chat topic 'We asked if they had any news.' (4:156): Cresson alone on Ganess's history. One of nine topics picked at random (each about 1 in 10 Talk presses that reach chat), before the control-room battle and only until you first enter Area X.",
+  "evidence": "talk_cresson 0x800d65c8 chat block 18"
+ },
+ {
+  "ref": "4:152",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Greeting after the control-room battle (Cleo and Bergamot gone), Cresson alone and unnamed ('Robed man'), on a return visit when nobody in the party has been introduced to Cresson.",
+  "evidence": "greet_cresson 0x800d8210 block 6"
+ },
+ {
+  "ref": "4:153",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Greeting after the control-room battle (Cleo and Bergamot gone), Cresson alone, on a return visit when someone in the party has been introduced to Cresson.",
+  "evidence": "greet_cresson 0x800d8210 block 7"
+ },
+ {
+  "ref": "4:154",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Farewell (Leave) after the control-room battle (Cleo and Bergamot gone), Cresson unnamed ('Robed man'), when nobody in the party has been introduced to Cleo (the code checks Cleo, not Cresson).",
+  "evidence": "talk_cresson 0x800d65c8 state 0x5a, talk_str_b 0x9a"
+ },
+ {
+  "ref": "4:155",
+  "note": "Greetings and farewells",
+  "verdict": "right",
+  "actual": "Farewell (Leave) after the control-room battle (Cleo and Bergamot gone), Cresson named, when someone in the party has been introduced to Cleo.",
+  "evidence": "talk_cresson 0x800d65c8 state 0x5a, talk_str_b 0x9b"
+ },
+ {
+  "ref": "4:156",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label: the bottom-bar line shown as a chat begins, saying which topic the game picked at random (the player only chose Talk). The 'news' topic: chat blocks 9, 13-16 and 18.",
+  "evidence": "talk_cresson 0x800d65c8 chat blocks 9, 13, 14, 15, 16, 18"
+ },
+ {
+  "ref": "4:157",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label: the bottom-bar line shown as a chat begins, saying which topic the game picked at random (the player only chose Talk). The 'told them everything' topic: chat blocks 2, 10 and 17.",
+  "evidence": "talk_cresson 0x800d65c8 chat blocks 2, 10, 17"
+ },
+ {
+  "ref": "4:158",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label: the bottom-bar line shown as a chat begins, saying which topic the game picked at random (the player only chose Talk). The 'about themselves' topic: chat block 3 only (4:92-94).",
+  "evidence": "talk_cresson 0x800d65c8 chat block 3"
+ },
+ {
+  "ref": "4:159",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label: the bottom-bar line shown as a chat begins, saying which topic the game picked at random (the player only chose Talk). The 'other parties' topic: blocks 4-8 and 11, including 4:121-125, where they talk about their own party.",
+  "evidence": "talk_cresson 0x800d65c8 chat blocks 4-8, 11"
+ },
+ {
+  "ref": "4:160",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label: the bottom-bar line shown as a chat begins, saying which topic the game picked at random (the player only chose Talk). The 'something personal' topic: blocks 0, 1 and 12 (4:86-88, 4:126-128).",
+  "evidence": "talk_cresson 0x800d65c8 chat blocks 0, 1, 12"
+ },
+ {
+  "ref": "4:161",
+  "note": "The glyph check",
+  "verdict": "incomplete",
+  "actual": "Not the glyph check: the one-time hand-over of the decipher 'item', which turns on camp's Decipher command (nothing goes in a pack). Plays on the first Talk after everyone in the party has been introduced, once per game. This unnamed 'Robed man' version is used when nobody in the party has met Bergamot, which in practice means a party introduced to Cresson alone after the control-room battle (Cleo and Bergamot gone).",
+  "evidence": "talk_cresson 0x800d65c8 state 100, primer block 1 (story_flags bit 29)"
+ },
+ {
+  "ref": "4:162",
+  "note": "The glyph check",
+  "verdict": "incomplete",
+  "actual": "Not the glyph check: the one-time hand-over of the decipher 'item', which turns on camp's Decipher command (nothing goes in a pack). Plays on the first Talk after everyone in the party has been introduced, once per game. This named version is used when someone in the party has met Bergamot (normally, before the control-room battle).",
+  "evidence": "talk_cresson 0x800d65c8 state 100, primer block 0"
+ },
+ {
+  "ref": "4:163",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Bottom-bar line that opens Cleo's or Bergamot's heal offer.",
+  "evidence": "talk_cresson 0x800d65c8 heal blocks 0, 7"
+ },
+ {
+  "ref": "4:164",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays: the bottom-bar line for the identify service, which was never coded (left unused, bugs.md 2.1).",
+  "evidence": "no handler stores it; bugs.md 2.1"
+ },
+ {
+  "ref": "4:165",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Never plays: the scholars offer no rescue, and no code stores it. It would be a bottom-bar log line, not a menu label.",
+  "evidence": "talk_cresson 0x800d65c8 (no rescue state); C-talk.md section 5"
+ },
+ {
+  "ref": "4:166",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Bottom-bar line that opens every introduction and re-introduction.",
+  "evidence": "talk_cresson 0x800d65c8 intro blocks 0-3"
+ }
+]

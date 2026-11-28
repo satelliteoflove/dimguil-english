@@ -846,10 +846,11 @@ past by demons, seeking a sealed place below where monsters stir that even the g
 can't control (the Dragon's Cave, S56).
 Links: S56, S57 (Otaka: "not a word to Agan!"); 5:72.
 
-**5.14 Zaril's party rescued (118-121).** Not flagged.
-Where: Area B B3F x12y11, beside the LABORATORY door, after the Chimera Warrior (S28,
+**5.14 Zaril's party attacked (118-121).** Not flagged.
+Where: Area B B3F x12y11, beside the LABORATORY door, before the Chimera Warrior (S28,
 WT ch. 9). Gaura groans, Zaril yells, Fritillaria cries for help, and a party suddenly
-appears (121).
+appears (121); then EV 150 and the fight. Read in the code 2026-11-28 (MAZE square_arrive
+case 0x69); this entry said "after" and "rescued" before.
 Links: S28 (EV 150-152, 194), S30 (the experiment log); Catalog 12:27.
 
 ## Threads across the files

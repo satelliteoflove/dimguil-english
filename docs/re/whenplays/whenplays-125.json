@@ -1,0 +1,702 @@
+[
+ {
+  "ref": "1:9",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "right",
+  "actual": "Lychee's greeting under her unnamed tag (\"Hooded woman\"), after Guy's own \"Whoa! You guys looking for the Priestess?\" (1:6). It plays on meetings before your party has been introduced to Guy's party, when your party's alignment doesn't suit theirs (the compatible version is the identical 1:5). Lychee is picked 1 time in 4. It isn't the very first meeting, which is Guy's alone (1:0/1:1); this is the later meetings while you still haven't been introduced.",
+  "evidence": "greet_guy 0x800b9ed0: incompatible, not met all of chars 0-3, rand_upto(3)=3 -> talk_str_a 3+6=9, block 16 (stage 1; also blocks 19/22 at stages 2/3)"
+ },
+ {
+  "ref": "1:15",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Plays at Guy's stage 3 (after Lilia has joined his party), on a meeting where your party hasn't been introduced to Guy's party and nobody has met Lilia: Guy greets (1:2, or 1:6 if your alignment doesn't suit them), then Lilia's portrait comes up and says this. The name box reads \"Artemisia\" because the Japanese line is a copy of Artemisia's (2:10, 3:40), but the face shown is Lilia's, and Artemisia is never in Guy's party. So the player sees Lilia's face with Artemisia's name on a plain \"Hello.\" (an original-game slip; docs/npc-map.md's guess that it's unused is wrong).",
+  "evidence": "greet_guy 0x800b9ed0: stage 3, met-Lilia bit clear -> load portrait 0xc (Lilia), block 12 (compatible) / 20 (not); blocks: show 12 | say 15"
+ },
+ {
+  "ref": "1:47",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Linaria's ordinary greeting (one of 1:46-48 at random), not a reaction to anything. It plays when your party has been introduced to Guy's party and suits their alignment, Guy greets first and Linaria is the random second speaker. It needs at least one member who isn't a tavern recruit (a character with the class's own portrait), and a party that isn't made up only of boys aged 10-19 (that gets 1:51) or only of girls aged 10-19 (1:52). An all-recruit party gets 1:49 instead.",
+  "evidence": "Guy variant 0x800bd898: some member portrait==0, not all male teens, not all female teens -> talk_str_a = 0x2e + rand_upto(2)"
+ },
+ {
+  "ref": "1:55",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alstron's ordinary greeting (one of 1:53-55 at random), used when none of his remarks about your party applies. It plays when your party has been introduced to Guy's party and suits their alignment, and Alstron is the random speaker after Guy. Everyone present must already know Alstron, and there must be no tavern recruit, no joke-named member, no rich member under level 10, no girl aged 10-19, no 10-19-year-old who knows every spell, and not a party entirely aged 20-39 (each of those gets its own line, 1:56-64).",
+  "evidence": "Guy variant 0x800bdc08: fallback branch, talk_str_a = 0x35 + rand_upto(2)"
+ },
+ {
+  "ref": "1:66",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Lychee's ordinary greeting (one of 1:65-67 at random), not a reaction. It plays when your party has been introduced to Guy's party and suits their alignment, and Lychee is the random speaker after Guy. It needs a Thief in your party (with none she says 1:69, \"you're just like us, opening chests is guesswork\"), a party that isn't all men or all women aged 40-59 (1:70/1:71), and no rude name (1:72).",
+  "evidence": "Guy variant 0x800be88c: no flag in local_a8 -> talk_str_a = 0x41 + rand_upto(2)"
+ },
+ {
+  "ref": "1:133",
+  "note": "Introductions",
+  "verdict": "wrong",
+  "actual": "Never plays. It's part of a second Guy-party line-up (1:128-133) that no code uses, in the original or the patched game; Lilia's introductions that do play are 1:123 (Guy's stage-3 introductions) and 1:141 (her self-introduction greeting). Chris left 1:128-133 unused (2026-10-11).",
+  "evidence": "C-talk-lines: not found; bugs.md 2.3 and asm/bugfix_reintroductions.asm: 1:128-133 stay unplaced"
+ },
+ {
+  "ref": "1:188",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Guy's party's \"new information\" chat at stage 3 (Talk, everyone introduced, no service offered): Guy, Linaria, Alstron and Lychee each answer, and Lilia closes with this, under the bottom-bar line \"We asked if they had any new information.\"",
+  "evidence": "talk_guy 0x800b5694: rand topic 1 at npc_stage bit 3 -> block 5, talk_topic_str 0x119 (1:281); block 5 ends say 188"
+ },
+ {
+  "ref": "1:281",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Guy's party's chat plays a \"new information\" topic: you press Talk (everyone introduced, no service offered), the game picks the topic at random, and this line sits in the bar while their answers play. The player doesn't choose it, so it reads as narration of what the party did, not as a menu option.",
+  "evidence": "talk_guy 0x800b5694: talk_topic_str 0x119 into the chat block's 'bar' op"
+ },
+ {
+  "ref": "1:282",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Guy's party's chat plays a \"we told them what we knew\" topic: you press Talk (everyone introduced, no service offered), the game picks the topic at random, and this line sits in the bar while their answers play. The player doesn't choose it, so it reads as narration of what the party did, not as a menu option.",
+  "evidence": "talk_guy 0x800b5694: talk_topic_str 0x11a into the chat block's 'bar' op"
+ },
+ {
+  "ref": "1:283",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Guy's party's chat plays an \"about themselves\" topic: you press Talk (everyone introduced, no service offered), the game picks the topic at random, and this line sits in the bar while their answers play. The player doesn't choose it, so it reads as narration of what the party did, not as a menu option.",
+  "evidence": "talk_guy 0x800b5694: talk_topic_str 0x11b into the chat block's 'bar' op"
+ },
+ {
+  "ref": "1:284",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Guy's party's chat plays an \"other parties\" topic: you press Talk (everyone introduced, no service offered), the game picks the topic at random, and this line sits in the bar while their answers play. The player doesn't choose it, so it reads as narration of what the party did, not as a menu option.",
+  "evidence": "talk_guy 0x800b5694: talk_topic_str 0x11c into the chat block's 'bar' op"
+ },
+ {
+  "ref": "1:285",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Guy's party's chat plays a \"something personal\" topic: you press Talk (everyone introduced, no service offered), the game picks the topic at random, and this line sits in the bar while their answers play. The player doesn't choose it, so it reads as narration of what the party did, not as a menu option.",
+  "evidence": "talk_guy 0x800b5694: talk_topic_str 0x11d into the chat block's 'bar' op"
+ },
+ {
+  "ref": "1:291",
+  "note": "Fritillaria's and Lilia's greetings",
+  "verdict": "right",
+  "actual": "Fritillaria's greeting while he's in Guy's party (stage 2), once your party has been introduced to Guy's party and to Fritillaria and suits their alignment. He's the random speaker 1 time in 5, after Guy's own greeting; then 1:290 or this at 50/50, unless a member has over 10,000 kills (1:78) or over 10 deaths (1:79).",
+  "evidence": "greet_guy block 0x1b, rand_upto(4)=4 -> Fritillaria variant 0x800bf174: talk_str_a = 0x122 + rand_upto(1)"
+ },
+ {
+  "ref": "1:299",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "The bottom-bar line when Guy's party offers healing: on a Talk press (everyone introduced) when someone in your party has a status ailment or is at 1/5 HP or less, at 25%. It opens the offer from Guy or from Alstron (picked 50/50).",
+  "evidence": "talk_guy heal array: block 0 (Guy) and 13 (Alstron) start with 'bar 299'"
+ },
+ {
+  "ref": "1:300",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Never plays. There is no identify service in any NPC party's code, original or patched; this log line is left over from a cut feature.",
+  "evidence": "C-talk.md bug 11; no handler or asm stores it"
+ },
+ {
+  "ref": "1:302",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the bottom-bar line shown while Guy's party introduces itself: the first Talk with a party that hasn't been introduced to Guy, and (with the patch) the short re-introduction when only some members have met him. It narrates what you did; the player doesn't pick it.",
+  "evidence": "talk_guy introductions blocks 0-2 'bar 302'; asm/bugfix_reintroductions.asm block 3 uses the same bar line"
+ },
+ {
+  "ref": "2:90",
+  "note": "The maze changes",
+  "verdict": "right",
+  "actual": "The first meeting with Balbo's party after the maze has changed (the metal walls), when nobody in your party has met Balbo, so he's still \"Man in armor\". He says this and the talk ends at once (no menu). It plays once per game, whichever version comes first.",
+  "evidence": "greet_balbo 0x800cbaa8: (greet_flags & 0x8240) == 0x200 -> block 2 'say 90 | close'; sets oneshot_flags bit 2"
+ },
+ {
+  "ref": "2:91",
+  "note": "The maze changes",
+  "verdict": "right",
+  "actual": "The same moment with Balbo named: the first meeting with Balbo's party after the maze has changed, when someone in your party has met Balbo. He says this and the talk ends at once. Once per game.",
+  "evidence": "greet_balbo 0x800cbaa8: (greet_flags & 0x8240) == 0x8200 -> block 3 'say 91 | close'; sets oneshot_flags bit 2"
+ },
+ {
+  "ref": "2:248",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Balbo's party's chat plays a \"new information\" topic (including his stage-3 hints, in some areas, about the Tablet of the Sun's missing stones): you press Talk (everyone introduced, no service offered), the topic is picked at random, and this line stays in the bar while their answers play. The player doesn't choose it.",
+  "evidence": "talk_balbo 0x800c7264 chat array (base 0x17d8): each block opens 'bar 248'"
+ },
+ {
+  "ref": "2:249",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Balbo's party's chat plays a \"we told them what we knew\" topic: you press Talk (everyone introduced, no service offered), the topic is picked at random, and this line stays in the bar while their answers play. The player doesn't choose it.",
+  "evidence": "talk_balbo 0x800c7264 chat array (base 0x17d8): each block opens 'bar 249'"
+ },
+ {
+  "ref": "2:250",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Balbo's party's chat plays an \"about themselves\" topic: you press Talk (everyone introduced, no service offered), the topic is picked at random, and this line stays in the bar while their answers play. The player doesn't choose it.",
+  "evidence": "talk_balbo 0x800c7264 chat array (base 0x17d8): each block opens 'bar 250'"
+ },
+ {
+  "ref": "2:251",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Balbo's party's chat plays an \"other parties\" topic (blocks 6-8 now play too, thanks to the chat-specials fix): you press Talk (everyone introduced, no service offered), the topic is picked at random, and this line stays in the bar while their answers play. The player doesn't choose it.",
+  "evidence": "talk_balbo 0x800c7264 chat array (base 0x17d8): each block opens 'bar 251'"
+ },
+ {
+  "ref": "2:252",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the line printed in the bottom bar when Balbo's party's chat plays a \"something personal\" topic: you press Talk (everyone introduced, no service offered), the topic is picked at random, and this line stays in the bar while their answers play. The player doesn't choose it.",
+  "evidence": "talk_balbo 0x800c7264 chat array (base 0x17d8): each block opens 'bar 252'"
+ },
+ {
+  "ref": "2:268",
+  "note": "Identify",
+  "verdict": "wrong",
+  "actual": "Never plays. No NPC party has an identify service in the code, original or patched; this log line is left over from a cut feature.",
+  "evidence": "C-talk.md bug 11; no handler or asm stores it"
+ },
+ {
+  "ref": "2:270",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Not a menu label. It's the bottom-bar line shown while Balbo's party introduces itself (the first Talk when nobody has met Balbo) or re-introduces itself (when only some of your party have). It narrates what you did; the player doesn't pick it.",
+  "evidence": "talk_balbo introductions blocks 0-8 'bar 270'"
+ },
+ {
+  "ref": "5:0",
+  "note": "The same, in Zaril's party",
+  "verdict": "incomplete",
+  "actual": "The very first meeting with Zaril's new party (nobody in your party has seen it before). It plays even if your party already knows Zaril from Fontana's party: the code only checks whether this party has been seen, so he still shows as \"Big Dracon\" and says he doesn't know your faces.",
+  "evidence": "greet_zaril 0x800db730: no member has talk_flags 0x10 -> block 0; met-Zaril bit not checked"
+ },
+ {
+  "ref": "5:1",
+  "note": "Greeting in Zaril's party, before you know his name",
+  "verdict": "right",
+  "actual": "Later meetings with Zaril's party (you've seen it before) while nobody in your party has been introduced to Zaril, so he's still \"Big Dracon\".",
+  "evidence": "greet_zaril 0x800db730: talk_flags 0x10 set, met-Zaril bit clear -> block 1"
+ },
+ {
+  "ref": "5:2",
+  "note": "Greeting in Zaril's party, if you knew him from Fontana's",
+  "verdict": "incomplete",
+  "actual": "Zaril's greeting on every meeting with his party after the first, once anyone in your party has been introduced to him, whether that was in Fontana's party or in his own party's introductions. It isn't kept for parties who knew him from Fontana's. Zaril greets alone, or this is followed by Gaura or Fritillaria (the speaker is random, 1 in 3 each).",
+  "evidence": "greet_zaril 0x800db730: (greet_flags & 10) == 10 -> block 4 (Zaril) or 5 (Zaril + Gaura/Fritillaria)"
+ },
+ {
+  "ref": "5:5",
+  "note": "The same, in Zaril's party",
+  "verdict": "incomplete",
+  "actual": "On Leave, when nobody in your party has met Gaura and Zaril was the one who greeted you. Usually that's before the introductions, but the check is on Gaura, not Zaril: a party that knows Zaril from Fontana's party but has never met Gaura still gets this unnamed \"Big Dracon\" goodbye, even after he greeted them by name (5:2).",
+  "evidence": "talk_zaril 0x800d9b34 state 0x5a: no member met_bits[1] & 1 (Gaura) -> talk_str_b = talk_speaker + 5"
+ },
+ {
+  "ref": "5:9",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's goodbye on Leave, when he was the one who greeted you, someone in your party has met Gaura, and nobody in your party is dead (with a dead member he says 5:8, naming them).",
+  "evidence": "talk_zaril state 0x5a: met Gaura, no member status > 0x7f, talk_speaker 0 -> talk_str_b 9"
+ },
+ {
+  "ref": "5:20",
+  "note": "The same, in Zaril's party",
+  "verdict": "wrong",
+  "actual": "Never plays. It's a copy of Zaril's Fontana-party greeting (3:33-38) in NPC_MES5, but his new party's greeting picker only ever uses 5:0, 5:1 and 5:2 for him, and nothing in the original or patched code picks this one.",
+  "evidence": "greet_zaril 0x800db730 stores only 0x7a/0x7b; blocks hold 0, 1, 2; C-talk-lines: not found"
+ },
+ {
+  "ref": "5:21",
+  "note": "The same, in Zaril's party",
+  "verdict": "wrong",
+  "actual": "Never plays. It's a copy of Zaril's Fontana-party greeting (3:33-38) in NPC_MES5, but his new party's greeting picker only ever uses 5:0, 5:1 and 5:2 for him, and nothing in the original or patched code picks this one.",
+  "evidence": "greet_zaril 0x800db730 stores only 0x7a/0x7b; blocks hold 0, 1, 2; C-talk-lines: not found"
+ },
+ {
+  "ref": "5:22",
+  "note": "The same, in Zaril's party",
+  "verdict": "wrong",
+  "actual": "Never plays. It's a copy of Zaril's Fontana-party greeting (3:33-38) in NPC_MES5, but his new party's greeting picker only ever uses 5:0, 5:1 and 5:2 for him, and nothing in the original or patched code picks this one.",
+  "evidence": "greet_zaril 0x800db730 stores only 0x7a/0x7b; blocks hold 0, 1, 2; C-talk-lines: not found"
+ },
+ {
+  "ref": "5:23",
+  "note": "The same, in Zaril's party",
+  "verdict": "wrong",
+  "actual": "Never plays. It's a copy of Zaril's Fontana-party greeting (3:33-38) in NPC_MES5, but his new party's greeting picker only ever uses 5:0, 5:1 and 5:2 for him, and nothing in the original or patched code picks this one.",
+  "evidence": "greet_zaril 0x800db730 stores only 0x7a/0x7b; blocks hold 0, 1, 2; C-talk-lines: not found"
+ },
+ {
+  "ref": "5:24",
+  "note": "The same, in Zaril's party",
+  "verdict": "wrong",
+  "actual": "Never plays. It's a copy of Zaril's Fontana-party greeting (3:33-38) in NPC_MES5, but his new party's greeting picker only ever uses 5:0, 5:1 and 5:2 for him, and nothing in the original or patched code picks this one.",
+  "evidence": "greet_zaril 0x800db730 stores only 0x7a/0x7b; blocks hold 0, 1, 2; C-talk-lines: not found"
+ },
+ {
+  "ref": "5:25",
+  "note": "The same, in Zaril's party",
+  "verdict": "wrong",
+  "actual": "Never plays. It's a copy of Zaril's Fontana-party greeting (3:33-38) in NPC_MES5, but his new party's greeting picker only ever uses 5:0, 5:1 and 5:2 for him, and nothing in the original or patched code picks this one.",
+  "evidence": "greet_zaril 0x800db730 stores only 0x7a/0x7b; blocks hold 0, 1, 2; C-talk-lines: not found"
+ },
+ {
+  "ref": "5:26",
+  "note": "Introductions, before you know his name",
+  "verdict": "right",
+  "actual": "Opens the introductions with Zaril's party: the first Talk when nobody in your party has met Zaril, or when only some have. He's still \"Big Dracon\" here and gives his name in the next line.",
+  "evidence": "talk_zaril state 0x1e: count of members with met-Zaril bit; 0 -> intro block 0, some -> block 1; both start 'say 26'"
+ },
+ {
+  "ref": "5:27",
+  "note": "Introductions, if you didn't know him",
+  "verdict": "right",
+  "actual": "The introductions when nobody in your party has met Zaril before (in Fontana's party or his own).",
+  "evidence": "talk_zaril state 0x1e: count 0 -> intro block 0 (say 27)"
+ },
+ {
+  "ref": "5:28",
+  "note": "Introductions, if you knew him from Fontana's party",
+  "verdict": "incomplete",
+  "actual": "The introductions when some of your party have met Zaril before but not all (the usual case is members who knew him from Fontana's party). If everyone in your party already knows him, there are no introductions at all and Talk goes straight to chat or a sale, so a party that knew him from Fontana's only hears this if it has someone new along.",
+  "evidence": "talk_zaril state 0x1e: 0 < count < party size -> intro block 1 (say 28); count == party size -> services/chat"
+ },
+ {
+  "ref": "5:31",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Part of the introductions with Zaril's party (either version: nobody had met him, or only some had).",
+  "evidence": "talk_zaril intro blocks 0 and 1"
+ },
+ {
+  "ref": "5:33",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Part of the introductions with Zaril's party (either version: nobody had met him, or only some had).",
+  "evidence": "talk_zaril intro blocks 0 and 1"
+ },
+ {
+  "ref": "5:34",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Part of the introductions with Zaril's party (either version: nobody had met him, or only some had).",
+  "evidence": "talk_zaril intro blocks 0 and 1"
+ },
+ {
+  "ref": "5:35",
+  "note": "Healing offer (reopened by the patch)",
+  "verdict": "right",
+  "actual": "Zaril's healing offer (added by the patch): on a Talk press once everyone is introduced, when the sale didn't come up, someone in your party has a status ailment or is at 1/5 HP or less, and two 50% rolls succeed (25%). The bottom bar shows \"We asked them for healing.\" (5:114), then you pick a member.",
+  "evidence": "asm/bugfix_zaril_heal.asm zaril_offer + script block 0 (bar 114, say 35)"
+ },
+ {
+  "ref": "5:36",
+  "note": "Healing: nobody needs it",
+  "verdict": "right",
+  "actual": "Healing: the member you picked doesn't need anything he can treat (full HP and no ailment); you pick again.",
+  "evidence": "asm/bugfix_zaril_heal.asm @@pick -> result block 1 (say 36), back to the picker"
+ },
+ {
+  "ref": "5:37",
+  "note": "Healing: something he can't cure",
+  "verdict": "right",
+  "actual": "Healing: the member you picked is stoned, dead or ashes, which he can't cure; you pick again.",
+  "evidence": "asm/bugfix_zaril_heal.asm status & 0x1c0 -> block 3 (say 37)"
+ },
+ {
+  "ref": "5:38",
+  "note": "Healing: paralysis",
+  "verdict": "right",
+  "actual": "Healing: the member you picked is paralyzed; he casts Dialko and cures it.",
+  "evidence": "asm/bugfix_zaril_heal.asm status & 0x20 -> block 4 (say 38, cure 1)"
+ },
+ {
+  "ref": "5:39",
+  "note": "Healing: poison",
+  "verdict": "right",
+  "actual": "Healing: the member you picked is poisoned (and not paralyzed); he casts Latumofis.",
+  "evidence": "asm/bugfix_zaril_heal.asm status & 4 -> block 5 (say 39, cure 3)"
+ },
+ {
+  "ref": "5:40",
+  "note": "Healing: out of spells",
+  "verdict": "right",
+  "actual": "Healing: a 20% roll after you pick someone who needs help; he's out of healing spells and nothing happens.",
+  "evidence": "asm/bugfix_zaril_heal.asm rand_upto(99) < 20 -> block 2 (say 40)"
+ },
+ {
+  "ref": "5:41",
+  "note": "Healing: wounds",
+  "verdict": "right",
+  "actual": "Healing: the member you picked is only hurt (HP below max, no ailment he treats); he casts Dialma and asks how that is.",
+  "evidence": "asm/bugfix_zaril_heal.asm HP < max -> block 6 (say 41, cure 4)"
+ },
+ {
+  "ref": "5:42",
+  "note": "Healing: you cancel",
+  "verdict": "right",
+  "actual": "Healing: you cancel at the member picker.",
+  "evidence": "asm/bugfix_zaril_heal.asm picker cancelled -> block 7 (say 42)"
+ },
+ {
+  "ref": "5:43",
+  "note": "Sale offer // Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Zaril's sale offer: on a Talk press once everyone has been introduced, at 50%, when someone in your party has an empty pack slot, someone has met Gaura, and you've reached at least the third tier of the maze. Followed by \"Buy one?\".",
+  "evidence": "talk_zaril state 0x1e: empty slot && greet_flags & 1 (met Gaura) && rand_upto(1)==0 && progress_bits > 0xd -> sale block 0"
+ },
+ {
+  "ref": "5:44",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "The yes/no question at the end of Zaril's sale offer.",
+  "evidence": "talk_zaril sale block 0 'bar 44', then state 0x3d yes/no"
+ },
+ {
+  "ref": "5:45",
+  "note": "Sale offer: which one // Selling an unidentified item",
+  "verdict": "right",
+  "actual": "After you answer Yes to the sale: he names the price and you pick one of the three items.",
+  "evidence": "talk_zaril state 0x3d yes -> sale block 1 (say -3,price,45)"
+ },
+ {
+  "ref": "5:46",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "The four-choice item picker in Zaril's sale, shown after \"Which one?\": the three unidentified items by kind, or quit (quitting plays 5:49).",
+  "evidence": "talk_zaril state 0x3e: talk_str_b = 0x2e; npc_sale 0x800b9898 prints talk_str_b in the picker box"
+ },
+ {
+  "ref": "5:47",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "The bottom-bar prompt over the item picker in Zaril's sale.",
+  "evidence": "talk_zaril sale block 1 'bar 47'"
+ },
+ {
+  "ref": "5:48",
+  "note": "Sale offer: you can't pay // Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Zaril's sale: you picked an item but nobody in your party can pay, even with the party's gold pooled.",
+  "evidence": "npc_sale returns -2 -> sale block 2"
+ },
+ {
+  "ref": "5:49",
+  "note": "Sale offer: you decline // Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Zaril's sale: you answer No to \"Buy one?\" or choose Quit in the item picker.",
+  "evidence": "talk_zaril yes/no 'no' or npc_sale -3 -> sale block 3"
+ },
+ {
+  "ref": "5:50",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Zaril's sale: the purchase went through; the item goes to the first member with a free slot, who is named.",
+  "evidence": "npc_sale returns -1 -> sale block 4 (bar -2,camp_char,50)"
+ },
+ {
+  "ref": "5:51",
+  "note": "The fight: you pick one",
+  "verdict": "right",
+  "actual": "You choose Fight at Zaril's party: his warning, then the question \"Fight anyway?\" (5:52). Yes starts the battle.",
+  "evidence": "talk_zaril state 99/100: fight block 0 (say 51, bar 52); yes -> encounter 0xe, talk_state -2"
+ },
+ {
+  "ref": "5:53",
+  "note": "The fight: you back out",
+  "verdict": "right",
+  "actual": "You answer No to \"Fight anyway?\": he says this and the talk ends.",
+  "evidence": "talk_zaril state 0x69 no -> fight block 1 (say 53, close)"
+ },
+ {
+  "ref": "5:54",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked if they had any news.\" (random topic on Talk).",
+  "evidence": "talk_zaril chat block 0, bar 98"
+ },
+ {
+  "ref": "5:57",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We told them everything we knew.\" It's the fixed topic on the second Talk press of a meeting, and (with the patch) also Zaril's reply in random topic 13, under the same bar line.",
+  "evidence": "talk_zaril: talk_count == 2 -> chat block 1 (bar 99, say 57); asm/bugfix_zaril_chat_topics.asm block 13 say 95 -> 57"
+ },
+ {
+  "ref": "5:60",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We told them everything we knew.\" (random topic).",
+  "evidence": "talk_zaril chat block 2, bar 99"
+ },
+ {
+  "ref": "5:63",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked about other parties.\"; Fritillaria and Gaura go on about Balbo.",
+  "evidence": "talk_zaril chat block 3, bar 101"
+ },
+ {
+  "ref": "5:67",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked about other parties.\", about the scholars in the archives.",
+  "evidence": "talk_zaril chat block 4, bar 101"
+ },
+ {
+  "ref": "5:70",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked about other parties.\", about the stranger (Zaril's two lines, then Fritillaria and Gaura).",
+  "evidence": "talk_zaril chat block 5, bar 101"
+ },
+ {
+  "ref": "5:71",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked about other parties.\", about the stranger (Zaril's two lines, then Fritillaria and Gaura).",
+  "evidence": "talk_zaril chat block 5, bar 101"
+ },
+ {
+  "ref": "5:74",
+  "note": "Talk: new information // The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked if they had any news.\" (the patch moved this block from \"told them\" to \"news\").",
+  "evidence": "talk_zaril chat block 6; asm/bugfix_zaril_chat_topics.asm bar 99 -> 98"
+ },
+ {
+  "ref": "5:76",
+  "note": "Talk: new information",
+  "verdict": "right",
+  "actual": "Gaura's answer in the same chat, under \"We asked if they had any news.\" (patched topic).",
+  "evidence": "talk_zaril chat block 6; patched bar 98"
+ },
+ {
+  "ref": "5:77",
+  "note": "Talk // The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked them something personal.\"",
+  "evidence": "talk_zaril chat block 7, bar 102"
+ },
+ {
+  "ref": "5:79",
+  "note": "Talk",
+  "verdict": "right",
+  "actual": "Gaura's answer in the same chat, under \"We asked them something personal.\"",
+  "evidence": "talk_zaril chat block 7, bar 102"
+ },
+ {
+  "ref": "5:80",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked them something personal.\" (each talks about what they're good at).",
+  "evidence": "talk_zaril chat block 8, bar 102"
+ },
+ {
+  "ref": "5:82",
+  "note": "Talk",
+  "verdict": "right",
+  "actual": "Gaura's answer in the same chat, under \"We asked them something personal.\"",
+  "evidence": "talk_zaril chat block 8, bar 102"
+ },
+ {
+  "ref": "5:83",
+  "note": "Talk // Talk: new information // The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked if they had any news.\" (patched: was \"told them\"; Fritillaria now says 5:87 here).",
+  "evidence": "talk_zaril chat block 9; asm/bugfix_zaril_chat_topics.asm bar 99 -> 98, Fritillaria 84 -> 87"
+ },
+ {
+  "ref": "5:85",
+  "note": "Talk // Talk: new information",
+  "verdict": "right",
+  "actual": "Gaura's answer in the same chat, under \"We asked if they had any news.\" (patched topic).",
+  "evidence": "talk_zaril chat block 9; patched bar 98"
+ },
+ {
+  "ref": "5:86",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked them something personal.\" (patched: Fritillaria now says 5:84 here).",
+  "evidence": "talk_zaril chat block 10, bar 102; asm swaps Fritillaria 87 -> 84"
+ },
+ {
+  "ref": "5:88",
+  "note": "Talk",
+  "verdict": "right",
+  "actual": "Gaura's answer in the same chat, under \"We asked them something personal.\"",
+  "evidence": "talk_zaril chat block 10, bar 102"
+ },
+ {
+  "ref": "5:89",
+  "note": "The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked them something personal.\"",
+  "evidence": "talk_zaril chat block 11, bar 102"
+ },
+ {
+  "ref": "5:91",
+  "note": "Talk",
+  "verdict": "right",
+  "actual": "Gaura's answer in the same chat, under \"We asked them something personal.\"",
+  "evidence": "talk_zaril chat block 11, bar 102"
+ },
+ {
+  "ref": "5:92",
+  "note": "Talk // The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's party's chat under \"We asked them about themselves.\"",
+  "evidence": "talk_zaril chat block 12, bar 100"
+ },
+ {
+  "ref": "5:94",
+  "note": "Talk",
+  "verdict": "right",
+  "actual": "Gaura's answer in the same chat, under \"We asked them about themselves.\"",
+  "evidence": "talk_zaril chat block 12, bar 100"
+ },
+ {
+  "ref": "5:95",
+  "note": "Talk // The same, in Zaril's party",
+  "verdict": "wrong",
+  "actual": "Never plays in the patched game. It was Zaril's reply in random chat topic 13; the chat-topic fix made that block \"We told them everything we knew.\" and gave Zaril 5:57 (\"And? So what?\") there instead. (In the original game it played under \"We asked if they had any news.\") Its Japanese is the same as 5:83, which still plays.",
+  "evidence": "asm/bugfix_zaril_chat_topics.asm 0x800a93c8: block 13 say 95 -> 57; bugs.md 2.10"
+ },
+ {
+  "ref": "5:96",
+  "note": "Talk // Talk: told them",
+  "verdict": "right",
+  "actual": "Fritillaria's answer in Zaril's party's random chat topic 13, under \"We told them everything we knew.\" (patched topic; was \"news\").",
+  "evidence": "talk_zaril chat block 13; asm bar 98 -> 99"
+ },
+ {
+  "ref": "5:97",
+  "note": "Talk // Talk: told them",
+  "verdict": "right",
+  "actual": "Gaura's answer in the same chat, under \"We told them everything we knew.\" (patched topic).",
+  "evidence": "talk_zaril chat block 13; asm bar 98 -> 99"
+ },
+ {
+  "ref": "5:103",
+  "note": "The shadow appears (opens every speech)",
+  "verdict": "right",
+  "actual": "The narration that opens every speech from the shadow: the mysterious man's four (5:105, 106, 107, 108-111) and Agan's (5:112).",
+  "evidence": "handler 26 talk_scene_warning (both scripts) and handler 27 talk_scene_agan: first op 'say2 103'"
+ },
+ {
+  "ref": "5:104",
+  "note": "The shadow melts away (closes speeches 1-4)",
+  "verdict": "right",
+  "actual": "The narration that closes every one of the mysterious man's speeches, the long Area Z one included (not Agan's).",
+  "evidence": "handler 26: both scripts end 'say2 104'; handler 27 has none"
+ },
+ {
+  "ref": "5:105",
+  "note": "Speech 1: the warning in Area B",
+  "verdict": "right",
+  "actual": "The mysterious man's speech in Area B: stepping onto his square there, if nobody in your party holds the title from the King. Framed by 5:103 and 5:104.",
+  "evidence": "MAZE square_arrive case 0x68: area 0x17-0x1b -> entry 1; talk_scene_warning talk_str_b = 1 + 0x68"
+ },
+ {
+  "ref": "5:106",
+  "note": "Speech 2: \"you have scorned my warning\"",
+  "verdict": "right",
+  "actual": "The mysterious man's speech in Area D (areas 0x20-0x23): stepping onto his square there, if nobody holds the King's title. Framed by 5:103 and 5:104.",
+  "evidence": "MAZE square_arrive case 0x68: area 0x20-0x23 -> entry 2 -> talk_str_b 0x6a"
+ },
+ {
+  "ref": "5:107",
+  "note": "Speech 3: \"beyond this point lies the real world\"",
+  "verdict": "right",
+  "actual": "The mysterious man's speech in Area E (areas 0x24-0x27): stepping onto his square there, if nobody holds the King's title. Framed by 5:103 and 5:104.",
+  "evidence": "MAZE square_arrive case 0x68: area 0x24-0x27 -> entry 3 -> talk_str_b 0x6b"
+ },
+ {
+  "ref": "5:108",
+  "note": "Speech 4: the being in Area Z, box 1 of 4",
+  "verdict": "right",
+  "actual": "The first box of the mysterious man's long speech in Area Z (area 0x2b), on stepping onto his square there, if nobody holds the King's title. 5:109-111 follow, then 5:104.",
+  "evidence": "MAZE square_arrive case 0x68: area 0x2b -> entry 4; talk_scene_warning long script"
+ },
+ {
+  "ref": "5:109",
+  "note": "Speech 4, box 2: the journey and the accident",
+  "verdict": "right",
+  "actual": "The following boxes of the same Area Z speech, in order.",
+  "evidence": "talk_scene_warning long script: say 108 | 109 | 110 | 111"
+ },
+ {
+  "ref": "5:110",
+  "note": "Speech 4, box 3: you, the lesser beings",
+  "verdict": "right",
+  "actual": "The following boxes of the same Area Z speech, in order.",
+  "evidence": "talk_scene_warning long script: say 108 | 109 | 110 | 111"
+ },
+ {
+  "ref": "5:111",
+  "note": "Speech 4, box 4: \"face my father, who is also myself\"",
+  "verdict": "right",
+  "actual": "The following boxes of the same Area Z speech, in order.",
+  "evidence": "talk_scene_warning long script: say 108 | 109 | 110 | 111"
+ },
+ {
+  "ref": "5:112",
+  "note": "Agan: a different figure from the same shadow",
+  "verdict": "right",
+  "actual": "Agan's speech: once per game, on stepping onto his square, after the shadow narration 5:103 but under his own portrait. No closing narration follows.",
+  "evidence": "MAZE square_arrive case 0x67 (npc_flags bit 23, once) -> handler 27 'say2 103 | load 19 | say 112 | close'"
+ },
+ {
+  "ref": "5:113",
+  "note": "The same",
+  "verdict": "wrong",
+  "actual": "Never plays. It's a duplicate of Zaril's greeting 5:2 that no code picks, original or patched.",
+  "evidence": "greet_zaril/talk_zaril never store 0x71; C-talk-lines: not found"
+ },
+ {
+  "ref": "5:115",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Never plays. No NPC party has an identify service in the code, original or patched; this log line is left over from a cut feature.",
+  "evidence": "C-talk.md bug 11; no handler or asm stores it"
+ },
+ {
+  "ref": "5:116",
+  "note": "Menu labels",
+  "verdict": "wrong",
+  "actual": "Never plays. Zaril's party has no rescue service (only Guy's, Balbo's and Fontana's do, and none of them uses a \"we asked\" line for it).",
+  "evidence": "C-talk.md 5 (no scan in talk_zaril); no handler or asm stores 0x74"
+ },
+ {
+  "ref": "5:119",
+  "note": "Zaril's party rescued // Zaril's party rescued, beside the lab door in Area B",
+  "verdict": "wrong",
+  "actual": "Not a rescue: this plays before the Chimera Warrior fight, when Zaril's party is being attacked. On stepping onto the square in Area B (by the laboratory door, per the walkthrough), before that fight has been won, a short scene plays: Gaura groans (5:118), Zaril yells \"Whoa!!\" (5:119), Fritillaria cries \"Help!!\" (5:120) and the narration says \"A party suddenly appeared before us.\" (5:121). Right after, the event text says the party flees into the dark in terror and comes back twisted together into one huge monster that attacks you (EVENTMES 150, or 194 if nobody has met Zaril). Here Zaril yells.",
+  "evidence": "MAZE square_arrive case 0x69: talk 0x1c (talk_scene_zaril_attacked, ends -5), then event_show 0x96/0xc2 and the fight; story_flags 0x1000 set only after the fight (MAZE 0x800c0748)"
+ },
+ {
+  "ref": "5:120",
+  "note": "Zaril's party rescued",
+  "verdict": "wrong",
+  "actual": "Not a rescue: this plays before the Chimera Warrior fight, when Zaril's party is being attacked. On stepping onto the square in Area B (by the laboratory door, per the walkthrough), before that fight has been won, a short scene plays: Gaura groans (5:118), Zaril yells \"Whoa!!\" (5:119), Fritillaria cries \"Help!!\" (5:120) and the narration says \"A party suddenly appeared before us.\" (5:121). Right after, the event text says the party flees into the dark in terror and comes back twisted together into one huge monster that attacks you (EVENTMES 150, or 194 if nobody has met Zaril). Here Fritillaria cries for help.",
+  "evidence": "MAZE square_arrive case 0x69: talk 0x1c (talk_scene_zaril_attacked, ends -5), then event_show 0x96/0xc2 and the fight; story_flags 0x1000 set only after the fight (MAZE 0x800c0748)"
+ },
+ {
+  "ref": "5:121",
+  "note": "Zaril's party rescued",
+  "verdict": "wrong",
+  "actual": "Not a rescue: this plays before the Chimera Warrior fight, when Zaril's party is being attacked. On stepping onto the square in Area B (by the laboratory door, per the walkthrough), before that fight has been won, a short scene plays: Gaura groans (5:118), Zaril yells \"Whoa!!\" (5:119), Fritillaria cries \"Help!!\" (5:120) and the narration says \"A party suddenly appeared before us.\" (5:121). Right after, the event text says the party flees into the dark in terror and comes back twisted together into one huge monster that attacks you (EVENTMES 150, or 194 if nobody has met Zaril). Here the narration says a party suddenly appeared.",
+  "evidence": "MAZE square_arrive case 0x69: talk 0x1c (talk_scene_zaril_attacked, ends -5), then event_show 0x96/0xc2 and the fight; story_flags 0x1000 set only after the fight (MAZE 0x800c0748)"
+ }
+]
