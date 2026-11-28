@@ -1210,6 +1210,37 @@ None is fixed; each needs Chris's call.
 - **Cresson's and Bergamot's name checks (4:12, 4:14, and so 4:21) can't match**: signed
   loads (lb at 0x800d8d64, 0x800d8858, 0x800d88d8) against unsigned name bytes, the
   fault in 2.9; DIMGUIL's compare includes the 0xff end marker.
+  **Plan to restore them (2026-11-28, not started; needs Chris's go-ahead).** Confirmed
+  in the code from the original disc: both pickers compare the party's own members (not
+  the tavern, unlike 2.9's), and the only faults are the signed list loads (`lb`,
+  0x80620010, at 0x800d8858 and 0x800d88d8 for Bergamot, 0x800d8d64 for Cresson) and the
+  names, which a name typed on the Latin grid can't match. The lists, copied to the stack:
+  - 0x800a84a4, 8 bytes: マルグダ `95 9f 7e b6 86 b6 ff 40` (Bergamot's first name).
+  - 0x800a84ae, 7 bytes: アラビク `77 9d 91 b6 7e ff 40`.
+  - 0x800a84b8, 10 bytes: DIMGUIL `0e 13 17 11 1f 13 16 ff 40 00`, already Latin (A = 0x0b).
+  Each slot has 10 bytes of room. The length is in two places per loop: `slti 8` /
+  `addiu v1, 8` at 0x800d8874 / 0x800d8888, `slti 7` / `addiu 7` at 0x800d88f4 /
+  0x800d8908, `slti 10` / `addiu 10` at 0x800d8d80 / 0x800d8d94.
+  1. Make the three loads `lbu` (one word each), as Lychee's fix did.
+  2. Put the names in Latin: MARGUDA (7 letters + ff 40 = 9 bytes) and ARABIK (8 bytes),
+     with each loop's two length words raised to match. DIMGUIL keeps its bytes.
+  3. Letter case: the rude-name list matched ALL CAPS and Capitalized by holding both
+     spellings; these have one slot each. Either keep ALL CAPS only (the change above,
+     nothing else), or fold case with a short hook in each loop (a name byte in a-z,
+     0x25-0x3e, less 0x1a), placed in free space found the way 2.4's was.
+  4. Check nothing else reads the lists, and that bugfix_cresson_greeting.asm's hook at
+     0x800d8dbc doesn't touch the DIMGUIL loop (it's after it, in the level test).
+  5. Emulator test in the style of `rips/re/work/P3-bugs/rosea/guy_test.py`, test names
+     set in RAM (a test only, never a public screenshot): a party with Marguda and Arabik,
+     Decipher started, someone under 50 and not every spell known, gets 4:12; one with
+     only one of them doesn't; a member named DIMGUIL gets 4:14; near-misses ("Dimguils",
+     "MARGUD") don't. 4:21 needs DIMGUIL, max HP over 9,999, everyone level 100 or more and
+     the Decipher table finished (1 in 5), so it's tested by setting those in RAM.
+  6. Build, read the whole log, run a suite round on that disc (asm/ changed), then
+     publish_test.sh; log it in bugs.md, engine-notes and writeup-notes.
+  The English lines already name them (4:12, 4:14, 4:21); nothing to retranslate. Who
+  Marguda and Arabik are is unknown: the names appear nowhere else in the game's text, and
+  a web search found nothing.
 - **Cresson's "frightening person" topic (4:111-113) can't come up**: it needs the
   WAREHOUSE word typed in Area X (story_flags bit 6), but the test runs only for parties
   that haven't entered Area X yet (0x800d788c-0x800d78ec).
