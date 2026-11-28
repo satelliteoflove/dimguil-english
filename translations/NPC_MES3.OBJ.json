@@ -677,7 +677,7 @@
                 {
                     "length": 68,
                     "source": "NA",
-                    "translation": "Fontana\n\"I'm Fontana. I'm only 13, but I'm a\n Samurai.\n\r My family is a samurai house,\n so I was born one, you see.\"",
+                    "translation": "Fontana\n\"I'm Fontana. I'm only 13, but I'm a Samurai.\n I'm from a samurai family, so I was born a Samurai.\"",
                     "addStringTerminator": true
                 },
                 {
@@ -935,13 +935,13 @@
                 {
                     "length": 69,
                     "source": "NA",
-                    "translation": "Fontana\n\"Are you a professional rescue squad?\n I'm sorry, I overstepped.\n\r Please forgive me.\"",
+                    "translation": "Fontana\n\"Oh, are you a professional rescue squad?\n I'm sorry, I didn't mean to butt in.\n\r Please forgive me.\"",
                     "addStringTerminator": true
                 },
                 {
                     "length": 143,
                     "source": "NA",
-                    "translation": "Fontana\n\"Um, have you found anything good?\n\r We got some items out of a chest,\n but we haven't identified them yet.\n\r What do you say? Would you like to buy\n one of the three items\n we picked up?\"",
+                    "translation": "Fontana\n\"Um, have you found anything good?\n\r We got some items out of a chest,\n but we haven't identified them yet.\n\r What do you say? Would you like to buy\n one of the three items we picked up?\"",
                     "addStringTerminator": true
                 },
                 {
@@ -971,13 +971,13 @@
                 {
                     "length": 75,
                     "source": "NA",
-                    "translation": "Fontana\n\"Oh, dear. If you don't have any money,\n please say so up front.\n\r I got my hopes up and everything.\"",
+                    "translation": "Fontana\n\"Oh, man. If you don't have any money,\n please say so up front.\n\r I got my hopes up and everything.\"",
                     "addStringTerminator": true
                 },
                 {
                     "length": 67,
                     "source": "NA",
-                    "translation": "Fontana\n\"I see.\n Well, if you don't find good items\n\r yourself, there's no thrill in it.\"",
+                    "translation": "Fontana\n\"I see. Well, finding good items on your own\n is what makes it exciting, after all.\"",
                     "addStringTerminator": true
                 },
                 {
@@ -1193,7 +1193,7 @@
                 {
                     "length": 56,
                     "source": "NA",
-                    "translation": "Fontana\n\"Zaril, who used to be with us,\n has formed a party of his own...\"",
+                    "translation": "Fontana\n\"Zaril was with us until just recently...\n Now he's made a party of his own...\"",
                     "addStringTerminator": true
                 },
                 {
@@ -1217,7 +1217,7 @@
                 {
                     "length": 81,
                     "source": "NA",
-                    "translation": "Fontana\n\"Have you met the scholars down in the\n Shrine Vaults? They'll explain things\n\r you don't understand. They're very kind.\"",
+                    "translation": "Fontana\n\"Have you met the scholars\n in the Shrine Vaults?\n\r They're very kind. They'll explain\n anything you don't understand.\"",
                     "addStringTerminator": true
                 },
                 {

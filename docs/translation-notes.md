@@ -1047,6 +1047,15 @@ there for the writers to use. よろしくおねがいします after an offer t
 "I hope we can count on each other!" (3:74), not an office email's "We look forward to
 working with you". The statue "has" a slot (3:68, ありました of discovery), and 3:67 and
 3:88 are rewrapped so no line ends on "of" or "an".
+Part 2 (voice-fontana-2). 3:154 plays when you turn down his rescue offer (read in the
+code; the scene had it as "they were your own party"), so 差し出がましいことをしました is
+him apologizing for offering: "I'm sorry, I didn't mean to butt in." (Chris) for the
+adult "I overstepped". 3:161 plays when you turn down his sale; 自分の力で…感動も無い
+ですからね supplies your reason and agrees with it: "finding good items on your own is
+what makes it exciting, after all." (Chris), where "there's no thrill in it" left "it"
+hanging. 参りましたね is "Oh, man." (3:160), not an old lady's "Oh, dear". 3:197 is two
+plain sentences, a hurt kid's mutter rather than a relative clause; 3:111, 3:155 and
+3:201 are rewrapped.
 
 The "news" Talk topic (topic-news, 2026-11-09). The bottom-bar line 何か新しい情報はないかと
 尋ねてみた was "We asked if they had any news." 情報 is "information", wider than news, and
