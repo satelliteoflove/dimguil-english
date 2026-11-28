@@ -908,7 +908,8 @@ patches in `asm/`.
   MARGDA and ALAVIK; Alavik's loop is 8 bytes. Both pickers save ra in the prologue, so
   the jal is safe. Tested in the emulator. The DIMGUIL branch's 1-in-5 pick (0x800d8e64)
   has a boys/girls arm without the mixed-party case, which since bugs.md 2.4 leaves
-  talk_str_a unstored for a mixed party (0x800d8ef8); see bugs.md 2.11.
+  talk_str_a unstored for a mixed party (0x800d8ef8); that branch now goes to the main
+  chain's s1 test (0x800d8fa4) and on to 4:20 (bugs.md 2.11).
 - The tavern joke names use the same kind of compare (bugs.md 2.9). Lychee's 1:68
   'Mule' (8 bytes at 0x800a1ea8, アイテムもち), Lilia's 1:75 / 3:48 'Richguy' (6 bytes at
   0x800a1f34 and 0x800a694c, かねもち) and Alba's 2:50 'Appraiser' (6 bytes at

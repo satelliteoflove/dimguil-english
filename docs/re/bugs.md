@@ -1259,14 +1259,17 @@ None is fixed; each needs Chris's call.
   DIMGUIL with max HP 10,000, everyone level 100 and the table finished (40 trials,
   Cresson 14): 4:14, 4:15, 4:16 and 4:21 (4 times). [emu]
 
-  **Found by the test, not fixed:** in that last case Cresson four times showed 4:0
+  **Found by the test, then fixed:** in that last case Cresson four times showed 4:0
   ("Robed elf: Oh? More visitors?") under his own portrait. The DIMGUIL branch's fourth
   pick is the boys/girls choice from 2.4 without its mixed-party arm: s0 clear gives 4:18,
   s1 clear 4:19, and with both set (a mixed party, since 2.4's fix) it jumps to the end
   at 0x800d8ef8 (`bnez v0, 0x800d9014`) without storing talk_str_a, so whatever was there
   plays. Before 2.4 the branch always gave 4:18, and before this fix nothing reached it.
   The one-word fix is to retarget that branch to 0x800d8fa4, the main chain's s1 test,
-  which then goes on to 4:20 "my good fellows" for a mixed party. Waiting on Chris.
+  which then goes on to 4:20 "my good fellows" for a mixed party. **Fixed** (Chris,
+  2026-11-28; fcbe9cc, in bugfix_name_checks.asm). Same 40 trials on the fixed build:
+  Cresson 4:14, 4:15, 4:16, 4:20 (4 times, where 4:0 had been) and 4:21; no stale line.
+  Margda + alavik and Dimguil re-run: unchanged (4:12 6 of 6, 4:14 4 of 4). [emu]
 - **Cresson's "frightening person" topic (4:111-113) can't come up**: it needs the
   WAREHOUSE word typed in Area X (story_flags bit 6), but the test runs only for parties
   that haven't entered Area X yet (0x800d788c-0x800d78ec).

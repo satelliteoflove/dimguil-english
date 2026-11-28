@@ -1089,5 +1089,7 @@ save, the game stopped on the town logo over six "Empty" boxes, every time.
   More visitors?" under his own portrait. The DIMGUIL branch's "boys or girls" pick has no
   arm for a mixed party, which only became possible when an earlier fix (bugs.md 2.4)
   taught his greeting to tell boys from girls. Before that, and before this fix, nothing
-  reached it. Before/after shots: rips/re/work/namechecks/out/.
-- Commits: 81feda1 (fix) and the docs commit after it.
+  reached it. One instruction now sends a mixed party on to "Well, my good fellows",
+  as his normal greeting does (Chris approved). Before/after shots:
+  rips/re/work/namechecks/out/big/t01_sp2_0_* and out/big_fixed/t01_sp2_20_*.
+- Commits: 81feda1 (fix), 219496a (results), fcbe9cc (the mixed-party arm).
