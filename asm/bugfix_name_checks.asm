@@ -53,6 +53,16 @@
     jal     name_fold           ; was: lb v0, 0x10(v1)
     lbu     v0, 0x10(v1)        ; was: nop
 
+; --- Cresson's DIMGUIL branch: the mixed-party arm ---
+; The branch's 1-in-5 pick (from 0x800d8e64) has 2.4's boys/girls choice without its
+; mixed-party case: s0 clear 4:18, s1 clear 4:19, and with both set (a mixed party, since
+; bugfix_cresson_greeting.asm) it jumped to the end without storing talk_str_a, so a
+; stale line played (Cleo's 4:0 in the test). It now goes to the main chain's s1 test,
+; which, s1 being set, goes on to t6's test and 4:20 "my good fellows", with v1 set up as
+; that path needs. Chris approved, 2026-11-28.
+.org 0x800d8ef8
+    bnez    v0, 0x800d8fa4      ; was: bnez v0, 0x800d9014 (delay slot lui v0 unchanged)
+
 .org 0x800a82a8
 .area 0x800a82c4 - .
 name_fold:                      ; a0 = a name byte; a lowercase letter becomes its capital
