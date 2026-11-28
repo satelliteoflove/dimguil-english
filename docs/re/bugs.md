@@ -1242,6 +1242,31 @@ None is fixed; each needs Chris's call.
      publish_test.sh; log it in bugs.md, engine-notes and writeup-notes.
   4:12's English says "Marguda and Arabik"; it would change to Margda and Alavik, a
   translation edit for Chris to approve.
+
+  **Restored** (Chris, 2026-11-28: both checks, Margda and Alavik, any capitalization).
+  `asm/bugfix_name_checks.asm`: each loop's list load is now a `jal name_fold` with the
+  load, unsigned, in its delay slot; name_fold (7 words at 0x800a82a8, the rest of
+  Cresson's chat array after 2.4's code) turns a lowercase letter into its capital. The
+  lists hold MARGDA and ALAVIK; Alavik's loop compares 8 bytes, not 7. 4:12's English
+  names them Margda and Alavik. [code]
+
+  Emulator (`rips/re/work/namechecks/namecheck_test.py`, output in `out/`; the scholars'
+  greeting from npc_talkmode.state by RAM writes, as in 2.4's test; 12 trials a case,
+  Bergamot 6 of them, Cresson 4): Margda + alavik and MARGDA + ALAVIK with the Decipher
+  table started got 4:12 on 6 of 6; Margda alone, or Margd + Alaviks, got his usual 4:134;
+  Margda + Alavik with the table untouched got 4:11, as the code orders it. Dimguil and
+  dimguil got Cresson's 4:14 on 4 of 4; Dimguils and a party with no such name got 4:20.
+  DIMGUIL with max HP 10,000, everyone level 100 and the table finished (40 trials,
+  Cresson 14): 4:14, 4:15, 4:16 and 4:21 (4 times). [emu]
+
+  **Found by the test, not fixed:** in that last case Cresson four times showed 4:0
+  ("Robed elf: Oh? More visitors?") under his own portrait. The DIMGUIL branch's fourth
+  pick is the boys/girls choice from 2.4 without its mixed-party arm: s0 clear gives 4:18,
+  s1 clear 4:19, and with both set (a mixed party, since 2.4's fix) it jumps to the end
+  at 0x800d8ef8 (`bnez v0, 0x800d9014`) without storing talk_str_a, so whatever was there
+  plays. Before 2.4 the branch always gave 4:18, and before this fix nothing reached it.
+  The one-word fix is to retarget that branch to 0x800d8fa4, the main chain's s1 test,
+  which then goes on to 4:20 "my good fellows" for a mixed party. Waiting on Chris.
 - **Cresson's "frightening person" topic (4:111-113) can't come up**: it needs the
   WAREHOUSE word typed in Area X (story_flags bit 6), but the test runs only for parties
   that haven't entered Area X yet (0x800d788c-0x800d78ec).

@@ -895,6 +895,20 @@ patches in `asm/`.
   0x80089ac0 by an 11-word routine over the unreferenced save-rename at 0x800ab384. The
   'Mule' load (0x800bebc8) is unchanged. Only one {ff12} buffer: Guy's 1:114 in the same
   greeting shows the same name, as Alstron's copied lines already could.
+- The scholars' name checks (2026-11-28, bugs.md 2.11). Bergamot (greet_bergamot_line
+  0x800d85e8) greets members named after Wizardry II's Princess Margda and Prince Alavik
+  (4:12) and Cresson (greet_cresson_line 0x800d8c98) a member named after the god
+  DIMGUIL (4:14, and 4:21 in the same branch). The lists are at 0x800a84a4 (マルグダ, 8
+  bytes compared), 0x800a84ae (アラビク, 7) and 0x800a84b8 (DIMGUIL already in Latin, 10),
+  copied to the stack each call; both pickers compare the party's own members. Neither
+  could match: `lb` list loads (0x800d8858, 0x800d88d8, 0x800d8d64), and kana names the
+  Latin grid can't type. Now `asm/bugfix_name_checks.asm`: each load is a `jal
+  name_fold` (0x800a82a8, 7 words) with an `lbu` in the delay slot; name_fold makes a
+  lowercase name byte (0x25-0x3e) its capital, so any capitalization matches. Lists hold
+  MARGDA and ALAVIK; Alavik's loop is 8 bytes. Both pickers save ra in the prologue, so
+  the jal is safe. Tested in the emulator. The DIMGUIL branch's 1-in-5 pick (0x800d8e64)
+  has a boys/girls arm without the mixed-party case, which since bugs.md 2.4 leaves
+  talk_str_a unstored for a mixed party (0x800d8ef8); see bugs.md 2.11.
 - The tavern joke names use the same kind of compare (bugs.md 2.9). Lychee's 1:68
   'Mule' (8 bytes at 0x800a1ea8, アイテムもち), Lilia's 1:75 / 3:48 'Richguy' (6 bytes at
   0x800a1f34 and 0x800a694c, かねもち) and Alba's 2:50 'Appraiser' (6 bytes at

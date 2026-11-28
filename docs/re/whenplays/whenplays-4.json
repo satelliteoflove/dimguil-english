@@ -87,8 +87,8 @@
   "ref": "4:12",
   "note": "Greetings that react to your party",
   "verdict": "incomplete",
-  "actual": "Never plays. Written for a party with members named Marguda (マルグダ) and Arabik (アラビク), but the name check loads the stored names signed (lb), so kana bytes of 0x80 and up never match (the same fault as bugs.md 2.9's name checks). Code read; not in bugs.md yet.",
-  "evidence": "greet_bergamot_line 0x800d85e8: lb at 0x800d8858/0x800d88d8 vs lbu name; talk_str_a 0xc"
+  "actual": "Bergamot's greeting on a return visit before the control-room battle (once someone has been introduced to all three scholars) when the party has members named Margda and Alavik (Wizardry II's royal siblings; any capitalization), someone under 50, not every spell known, and the Decipher table started. Restored by asm/bugfix_name_checks.asm (2026-11-28); the original could never match.",
+  "evidence": "greet_bergamot_line 0x800d85e8: lb at 0x800d8858/0x800d88d8 vs lbu name; talk_str_a 0xc; emulator test 2026-11-28, rips/re/work/namechecks"
  },
  {
   "ref": "4:13",
@@ -101,8 +101,8 @@
   "ref": "4:14",
   "note": "Greetings that react to your party",
   "verdict": "incomplete",
-  "actual": "Never plays. Written for a party with a member named DIMGUIL, but the check compares 10 bytes including the name's end marker 0xff, with the list loaded signed (lb), so it never matches. Code read; not in bugs.md yet.",
-  "evidence": "greet_cresson_line 0x800d8c98: lb at 0x800d8d64 vs lbu name; talk_str_a 0xe"
+  "actual": "Cresson's greeting on a return visit before the control-room battle when a party member is named DIMGUIL (any capitalization). With max HP over 9,999, everyone level 100 or more and the Decipher table finished, it's one of five at random instead. Restored by asm/bugfix_name_checks.asm (2026-11-28); the original could never match.",
+  "evidence": "greet_cresson_line 0x800d8c98: lb at 0x800d8d64 vs lbu name; talk_str_a 0xe; emulator test 2026-11-28, rips/re/work/namechecks"
  },
  {
   "ref": "4:15",
@@ -150,8 +150,8 @@
   "ref": "4:21",
   "note": "Greetings that react to your party",
   "verdict": "incomplete",
-  "actual": "Never plays. Its only working route is the DIMGUIL branch (1 in 5, with max HP over 9,999, everyone level 100+ and every Decipher entry filled in), and the DIMGUIL name check can never match (see 4:14). Its other route needs a flag (t6) that's never set.",
-  "evidence": "greet_cresson_line 0x800d8e64 (rand_upto(4) case 4) and 0x800d8fe0"
+  "actual": "Cresson's greeting, 1 in 5, when a member is named DIMGUIL, someone has max HP over 9,999, everyone is level 100 or more and the Decipher table is finished. Restored by asm/bugfix_name_checks.asm (2026-11-28).",
+  "evidence": "greet_cresson_line 0x800d8e64 (rand_upto(4) case 4) and 0x800d8fe0; emulator test 2026-11-28, rips/re/work/namechecks"
  },
  {
   "ref": "4:22",

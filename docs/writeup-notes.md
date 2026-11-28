@@ -1065,3 +1065,29 @@ save, the game stopped on the town logo over six "Empty" boxes, every time.
   disc 97b6d91f9ba982e18e722dfb0ae2cd61, all 14 blocks (`rips/zarilfix/verify3/`); the
   original table on the same disc in `rips/zarilfix/orig3/` (zpreview.py VARIANT=orig). The first fix's shots are in
   `rips/zarilfix/verify/`.
+
+### Bergamot's royals and Cresson's god: two name checks that never matched (2026-11-28)
+
+- Cause: Bergamot has a greeting for a party with members named マルグダ and アラビク
+  (4:12, "Margda and Alavik, the pair of you! I'd heard you'd gone missing"), and Cresson
+  one for a member named DIMGUIL, the god's name (4:14, "you had better change your
+  name"). Both compare loops load the list's bytes signed, so the 0xff terminator never
+  equals the name's 255 (the same slip as Lychee's filter). Found by the "when it plays"
+  check of the review tool's notes against the code. Who the pair were was a puzzle: the
+  names appear nowhere else in the game, and Chris was ready to leave it as cut content
+  unless the reason could be found. They're Princess Margda and Prince Alavik of
+  Llylgamyn, Wizardry II's royal siblings; Alavik vanished underground with Davalpus.
+- Fix: `asm/bugfix_name_checks.asm`, the three loads unsigned, the names in Sir-Tech's
+  spellings, and a 7-word routine that folds lowercase to capitals so Margda, MARGDA and
+  margda all match (Chris's choice; the list has room for one spelling). 4:12's English
+  went from "Marguda and Arabik" to "Margda and Alavik".
+- Numbers: emulator, 12 trials a case. 4:12 on 6 of 6 of Bergamot's turns for both
+  capitalizations; never for one name alone or near misses (Margd, Alaviks). 4:14 on 4
+  of 4 of Cresson's for Dimguil and dimguil, never for Dimguils. 4:21 (DIMGUIL, max HP
+  over 9,999, everyone level 100, Decipher finished) 4 times in 14 of his turns.
+- Second bug, found by the test: in that last setup Cresson sometimes said Cleo's "Oh?
+  More visitors?" under his own portrait. The DIMGUIL branch's "boys or girls" pick has no
+  arm for a mixed party, which only became possible when an earlier fix (bugs.md 2.4)
+  taught his greeting to tell boys from girls. Before that, and before this fix, nothing
+  reached it. Before/after shots: rips/re/work/namechecks/out/.
+- Commits: 81feda1 (fix) and the docs commit after it.
