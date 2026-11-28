@@ -562,8 +562,8 @@ never sure of; 143 "You owe me one").
 Cephala; 148 a failure, "It won't come off."
 
 **3.12 Recovering your dead (151-154, 281).** Not flagged.
-Fontana offers to take a wiped-out party back; 154 "Are you a professional rescue
-squad?"
+Fontana offers to take a wiped-out party back; 153 if you say Yes, 154 if you say No
+("Are you a professional rescue squad?", read in talk_fontana).
 
 **3.13 Selling an unidentified item (155-162).** Not flagged.
 
