@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import textstatus  # noqa: E402
 
 SCENES = os.path.join(ROOT, 'rips/review/scenes')
+WHENPLAYS = os.path.join(ROOT, 'docs/re/whenplays')
 DECISIONS = os.path.join(ROOT, 'rips/review/decisions')
 MAX = 24
 
@@ -38,6 +39,18 @@ def topics(n):
         para = ' '.join(m.group(2).split())
         para = re.sub(r'(?:Not flagged|Flagged)\b[^.]*\.\s*', '', para)   # the review's bookkeeping
         out.append((title, para, sorted(seen)))
+    return out
+
+
+def checked_notes():
+    """ref -> the code's answer, for notes docs/re/whenplays/ found wrong or incomplete;
+    these win over the NPC map's topic title (server.py's checked_notes)."""
+    out = {}
+    for name in sorted(os.listdir(WHENPLAYS)) if os.path.isdir(WHENPLAYS) else []:
+        if name.endswith('.json'):
+            for x in json.load(open(os.path.join(WHENPLAYS, name), encoding='utf-8')):
+                if x.get('verdict') != 'right' and x.get('actual'):
+                    out[x['ref']] = x['actual']
     return out
 
 
@@ -72,7 +85,8 @@ def main():
         for k, chunk in enumerate(chunks, 1):
             sid = f'read{n}-{k:02d}'
             names = [t for t, _, _ in chunk]
-            lines = [{'ref': f'{n}:{i}', 'context': t} for t, _, idx in chunk for i in idx]
+            checked = checked_notes()
+            lines = [{'ref': f'{n}:{i}', 'context': checked.get(f'{n}:{i}', t)} for t, _, idx in chunk for i in idx]
             scene = {
                 'id': sid, 'kind': 'readthrough', 'file': n, 'number': None, 'order': 500 + k,
                 'title': 'Read-through: ' + (names[0] if len(names) == 1 else

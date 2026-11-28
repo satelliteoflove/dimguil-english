@@ -74,7 +74,7 @@ Needs fugashi and unidic-lite for the word splitter (rips/venv has them); withou
 them the Japanese still shows, just not split into words.
 """
 import hashlib
-import json, os, re, sqlite3, sys, threading, time
+import glob, json, os, re, sqlite3, sys, threading, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import unquote, urlparse, parse_qs
 
@@ -850,8 +850,11 @@ def scene(sid):
     if not s:
         return None
     s['version'] = scene_version(sid)
+    checked = checked_notes()
     for line, where in zip(s['lines'], settled(sid, scenes)):
         line['done_in'] = where
+        if line['ref'] in checked:
+            line['context'] = checked[line['ref']]
         n, i = parse_ref(line['ref'])
         line['jp'] = SOURCES[n][i]
         line['current'] = current(line['ref'])
@@ -1143,6 +1146,19 @@ def scene_places():
             for k, ln in enumerate(sc.get('lines', [])):
                 out.setdefault(ln['ref'], {'scene': sc.get('id'), 'title': sc.get('title'), 'index': k,
                                            'context': ln.get('context')})
+    return out
+
+
+def checked_notes():
+    """The "when it plays" notes checked against the code (docs/re/whenplays/*.json, made
+    2026-11-28 after notes written from the text alone turned out wrong): ref -> what the
+    code says, for each note found wrong, incomplete or unverified. These win over the
+    note a scene file or the NPC map gives, here and in the scene builders."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, 'docs/re/whenplays/*.json'))):
+        for x in read_json(path, []):
+            if x.get('verdict') != 'right' and x.get('actual'):
+                out[x['ref']] = x['actual']
     return out
 
 

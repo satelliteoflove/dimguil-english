@@ -47,6 +47,7 @@ def lines_of(person):
     for h in lessons.hits(every=True):
         hits.setdefault(h['ref'], []).append(f"{h['lesson']} {h['what']}: {h['match']}")
     places = srv.map_places()
+    checked = srv.checked_notes()   # notes checked against the code win over the map's
     out = []
     for n in srv.NPC_FILES:
         for i in range(len(srv.SOURCES[n])):
@@ -58,7 +59,7 @@ def lines_of(person):
             auto = [' '.join(f"{w['jp']}={w.get('en', '')}" for w in pg if not w.get('punct')) for pg in g['pages'] or []]
             out.append({'ref': ref, 'tag': cur.split('\n', 1)[0],
                         'read': status(f'NPC_MES{n}.OBJ', i)[0] == 'reviewed',
-                        'context': places.get(ref), 'plays': srv.auto_plays(ref),
+                        'context': checked.get(ref) or places.get(ref), 'plays': srv.auto_plays(ref),
                         'jp': srv.SOURCES[n][i], 'current': cur, 'copies': srv.copies_of(ref),
                         'lessons': hits.get(ref, []), 'auto_gloss': auto})
     return out
@@ -106,6 +107,7 @@ def build(path):
         sid = f'voice-{who}-{k}'
         if os.path.exists(os.path.join(srv.DECISIONS, f'{sid}.json')):
             sys.exit(f'{sid} has a decision; not rewriting it')
+    checked = srv.checked_notes()
     old = [f for f in os.listdir(srv.SCENES) if f.startswith(f'voice-{who}-')]
     for f in old:
         os.remove(os.path.join(srv.SCENES, f))
@@ -114,6 +116,10 @@ def build(path):
         lines = []
         for ln in part:
             x = {key: v for key, v in ln.items() if v not in (None, '', [])}
+            if ln['ref'] in checked and x.get('context') != checked[ln['ref']]:
+                if x.get('context'):    # a hand-written note loses to the code-checked one
+                    print(f"{ln['ref']}: note replaced by the code-checked one", file=sys.stderr)
+                x['context'] = checked[ln['ref']]
             x.setdefault('context', known[ln['ref']]['context'] or '')
             if not ln.get('faithful'):
                 x['faithful'] = known[ln['ref']]['current']
