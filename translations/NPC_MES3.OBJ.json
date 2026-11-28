@@ -881,13 +881,13 @@
                 {
                     "length": 76,
                     "source": "NA",
-                    "translation": "Cephala\n\"Identify something?\n\r Sure. But...\n please don't get mad if I fail.\n Whose item is it?\"",
+                    "translation": "Cephala\n\"Identify something?\n\r Of course. But...\n please don't get mad if I fail.\n Whose item is it?\"",
                     "addStringTerminator": true
                 },
                 {
                     "length": 41,
                     "source": "NA",
-                    "translation": "Cephala\n\"That person doesn't seem to have\n any unidentified items?\"",
+                    "translation": "Cephala\n\"Oh? But that person doesn't seem\n to have any unidentified items.\"",
                     "addStringTerminator": true
                 },
                 {
@@ -905,7 +905,7 @@
                 {
                     "length": 27,
                     "source": "NA",
-                    "translation": "Cephala\n\"Hyah!\n ...No good after all.\"",
+                    "translation": "Cephala\n\"Hyah!\n ...It didn't work after all.\"",
                     "addStringTerminator": true
                 },
                 {
@@ -1145,7 +1145,7 @@
                 {
                     "length": 44,
                     "source": "NA",
-                    "translation": "Cephala\n\"......You'd think a man his age\n would know better.\"",
+                    "translation": "Cephala\n\"......Just what is a grown man doing,\n acting like that?\"",
                     "addStringTerminator": true
                 },
                 {
@@ -1427,7 +1427,7 @@
                 {
                     "length": 122,
                     "source": "NA",
-                    "translation": "Cephala\n\"Me?\n I can use magic\n\r of any school.\n But I can't carry heavy weapons or armor.\n\r Because I'm a Bishop... or rather,\n because I'm a young girl.\"",
+                    "translation": "Cephala\n\"Me?\n I can use magic of any school.\n\r But I can't carry heavy weapons or armor.\n\r Because I'm a Bishop... or rather,\n because I'm a young girl.\"",
                     "addStringTerminator": true
                 },
                 {

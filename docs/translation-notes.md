@@ -1026,6 +1026,15 @@ a cursed item, so そんなにアイテムに好かれている is "To have an i
 and 面白い方 is "amusing". 冷たいね,アルテミシアは describes Artemisia, not her goodbye:
 "You're ice cold, Artemisia." rather than "That's cold of you" (3:87, Chris). 3:132's
 いいですよ is "Of course." (Chris).
+Part 2 (voice-cephala-2). In the Guy chat (3:181-189) the others describe a Lord who
+insists he's a Hero, and Cephala's いい歳して何やってんだか is head-shaking at a grown man
+carrying on like that, not a bad choice: "......Just what is a grown man doing, acting
+like that?" (3:189, Chris) for "You'd think a man his age would know better". 3:236's
+というか is her correcting herself, from the class rules to being a young girl who can't
+lift heavy gear (持てません); the English already said so, and an echo of 3:115 ("still
+just a girl") was dropped as unsupported (Chris). いいですよ is "Of course." again (3:145),
+3:146 follows Rosea's identical 2:136, and やっぱりダメでした is the full sentence "It didn't
+work after all." (3:149).
 
 The "news" Talk topic (topic-news, 2026-11-09). The bottom-bar line 何か新しい情報はないかと
 尋ねてみた was "We asked if they had any news." 情報 is "information", wider than news, and

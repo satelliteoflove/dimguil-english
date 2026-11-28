@@ -578,8 +578,8 @@ Links: 3:167 = 5:54; 3:172 = 5:57, 60; 3:174 = 1:194; 3:169 = 1:181.
 
 **3.16 Other parties: Guy (181-189).** Not flagged; Open question on 186.
 A man called Guy who kept saying he was a hero; Zaril: some Lord spouting about being a
-hero; Lilia: hot-blooded, stifling; Cephala: "You'd think a man his age would know
-better." 186 Lilia calls him ガイルディア (a slip, or her not bothering with his name).
+hero; Lilia: hot-blooded, stifling; Cephala: "Just what is a grown man doing,
+acting like that?" 186 Lilia calls him ガイルディア (a slip, or her not bothering with his name).
 
 **3.17 Other parties: Balbo (190-196).** Flagged 6 (194; open).
 Fontana found them scary; Zaril's first Evil Lord (192, = 5:63); Artemisia: Kiku was
