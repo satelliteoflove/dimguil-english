@@ -1,0 +1,884 @@
+[
+ {
+  "ref": "2:130",
+  "note": "Healing: you ask Rosea to revive a dead member; Kadorto is cast on the next page / Healing",
+  "verdict": "right",
+  "actual": "Rosea's Kadorto, at Balbo's stage 3 only (from your first entry into Area C), when the member you pick is dead or ashes. Rosea's heal offer comes on a Talk press once everyone in your party has been introduced to Balbo: half the time Talk tries a service, and if someone is hurt (any status, or HP at 1/5 of max or lower) it's a heal offer half of those times, Rosea's or Balbo's at 50/50. The bar shows 2:267 \"We asked them for healing.\", Rosea says 2:124, and you pick a member. Her dead check comes before her 20% out-of-magic roll, so once she's picked it's certain, and NPC Kadorto always works: free, full HP, no VIT or age cost, so the Temple warning is moot in this code. (If the dead member also still has a poison, paralysis or stone bit, her Madi check comes first and she plays 2:129 instead, which doesn't raise them.) After any of her results except \"they look healthy\" the menu drops to Leave for the rest of the meeting.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e, state 0x32 Rosea branch (block 12), heal array sp+0x1350: (npc_stage & 0x40) and status & 0x180 -> block 18 'face 6,2 | say 130 | cure 6'; status & 0x64 tested first (block 17); C-talk.md 5 'NPC Kadorto always works'"
+ },
+ {
+  "ref": "2:131",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Rosea's 20% \"out of magic\" roll. It comes after her status checks, so it only lands on a member she'd otherwise heal for HP (or, at stages 1-2, one who is stoned, which she has no cure for). Rosea's heal offer comes on a Talk press once everyone in your party has been introduced to Balbo: half the time Talk tries a service, and if someone is hurt (any status, or HP at 1/5 of max or lower) it's a heal offer half of those times, Rosea's or Balbo's at 50/50. The bar shows 2:267 \"We asked them for healing.\", Rosea says 2:124, and you pick a member. After any of her results except \"they look healthy\" the menu drops to Leave for the rest of the meeting.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e, state 0x32 Rosea branch (block 12), heal array sp+0x1350: rand_upto(99) < 0x14 -> block 19 'say 131'"
+ },
+ {
+  "ref": "2:132",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Rosea's HP heal at Balbo's stage 1: the member you pick has no status she treats and HP below max. She casts Dial (2d8 HP). Rosea's heal offer comes on a Talk press once everyone in your party has been introduced to Balbo: half the time Talk tries a service, and if someone is hurt (any status, or HP at 1/5 of max or lower) it's a heal offer half of those times, Rosea's or Balbo's at 50/50. The bar shows 2:267 \"We asked them for healing.\", Rosea says 2:124, and you pick a member. After any of her results except \"they look healthy\" the menu drops to Leave for the rest of the meeting.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e, state 0x32 Rosea branch (block 12), heal array sp+0x1350: (npc_stage & 0x10) and hp < max_hp -> block 20 'say 132 | cure 2'"
+ },
+ {
+  "ref": "2:133",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Rosea's HP heal at Balbo's stage 2 (from Fontana's party splitting up, or your first entry into Area B, until you first enter Area C): Dialma (3d8 HP). Rosea's heal offer comes on a Talk press once everyone in your party has been introduced to Balbo: half the time Talk tries a service, and if someone is hurt (any status, or HP at 1/5 of max or lower) it's a heal offer half of those times, Rosea's or Balbo's at 50/50. The bar shows 2:267 \"We asked them for healing.\", Rosea says 2:124, and you pick a member. After any of her results except \"they look healthy\" the menu drops to Leave for the rest of the meeting.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e, state 0x32 Rosea branch (block 12), heal array sp+0x1350: (npc_stage & 0x20) -> block 21 'say 133 | cure 4'"
+ },
+ {
+  "ref": "2:134",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Rosea's HP heal at Balbo's stage 3: Madi (full HP). Patched game only: the original's block played 2:135 \"I see... Do take care.\" here, and this line never showed. Rosea's heal offer comes on a Talk press once everyone in your party has been introduced to Balbo: half the time Talk tries a service, and if someone is hurt (any status, or HP at 1/5 of max or lower) it's a heal offer half of those times, Rosea's or Balbo's at 50/50. The bar shows 2:267 \"We asked them for healing.\", Rosea says 2:124, and you pick a member. After any of her results except \"they look healthy\" the menu drops to Leave for the rest of the meeting.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e, state 0x32 Rosea branch (block 12), heal array sp+0x1350: (npc_stage & 0x40) -> block 22; asm/bugfix_rosea_madi_line.asm (0x800a4df0/0x800a4df6: say 135 -> 134, face 4 -> 0), bugs.md 1.2"
+ },
+ {
+  "ref": "2:135",
+  "note": "Healing",
+  "verdict": "incomplete",
+  "actual": "In the patched game this is only Rosea's reply when you back out of her heal offer: she has asked who to heal (2:124) and you cancel the member pick instead of choosing anyone. So \"Do take care\" answers a refusal, not a finished heal. (The original also played it after her stage-3 Madi; the patch gives that block 2:134.) The menu then drops to Leave for the rest of the meeting.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e, state 0x32 Rosea branch (block 12), heal array sp+0x1350: state 0x32, DAT_80079566 == 3 (cancel) with talk_block 12 -> block 23 'face 6,4 | say 135'; talk_menu &= 0xfe; bugs.md 1.2"
+ },
+ {
+  "ref": "2:138",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. Rosea's identify exchange (2:137-141) belongs to a service no code offers, in the original or the patched game; it was left unused (bugs.md 2.1).",
+  "evidence": "no handler stores 137-141 (C-talk-lines 'not found'); C-talk.md bug 11; bugs.md 2.1"
+ },
+ {
+  "ref": "2:139",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. Rosea's identify exchange (2:137-141) belongs to a service no code offers, in the original or the patched game; it was left unused (bugs.md 2.1).",
+  "evidence": "no handler stores 137-141 (C-talk-lines 'not found'); C-talk.md bug 11; bugs.md 2.1"
+ },
+ {
+  "ref": "2:140",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. Rosea's identify exchange (2:137-141) belongs to a service no code offers, in the original or the patched game; it was left unused (bugs.md 2.1).",
+  "evidence": "no handler stores 137-141 (C-talk-lines 'not found'); C-talk.md bug 11; bugs.md 2.1"
+ },
+ {
+  "ref": "2:141",
+  "note": "Identify",
+  "verdict": "incomplete",
+  "actual": "Never plays. Rosea's identify exchange (2:137-141) belongs to a service no code offers, in the original or the patched game; it was left unused (bugs.md 2.1).",
+  "evidence": "no handler stores 137-141 (C-talk-lines 'not found'); C-talk.md bug 11; bugs.md 2.1"
+ },
+ {
+  "ref": "2:142",
+  "note": "Balbo's offer to haul a wiped party of yours to the Temple. Saying yes costs every item those characters carry (2:144 is his tell); nothing in the offer says so. / Service: collecting your dead (any time they meet you with bodies left in the maze) / Body collection: his offer (applied in scene 3; one word proposed) / Recovering your dead",
+  "verdict": "incomplete",
+  "actual": "Balbo's rescue offer. It doesn't come up just because you meet them: it's one of the services a Talk press can turn into, once everyone has been introduced. Half the time Talk tries a service, a heal offer goes first if someone's hurt, then a sale, then this, each at 50%, so about 1 Talk in 4 at best. It needs a party of yours other than the current one, from your first trip into the maze on, whose members are all paralyzed, stoned, dead, ashes or lost (not only dead, and the code doesn't look at where they are). On Yes (2:144) one such party is picked at random, sent to town (they turn up in the Temple's list) and loses every item; gold is kept. Balbo says \"Us Evil types\" whatever his alignment. In the patched game a rescued party's record is freed, so it isn't offered again.",
+  "evidence": "talk_balbo state 0x1e: rescue scan (ends 0x800c9508) (status > 0x1f for all members, any area), (progress_bits & 0x1e) && candidates && rand_upto(1)==0 -> state 0x41, rescue block 0 'say 142 | bar 143'; state 0x42 yes: area 0xff, items 0xffff; asm/bugfix_rescue_repeat.asm (0x800cad6c)"
+ },
+ {
+  "ref": "2:143",
+  "note": "Body collection: the menu question (narration)",
+  "verdict": "right",
+  "actual": "The yes/no question in the bottom bar right after Balbo's rescue offer (2:142). Yes plays 2:144, No 2:145.",
+  "evidence": "rescue block 0 'say 142 | bar 143', then state 0x42 yes/no"
+ },
+ {
+  "ref": "2:144",
+  "note": "Balbo's party, after the Jail Ogre fight; the second page of a Balbo line, so no speaker tag / Body collection: you say yes (Balbo, no name shown)",
+  "verdict": "wrong",
+  "actual": "Not tied to the Jail Ogre fight. It's Balbo's reply when you say Yes to his rescue offer (2:142-143), which a Talk press can bring up any time after introductions while one of your other parties is wiped out. His portrait is still up (new expression), but the line has no name header. The yes is when the fee is taken: every item of the rescued members is gone, which is what \"mighty fine gear... finders keepers\" refers to. Then you're back at the menu.",
+  "evidence": "talk_balbo state 0x42, yesno_cursor 0 -> rescue block 1 'face 4,1 | say 144', member items cleared; state 0x43 -> menu"
+ },
+ {
+  "ref": "2:145",
+  "note": "Body collection: you say no (Balbo, no name shown)",
+  "verdict": "right",
+  "actual": "Balbo's reply when you say No to his rescue offer (2:142-143). Back to the menu afterward.",
+  "evidence": "talk_balbo state 0x42, No or cancel -> rescue block 2 'say 145'"
+ },
+ {
+  "ref": "2:146",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Balbo's sale offer. A Talk press can turn into it once everyone has been introduced: half the time Talk tries a service, and if no heal offer comes up it's this, at 50%, when someone in your party has an empty pack slot, your party's alignment suits Balbo's (for Evil Balbo: an Evil member and no Good one, or all three alignments), and you've been into the Shrine. The three items come from a set picked by how deep you've been. The bottom bar then asks 2:147.",
+  "evidence": "talk_balbo state 0x1e: empty slot && (greet_flags & 1) && rand_upto(1)==0 && (progress_bits & 4) -> state 0x3c, sale block 0 'say 146 | bar 147'; set chosen on Yes by progress_bits"
+ },
+ {
+  "ref": "2:147",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "The yes/no question in the bottom bar after Balbo's sale offer (2:146). Yes picks the item set and plays 2:148; No plays 2:152.",
+  "evidence": "sale block 0 'say 146 | bar 147', state 0x3d yes/no"
+ },
+ {
+  "ref": "2:148",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Balbo names the price after you say Yes to his sale; {ff11} is the set's price. The bar then shows 2:150 \"Which one?\" and the picker (2:149) opens.",
+  "evidence": "state 0x3d yes -> npc_sale_set by progress_bits, sale block 1 'say -3,price,148 | bar 150' (price from DAT_80079c66)"
+ },
+ {
+  "ref": "2:149",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "The item picker after Balbo's price (2:148): the set's three items are a weapon, an armor piece and something else, plus Quit. Quit or cancel plays 2:152; a pick you can't afford plays 2:151; a purchase plays 2:266.",
+  "evidence": "state 0x3e: talk_str_b = 0x95; npc_sale 0x800b9898 prints it (mcard_print talk_str_b), cursor 0-3, 3 = quit"
+ },
+ {
+  "ref": "2:150",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Bottom-bar prompt shown with Balbo's price line (2:148), over the item picker (2:149).",
+  "evidence": "sale block 1 'say 148 | bar 150'"
+ },
+ {
+  "ref": "2:151",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Balbo, when you pick an item and your whole party's gold together is less than the price (he'd take it from one member, or pool it if no one can pay alone). Back to the menu.",
+  "evidence": "npc_sale returns -2 (total gold < price) -> sale block 2 'face 4,3 | say 151'"
+ },
+ {
+  "ref": "2:152",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Balbo, when you turn his sale down: No at \"Buy one?\" (2:147), or Quit or cancel in the item picker. Back to the menu. (The rescue array holds a copy as its block 3, but nothing plays that one.)",
+  "evidence": "state 0x3d No -> sale block 3; npc_sale returns -3 -> sale block 3 'say 152'; rescue block 3 never selected"
+ },
+ {
+  "ref": "2:153",
+  "note": "A practice fight",
+  "verdict": "incomplete",
+  "actual": "Balbo, when you choose Fight from the meeting's menu (offered until a heal or the third purchase of the meeting drops it). The bar then asks 2:154. It isn't a practice match: Yes starts a real battle with Balbo's party (NPT file 5, 7 or 8 by his stage, 9 at stage 3 late in the game), fought and paid out like a monster fight (gold and items when you win), and the lines read that way (\"Don't come cryin' when ya lose\").",
+  "evidence": "talk_balbo state 0x14 cursor 1 with talk_menu == 7 -> state 99/100, fight block 0 'say 153 | bar 154'; state 0x69 yes: encounter_id 5/7/8/9, talk_state -2; engine-notes 'NPC party fight (source 4): gold and items'"
+ },
+ {
+  "ref": "2:154",
+  "note": "A practice fight",
+  "verdict": "right",
+  "actual": "The yes/no question in the bottom bar after Balbo's 2:153. Yes starts the battle with his party (a real fight, not a practice one); No plays 2:155.",
+  "evidence": "fight block 0 'say 153 | bar 154', state 0x69"
+ },
+ {
+  "ref": "2:155",
+  "note": "A practice fight",
+  "verdict": "right",
+  "actual": "Balbo, when you say No to the fight (2:154). His portrait fades and the talk ends right after this line.",
+  "evidence": "state 0x69 No -> fight block 1 'say 155 | hide 4 | close'"
+ },
+ {
+  "ref": "2:156",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (stage 1: Balbo 2:156, Alba 2:157, Rosea 2:158, Gaura 2:159, Reiran 2:160 / stage 2-3: Balbo 2:156, Alba 2:157, Rosea 2:158, Artemisia 2:161). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 0 -> block 0 (stage 1), 0 -> block 1 (stages 2-3); chat array sp+0x17d8 block 0 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:157",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Alba's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (stage 1: Balbo 2:156, Alba 2:157, Rosea 2:158, Gaura 2:159, Reiran 2:160 / stage 2-3: Balbo 2:156, Alba 2:157, Rosea 2:158, Artemisia 2:161). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 0 -> block 0 (stage 1), 0 -> block 1 (stages 2-3); chat array sp+0x17d8 block 0 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:158",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (stage 1: Balbo 2:156, Alba 2:157, Rosea 2:158, Gaura 2:159, Reiran 2:160 / stage 2-3: Balbo 2:156, Alba 2:157, Rosea 2:158, Artemisia 2:161). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 0 -> block 0 (stage 1), 0 -> block 1 (stages 2-3); chat array sp+0x17d8 block 0 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:159",
+  "note": "Talk: news (asleep)",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (Balbo 2:156, Alba 2:157, Rosea 2:158, Gaura 2:159, Reiran 2:160). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 0 -> block 0 (stage 1); chat array sp+0x17d8 block 0 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:160",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (Balbo 2:156, Alba 2:157, Rosea 2:158, Gaura 2:159, Reiran 2:160). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 0 -> block 0 (stage 1); chat array sp+0x17d8 block 0 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:161",
+  "note": "Talk: news / Talk: news (optional)",
+  "verdict": "right",
+  "actual": "Artemisia's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (Balbo 2:156, Alba 2:157, Rosea 2:158, Artemisia 2:161). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 0 -> block 1 (stages 2-3); chat array sp+0x17d8 block 1 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:162",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (stage 1: Balbo 2:162, Alba 2:163, Rosea 2:164, Gaura 2:165, Reiran 2:166 / stage 2-3: Balbo 2:162, Alba 2:163, Rosea 2:164, Artemisia 2:167). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 1 -> block 2 (stage 1), 1 -> block 3 (stages 2-3); chat array sp+0x17d8 block 2 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:163",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Alba's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (stage 1: Balbo 2:162, Alba 2:163, Rosea 2:164, Gaura 2:165, Reiran 2:166 / stage 2-3: Balbo 2:162, Alba 2:163, Rosea 2:164, Artemisia 2:167). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 1 -> block 2 (stage 1), 1 -> block 3 (stages 2-3); chat array sp+0x17d8 block 2 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:164",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (stage 1: Balbo 2:162, Alba 2:163, Rosea 2:164, Gaura 2:165, Reiran 2:166 / stage 2-3: Balbo 2:162, Alba 2:163, Rosea 2:164, Artemisia 2:167). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 1 -> block 2 (stage 1), 1 -> block 3 (stages 2-3); chat array sp+0x17d8 block 2 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:165",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (Balbo 2:162, Alba 2:163, Rosea 2:164, Gaura 2:165, Reiran 2:166). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 1 -> block 2 (stage 1); chat array sp+0x17d8 block 2 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:166",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (Balbo 2:162, Alba 2:163, Rosea 2:164, Gaura 2:165, Reiran 2:166). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 1 -> block 2 (stage 1); chat array sp+0x17d8 block 2 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:167",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Artemisia's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (Balbo 2:162, Alba 2:163, Rosea 2:164, Artemisia 2:167). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 1 -> block 3 (stages 2-3); chat array sp+0x17d8 block 3 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:168",
+  "note": "Talk: you ask something personal (Balbo's brush-off, for context) / Talk: about themselves, refused",
+  "verdict": "wrong",
+  "actual": "The topic is 'about themselves', not 'something personal' (that's a different bar line, 2:252); the second note is right. Balbo's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (stage 1: Balbo 2:168, Alba 2:169, Rosea 2:170, Gaura 2:171, Reiran 2:172 / stage 2-3: Balbo 2:168, Alba 2:169, Rosea 2:170, Artemisia 2:173). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 2 -> block 4 (stage 1), 2 -> block 5 (stages 2-3); chat array sp+0x17d8 block 4 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:169",
+  "note": "Talk: about themselves (asked directly) / Talk: about themselves, refused",
+  "verdict": "right",
+  "actual": "Alba's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (stage 1: Balbo 2:168, Alba 2:169, Rosea 2:170, Gaura 2:171, Reiran 2:172 / stage 2-3: Balbo 2:168, Alba 2:169, Rosea 2:170, Artemisia 2:173). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 2 -> block 4 (stage 1), 2 -> block 5 (stages 2-3); chat array sp+0x17d8 block 4 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:170",
+  "note": "Talk: about themselves, refused",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (stage 1: Balbo 2:168, Alba 2:169, Rosea 2:170, Gaura 2:171, Reiran 2:172 / stage 2-3: Balbo 2:168, Alba 2:169, Rosea 2:170, Artemisia 2:173). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 2 -> block 4 (stage 1), 2 -> block 5 (stages 2-3); chat array sp+0x17d8 block 4 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:171",
+  "note": "Talk: about themselves, refused (humming)",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (Balbo 2:168, Alba 2:169, Rosea 2:170, Gaura 2:171, Reiran 2:172). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 2 -> block 4 (stage 1); chat array sp+0x17d8 block 4 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:172",
+  "note": "Talk: about themselves, refused",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (Balbo 2:168, Alba 2:169, Rosea 2:170, Gaura 2:171, Reiran 2:172). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 2 -> block 4 (stage 1); chat array sp+0x17d8 block 4 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:173",
+  "note": "Talk: you ask something personal (Artemisia) / Talk: about themselves, refused",
+  "verdict": "wrong",
+  "actual": "The topic is 'about themselves', not 'something personal' (that's a different bar line, 2:252); the second note is right. Artemisia's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (Balbo 2:168, Alba 2:169, Rosea 2:170, Artemisia 2:173). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 2 -> block 5 (stages 2-3); chat array sp+0x17d8 block 5 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:174",
+  "note": "Other parties: Guy",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:174, Alba 2:175, Rosea 2:176, Gaura 2:177, Reiran 2:178). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:179-184, Fontana) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 6 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:175",
+  "note": "Other parties: Guy",
+  "verdict": "right",
+  "actual": "Alba's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:174, Alba 2:175, Rosea 2:176, Gaura 2:177, Reiran 2:178). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:179-184, Fontana) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 6 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:176",
+  "note": "Other parties: Guy",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:174, Alba 2:175, Rosea 2:176, Gaura 2:177, Reiran 2:178). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:179-184, Fontana) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 6 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:177",
+  "note": "Other parties: Guy",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:174, Alba 2:175, Rosea 2:176, Gaura 2:177, Reiran 2:178). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:179-184, Fontana) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 6 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:178",
+  "note": "Other parties: Guy",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:174, Alba 2:175, Rosea 2:176, Gaura 2:177, Reiran 2:178). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:179-184, Fontana) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 6 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:179",
+  "note": "Other parties: Fontana",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:179, Alba 2:180, Rosea 2:181, Gaura 2:182, Reiran 2:183, Reiran 2:184). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:174-178, Guy) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 7 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:180",
+  "note": "Talk: other parties (Fontana's) / Other parties: Fontana",
+  "verdict": "right",
+  "actual": "Alba's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:179, Alba 2:180, Rosea 2:181, Gaura 2:182, Reiran 2:183, Reiran 2:184). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:174-178, Guy) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 7 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:181",
+  "note": "Other parties: Fontana",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:179, Alba 2:180, Rosea 2:181, Gaura 2:182, Reiran 2:183, Reiran 2:184). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:174-178, Guy) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 7 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:182",
+  "note": "Other parties: Fontana's",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:179, Alba 2:180, Rosea 2:181, Gaura 2:182, Reiran 2:183, Reiran 2:184). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:174-178, Guy) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 7 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:183",
+  "note": "Other parties: Fontana",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:179, Alba 2:180, Rosea 2:181, Gaura 2:182, Reiran 2:183, Reiran 2:184). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:174-178, Guy) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 7 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:184",
+  "note": "Other parties: Fontana",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:179, Alba 2:180, Rosea 2:181, Gaura 2:182, Reiran 2:183, Reiran 2:184). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B) only, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat first picks this topic or the other stage-1 'other parties' topic (2:174-178, Guy) at 50/50 and keeps it 9 times in 10, so each comes up on about 45% of chats. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 7 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:185",
+  "note": "Other parties: Zaril's split",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:185, Alba 2:186, Rosea 2:187). It plays at Balbo's stage 2 only (from Fontana's party splitting up, or your first entry into Area B, until you first enter Area C; Artemisia is in the party but has no line here), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat keeps this topic 9 times in 10. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 8 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:186",
+  "note": "Other parties: Zaril's split",
+  "verdict": "right",
+  "actual": "Alba's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:185, Alba 2:186, Rosea 2:187). It plays at Balbo's stage 2 only (from Fontana's party splitting up, or your first entry into Area B, until you first enter Area C; Artemisia is in the party but has no line here), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat keeps this topic 9 times in 10. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 8 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:187",
+  "note": "Other parties: Zaril's split",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:185, Alba 2:186, Rosea 2:187). It plays at Balbo's stage 2 only (from Fontana's party splitting up, or your first entry into Area B, until you first enter Area C; Artemisia is in the party but has no line here), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. At that stage the chat keeps this topic 9 times in 10. Patched game only: the original always threw this topic away and rerolled (bugs.md 1.8).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: 0x800c9534 stage 1 -> rand_upto(1) block 6/7, 0x800c9564 stage 2 -> block 8; keep test 0x800c9a28 (slti 0xc, patched to 0, so kept at 90%); chat block 8 'bar 251'; asm/bugfix_chat_specials.asm"
+ },
+ {
+  "ref": "2:188",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (stage 1: Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Gaura 2:192, Reiran 2:193 / stage 2-3: Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Artemisia 2:194). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 3 -> block 9 (stage 1), 3 -> block 10 (stages 2-3); chat array sp+0x17d8 block 9 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:189",
+  "note": "Balbo on the scholars (Cleo's group) / Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Balbo's second line, right after 2:188, in his part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (stage 1: Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Gaura 2:192, Reiran 2:193 / stage 2-3: Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Artemisia 2:194). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 3 -> block 9 (stage 1), 3 -> block 10 (stages 2-3); chat array sp+0x17d8 block 9 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:190",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Alba's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (stage 1: Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Gaura 2:192, Reiran 2:193 / stage 2-3: Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Artemisia 2:194). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 3 -> block 9 (stage 1), 3 -> block 10 (stages 2-3); chat array sp+0x17d8 block 9 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:191",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (stage 1: Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Gaura 2:192, Reiran 2:193 / stage 2-3: Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Artemisia 2:194). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 3 -> block 9 (stage 1), 3 -> block 10 (stages 2-3); chat array sp+0x17d8 block 9 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:192",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Gaura 2:192, Reiran 2:193). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 3 -> block 9 (stage 1); chat array sp+0x17d8 block 9 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:193",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Gaura 2:192, Reiran 2:193). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 3 -> block 9 (stage 1); chat array sp+0x17d8 block 9 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:194",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Artemisia's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:188, Balbo 2:189, Alba 2:190, Rosea 2:191, Artemisia 2:194). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 3 -> block 10 (stages 2-3); chat array sp+0x17d8 block 10 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:195",
+  "note": "Talk: you ask about other parties (Balbo, for context) / Other parties: the stranger",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (stage 1: Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Gaura 2:199, Reiran 2:200 / stage 2-3: Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Artemisia 2:201, Artemisia 2:202). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 4 -> block 11 (stage 1), 4 -> block 12 (stages 2-3); chat array sp+0x17d8 block 11 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:196",
+  "note": "Other parties: the stranger",
+  "verdict": "right",
+  "actual": "Alba's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (stage 1: Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Gaura 2:199, Reiran 2:200 / stage 2-3: Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Artemisia 2:201, Artemisia 2:202). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 4 -> block 11 (stage 1), 4 -> block 12 (stages 2-3); chat array sp+0x17d8 block 11 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:198",
+  "note": "Other parties: the stranger",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (stage 1: Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Gaura 2:199, Reiran 2:200 / stage 2-3: Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Artemisia 2:201, Artemisia 2:202). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 4 -> block 11 (stage 1), 4 -> block 12 (stages 2-3); chat array sp+0x17d8 block 11 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:199",
+  "note": "Talk: you ask about other parties / Talk: you ask about other parties (Gaura)",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Gaura 2:199, Reiran 2:200). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 4 -> block 11 (stage 1); chat array sp+0x17d8 block 11 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:200",
+  "note": "Talk: you ask about other parties (Reiran, for context) / Other parties: the stranger",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Gaura 2:199, Reiran 2:200). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 4 -> block 11 (stage 1); chat array sp+0x17d8 block 11 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:201",
+  "note": "Other parties: the stranger",
+  "verdict": "right",
+  "actual": "Artemisia's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Artemisia 2:201, Artemisia 2:202). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 4 -> block 12 (stages 2-3); chat array sp+0x17d8 block 12 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:202",
+  "note": "Other parties: the stranger",
+  "verdict": "right",
+  "actual": "Artemisia's part of the 'other parties' chat topic: the bottom bar shows 2:251 \"We asked about other parties.\" while they answer in turn (Balbo 2:195, Alba 2:196, Rosea 2:197, Rosea 2:198, Artemisia 2:201, Artemisia 2:202). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 4 -> block 12 (stages 2-3); chat array sp+0x17d8 block 12 opens 'bar 251'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:203",
+  "note": "Balbo's alignment flips",
+  "verdict": "wrong",
+  "actual": "Not tied to an alignment change: nothing in the code plays it when Balbo's alignment changes (that's his greetings 2:92-93). It's an ordinary chat line about himself. Balbo's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (stage 1: Balbo 2:203, Alba 2:204, Rosea 2:205, Gaura 2:206, Reiran 2:207 / stage 2-3: Balbo 2:203, Alba 2:204, Rosea 2:205, Artemisia 2:208, Artemisia 2:209). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 5 -> block 13 (stage 1), 5 -> block 14 (stages 2-3); chat array sp+0x17d8 block 13 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:204",
+  "note": "Talk: about themselves",
+  "verdict": "right",
+  "actual": "Alba's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (stage 1: Balbo 2:203, Alba 2:204, Rosea 2:205, Gaura 2:206, Reiran 2:207 / stage 2-3: Balbo 2:203, Alba 2:204, Rosea 2:205, Artemisia 2:208, Artemisia 2:209). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 5 -> block 13 (stage 1), 5 -> block 14 (stages 2-3); chat array sp+0x17d8 block 13 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:206",
+  "note": "Talk: about himself",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (Balbo 2:203, Alba 2:204, Rosea 2:205, Gaura 2:206, Reiran 2:207). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 5 -> block 13 (stage 1); chat array sp+0x17d8 block 13 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:207",
+  "note": "Talk: about themselves",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (Balbo 2:203, Alba 2:204, Rosea 2:205, Gaura 2:206, Reiran 2:207). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 5 -> block 13 (stage 1); chat array sp+0x17d8 block 13 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:208",
+  "note": "Talk: about themselves",
+  "verdict": "right",
+  "actual": "Artemisia's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (Balbo 2:203, Alba 2:204, Rosea 2:205, Artemisia 2:208, Artemisia 2:209). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 5 -> block 14 (stages 2-3); chat array sp+0x17d8 block 14 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:209",
+  "note": "Talk: about themselves",
+  "verdict": "right",
+  "actual": "Artemisia's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (Balbo 2:203, Alba 2:204, Rosea 2:205, Artemisia 2:208, Artemisia 2:209). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 5 -> block 14 (stages 2-3); chat array sp+0x17d8 block 14 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:210",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (stage 1: Balbo 2:210, Alba 2:211, Rosea 2:212, Gaura 2:213, Reiran 2:214 / stages 2-3: Balbo 2:210, Alba 2:211, Rosea 2:212, Artemisia 2:260). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 6 -> block 15 (stage 1), 6 -> block 16 (stages 2-3); chat array sp+0x17d8 block 15 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:211",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Alba's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (stage 1: Balbo 2:210, Alba 2:211, Rosea 2:212, Gaura 2:213, Reiran 2:214 / stages 2-3: Balbo 2:210, Alba 2:211, Rosea 2:212, Artemisia 2:260). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 6 -> block 15 (stage 1), 6 -> block 16 (stages 2-3); chat array sp+0x17d8 block 15 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:212",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (stage 1: Balbo 2:210, Alba 2:211, Rosea 2:212, Gaura 2:213, Reiran 2:214 / stages 2-3: Balbo 2:210, Alba 2:211, Rosea 2:212, Artemisia 2:260). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 6 -> block 15 (stage 1), 6 -> block 16 (stages 2-3); chat array sp+0x17d8 block 15 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:213",
+  "note": "Talk: news (directions)",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (Balbo 2:210, Alba 2:211, Rosea 2:212, Gaura 2:213, Reiran 2:214). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 6 -> block 15 (stage 1); chat array sp+0x17d8 block 15 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:214",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (Balbo 2:210, Alba 2:211, Rosea 2:212, Gaura 2:213, Reiran 2:214). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 6 -> block 15 (stage 1); chat array sp+0x17d8 block 15 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:215",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (stage 1: Balbo 2:215, Alba 2:216, Rosea 2:217, Gaura 2:218, Reiran 2:219, Reiran 2:220 / stages 2-3: Balbo 2:215, Alba 2:216, Rosea 2:217, Artemisia 2:258, Artemisia 2:259). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 7 -> block 17 (stage 1), 7 -> block 18 (stages 2-3); chat array sp+0x17d8 block 17 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:216",
+  "note": "Talk: reacting to what you've told them / Talk: told them",
+  "verdict": "right",
+  "actual": "Alba's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (stage 1: Balbo 2:215, Alba 2:216, Rosea 2:217, Gaura 2:218, Reiran 2:219, Reiran 2:220 / stages 2-3: Balbo 2:215, Alba 2:216, Rosea 2:217, Artemisia 2:258, Artemisia 2:259). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 7 -> block 17 (stage 1), 7 -> block 18 (stages 2-3); chat array sp+0x17d8 block 17 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:218",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (Balbo 2:215, Alba 2:216, Rosea 2:217, Gaura 2:218, Reiran 2:219, Reiran 2:220). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 7 -> block 17 (stage 1); chat array sp+0x17d8 block 17 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:219",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (Balbo 2:215, Alba 2:216, Rosea 2:217, Gaura 2:218, Reiran 2:219, Reiran 2:220). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 7 -> block 17 (stage 1); chat array sp+0x17d8 block 17 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:221",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (stage 1: Balbo 2:221, Alba 2:222, Rosea 2:223, Gaura 2:224, Reiran 2:225 / stages 2-3: Balbo 2:221, Alba 2:222, Rosea 2:223, Artemisia 2:257). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 8 -> block 19 (stage 1), 8 -> block 20 (stages 2-3); chat array sp+0x17d8 block 19 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:222",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Alba's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (stage 1: Balbo 2:221, Alba 2:222, Rosea 2:223, Gaura 2:224, Reiran 2:225 / stages 2-3: Balbo 2:221, Alba 2:222, Rosea 2:223, Artemisia 2:257). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 8 -> block 19 (stage 1), 8 -> block 20 (stages 2-3); chat array sp+0x17d8 block 19 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:223",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (stage 1: Balbo 2:221, Alba 2:222, Rosea 2:223, Gaura 2:224, Reiran 2:225 / stages 2-3: Balbo 2:221, Alba 2:222, Rosea 2:223, Artemisia 2:257). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 8 -> block 19 (stage 1), 8 -> block 20 (stages 2-3); chat array sp+0x17d8 block 19 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:224",
+  "note": "Talk: news (knows nothing)",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (Balbo 2:221, Alba 2:222, Rosea 2:223, Gaura 2:224, Reiran 2:225). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 8 -> block 19 (stage 1); chat array sp+0x17d8 block 19 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:226",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (stage 1: Balbo 2:226, Alba 2:227, Rosea 2:228, Gaura 2:229, Reiran 2:230 / stages 2-3: Balbo 2:226, Alba 2:227, Rosea 2:228, Artemisia 2:256). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 9 -> block 21 (stage 1), 9 -> block 22 (stages 2-3); chat array sp+0x17d8 block 21 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:227",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Alba's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (stage 1: Balbo 2:226, Alba 2:227, Rosea 2:228, Gaura 2:229, Reiran 2:230 / stages 2-3: Balbo 2:226, Alba 2:227, Rosea 2:228, Artemisia 2:256). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 9 -> block 21 (stage 1), 9 -> block 22 (stages 2-3); chat array sp+0x17d8 block 21 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:228",
+  "note": "Talk: personal (Rosea) / Talk: personal",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (stage 1: Balbo 2:226, Alba 2:227, Rosea 2:228, Gaura 2:229, Reiran 2:230 / stages 2-3: Balbo 2:226, Alba 2:227, Rosea 2:228, Artemisia 2:256). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 9 -> block 21 (stage 1), 9 -> block 22 (stages 2-3); chat array sp+0x17d8 block 21 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:229",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (Balbo 2:226, Alba 2:227, Rosea 2:228, Gaura 2:229, Reiran 2:230). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 9 -> block 21 (stage 1); chat array sp+0x17d8 block 21 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:231",
+  "note": "Talk: personal (Balbo) / Talk: personal",
+  "verdict": "wrong",
+  "actual": "The topic is 'about themselves' (2:250), not 'something personal'. Balbo's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (stage 1: Balbo 2:231, Alba 2:232, Rosea 2:233, Gaura 2:234, Reiran 2:235 / stages 2-3: Balbo 2:231, Alba 2:232, Rosea 2:233, Artemisia 2:255). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 10 -> block 23 (stage 1), 10 -> block 24 (stages 2-3); chat array sp+0x17d8 block 23 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:232",
+  "note": "Talk: personal (Alba, asked about it) / Talk: personal",
+  "verdict": "wrong",
+  "actual": "The topic is 'about themselves' (2:250), not 'something personal'. Alba's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (stage 1: Balbo 2:231, Alba 2:232, Rosea 2:233, Gaura 2:234, Reiran 2:235 / stages 2-3: Balbo 2:231, Alba 2:232, Rosea 2:233, Artemisia 2:255). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 10 -> block 23 (stage 1), 10 -> block 24 (stages 2-3); chat array sp+0x17d8 block 23 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:233",
+  "note": "Talk: personal (Rosea) / Talk: personal",
+  "verdict": "wrong",
+  "actual": "The topic is 'about themselves' (2:250), not 'something personal'. Rosea's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (stage 1: Balbo 2:231, Alba 2:232, Rosea 2:233, Gaura 2:234, Reiran 2:235 / stages 2-3: Balbo 2:231, Alba 2:232, Rosea 2:233, Artemisia 2:255). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 10 -> block 23 (stage 1), 10 -> block 24 (stages 2-3); chat array sp+0x17d8 block 23 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:234",
+  "note": "Talk: personal",
+  "verdict": "wrong",
+  "actual": "The topic is 'about themselves' (2:250), not 'something personal'. Gaura's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (Balbo 2:231, Alba 2:232, Rosea 2:233, Gaura 2:234, Reiran 2:235). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 10 -> block 23 (stage 1); chat array sp+0x17d8 block 23 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:236",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (stage 1: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Gaura 2:241, Reiran 2:242 / stages 2-3: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Artemisia 2:254). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 11 -> block 25 (stage 1), 11 -> block 26 (stages 2-3); chat array sp+0x17d8 block 25 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:237",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Balbo's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (stage 1: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Gaura 2:241, Reiran 2:242 / stages 2-3: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Artemisia 2:254). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 11 -> block 25 (stage 1), 11 -> block 26 (stages 2-3); chat array sp+0x17d8 block 25 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:238",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Alba's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (stage 1: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Gaura 2:241, Reiran 2:242 / stages 2-3: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Artemisia 2:254). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 11 -> block 25 (stage 1), 11 -> block 26 (stages 2-3); chat array sp+0x17d8 block 25 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:239",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (stage 1: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Gaura 2:241, Reiran 2:242 / stages 2-3: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Artemisia 2:254). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 11 -> block 25 (stage 1), 11 -> block 26 (stages 2-3); chat array sp+0x17d8 block 25 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:240",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Rosea's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (stage 1: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Gaura 2:241, Reiran 2:242 / stages 2-3: Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Artemisia 2:254). It plays at every stage, when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: in the patched game about 1 chat in 120 at stages 1-2 (the reopened 'other parties' topics are kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 11 -> block 25 (stage 1), 11 -> block 26 (stages 2-3); chat array sp+0x17d8 block 25 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:241",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Gaura's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Gaura 2:241, Reiran 2:242). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 11 -> block 25 (stage 1); chat array sp+0x17d8 block 25 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:242",
+  "note": "Talk: personal",
+  "verdict": "right",
+  "actual": "Reiran's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Gaura 2:241, Reiran 2:242). It plays at Balbo's stage 1 (Gaura and Reiran still with him: until Fontana's party splits up or you first enter Area B), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic, but in the patched game the reopened 'other parties' topics (2:174-184) are kept 9 times in 10 at stage 1, so this one comes up about 1 chat in 120.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 11 -> block 25 (stage 1); chat array sp+0x17d8 block 25 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:243",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched game. It's in Balbo's chat blocks 27-28 (\"heard that one already\", under 2:249 \"We told them everything we knew.\"), which no roll or special reaches; the chat-specials fix doesn't touch them. Chris left them unused (bugs.md 2.6, decisions.md item 6).",
+  "evidence": "talk_balbo state 0x1e: reroll maps rand_upto(11) only to blocks 0-5, 9-26; specials 6-8, 29-31; nothing stores 27/28; bugs.md 2.6"
+ },
+ {
+  "ref": "2:244",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched game. It's in Balbo's chat blocks 27-28 (\"heard that one already\", under 2:249 \"We told them everything we knew.\"), which no roll or special reaches; the chat-specials fix doesn't touch them. Chris left them unused (bugs.md 2.6, decisions.md item 6).",
+  "evidence": "talk_balbo state 0x1e: reroll maps rand_upto(11) only to blocks 0-5, 9-26; specials 6-8, 29-31; nothing stores 27/28; bugs.md 2.6"
+ },
+ {
+  "ref": "2:245",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched game. It's in Balbo's chat blocks 27-28 (\"heard that one already\", under 2:249 \"We told them everything we knew.\"), which no roll or special reaches; the chat-specials fix doesn't touch them. Chris left them unused (bugs.md 2.6, decisions.md item 6).",
+  "evidence": "talk_balbo state 0x1e: reroll maps rand_upto(11) only to blocks 0-5, 9-26; specials 6-8, 29-31; nothing stores 27/28; bugs.md 2.6"
+ },
+ {
+  "ref": "2:246",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched game. It's in Balbo's chat blocks 27-28 (\"heard that one already\", under 2:249 \"We told them everything we knew.\"), which no roll or special reaches; the chat-specials fix doesn't touch them. Chris left them unused (bugs.md 2.6, decisions.md item 6).",
+  "evidence": "talk_balbo state 0x1e: reroll maps rand_upto(11) only to blocks 0-5, 9-26; specials 6-8, 29-31; nothing stores 27/28; bugs.md 2.6"
+ },
+ {
+  "ref": "2:247",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched game. It's in Balbo's chat blocks 27-28 (\"heard that one already\", under 2:249 \"We told them everything we knew.\"), which no roll or special reaches; the chat-specials fix doesn't touch them. Chris left them unused (bugs.md 2.6, decisions.md item 6).",
+  "evidence": "talk_balbo state 0x1e: reroll maps rand_upto(11) only to blocks 0-5, 9-26; specials 6-8, 29-31; nothing stores 27/28; bugs.md 2.6"
+ },
+ {
+  "ref": "2:253",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched game. It's in Balbo's chat blocks 27-28 (\"heard that one already\", under 2:249 \"We told them everything we knew.\"), which no roll or special reaches; the chat-specials fix doesn't touch them. Chris left them unused (bugs.md 2.6, decisions.md item 6).",
+  "evidence": "talk_balbo state 0x1e: reroll maps rand_upto(11) only to blocks 0-5, 9-26; specials 6-8, 29-31; nothing stores 27/28; bugs.md 2.6"
+ },
+ {
+  "ref": "2:254",
+  "note": "Artemisia's talk lines",
+  "verdict": "incomplete",
+  "actual": "The note gives no topic; a translator needs it. Artemisia's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (Balbo 2:236, Balbo 2:237, Alba 2:238, Rosea 2:239, Rosea 2:240, Artemisia 2:254). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 11 -> block 26 (stages 2-3); chat array sp+0x17d8 block 26 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:255",
+  "note": "Artemisia's talk lines",
+  "verdict": "incomplete",
+  "actual": "The note gives no topic; a translator needs it. Artemisia's part of the 'about themselves' chat topic: the bottom bar shows 2:250 \"We asked them about themselves.\" while they answer in turn (Balbo 2:231, Alba 2:232, Rosea 2:233, Artemisia 2:255). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 10 -> block 24 (stages 2-3); chat array sp+0x17d8 block 24 opens 'bar 250'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:256",
+  "note": "Artemisia's talk lines",
+  "verdict": "incomplete",
+  "actual": "The note gives no topic; a translator needs it. Artemisia's part of the 'something personal' chat topic: the bottom bar shows 2:252 \"We asked them something personal.\" while they answer in turn (Balbo 2:226, Alba 2:227, Rosea 2:228, Artemisia 2:256). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 9 -> block 22 (stages 2-3); chat array sp+0x17d8 block 22 opens 'bar 252'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:257",
+  "note": "Artemisia's talk lines",
+  "verdict": "incomplete",
+  "actual": "The note gives no topic; a translator needs it. Artemisia's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (Balbo 2:221, Alba 2:222, Rosea 2:223, Artemisia 2:257). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 8 -> block 20 (stages 2-3); chat array sp+0x17d8 block 20 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:258",
+  "note": "Artemisia's talk lines",
+  "verdict": "incomplete",
+  "actual": "The note gives no topic; a translator needs it. Artemisia's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (Balbo 2:215, Alba 2:216, Rosea 2:217, Artemisia 2:258, Artemisia 2:259). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3. Note the mismatch: under \"We told them everything we knew\" Balbo (2:215), Alba (2:216) and Rosea (2:217) react to what you told them, then Artemisia answers as if she'd been asked about herself (\"Huh, me? Um,\" / she loves books of lost magic). Fontana's table has the same two lines (3:232-233) under \"something personal\", where they fit, so this block likely got the wrong copy in the original game (the kind of slip bugs.md 2.10 fixed for Zaril).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 7 -> block 18 (stages 2-3); chat array sp+0x17d8 block 18 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:259",
+  "note": "Artemisia's talk lines",
+  "verdict": "incomplete",
+  "actual": "The note gives no topic; a translator needs it. Artemisia's part of the 'told them' chat topic: the bottom bar shows 2:249 \"We told them everything we knew.\" while they answer in turn (Balbo 2:215, Alba 2:216, Rosea 2:217, Artemisia 2:258, Artemisia 2:259). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3. Note the mismatch: under \"We told them everything we knew\" Balbo (2:215), Alba (2:216) and Rosea (2:217) react to what you told them, then Artemisia answers as if she'd been asked about herself (\"Huh, me? Um,\" / she loves books of lost magic). Fontana's table has the same two lines (3:232-233) under \"something personal\", where they fit, so this block likely got the wrong copy in the original game (the kind of slip bugs.md 2.10 fixed for Zaril).",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 7 -> block 18 (stages 2-3); chat array sp+0x17d8 block 18 opens 'bar 249'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:260",
+  "note": "Artemisia's talk lines",
+  "verdict": "incomplete",
+  "actual": "The note gives no topic; a translator needs it. Artemisia's part of the 'news' chat topic: the bottom bar shows 2:248 \"We asked if they had any news.\" while they answer in turn (Balbo 2:210, Alba 2:211, Rosea 2:212, Artemisia 2:260). It plays at Balbo's stages 2-3 (Artemisia with him instead: from the split, or your first entry into Area B, on), when you press Talk after everyone in your party has been introduced to Balbo and no service is offered. It's a random topic: about 1 chat in 120 at stage 2 (the reopened Zaril's-party topic, 2:185-187, is kept 9 times in 10 there) and 1 in 12 at stage 3.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: reroll rand_upto(11) at 0x800c9a48, roll 6 -> block 16 (stages 2-3); chat array sp+0x17d8 block 16 opens 'bar 248'; bugfix_chat_specials.asm (0x800c951c, 0x800c9a28) keeps blocks 6-8 90%"
+ },
+ {
+  "ref": "2:261",
+  "note": "Progress report: Underground B3F, the man frozen in ice / Progress report: the frozen man",
+  "verdict": "incomplete",
+  "actual": "A chat topic, not a meeting at that spot: the bottom bar shows 2:248 \"We asked if they had any news.\" and Balbo says only this line. It needs Balbo's stage 3, which starts when you first enter Area C, so it's late in the game whatever the line describes. It plays anywhere in the Underground (areas 5-8, B4 to B1, not only B3), and only while nobody in your current party carries a Tablet of the Sun with the blue stone in it (Tablet state bit 4). Since the blue stone is set early in the Underground, in practice it shows only if you come back to the Underground late with a party that doesn't have the Tablet. That looks like an original-game slip: the report reads as if it belongs to Balbo's early stage, but the code only offers location reports at stage 3. When it applies, a chat (a Talk press after introductions with no service offered) keeps it 9 times in 10. (Quirk: if your sixth party slot holds roster character 0, the stone check is skipped.)",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: specials only when npc_stage has neither 0x10 nor 0x20 (0x800c9534/0x800c9564); cur_area test at 0x800c9578; Tablet item 0x143 state-bit scan over the current party; keep test 0x800c9a28 (90%); stone bits from square_examine's FUN_800b7310 calls (EVENTMES 256-258 blue = bit 2, 262-267 green = bit 5, 271-273 = bit 7); areas 5-8 -> block 29 'bar 248 | say 261'; fp = last slot's roster index, 0 skips the scan (0x800c9614)"
+ },
+ {
+  "ref": "2:262",
+  "note": "Progress report: Area A B4F, after the green stone / Progress report: the green stone",
+  "verdict": "incomplete",
+  "actual": "A chat topic, not a meeting at that spot: the bottom bar shows 2:248 \"We asked if they had any news.\" and Balbo says only this line. It needs Balbo's stage 3, which starts when you first enter Area C, so it's late in the game whatever the line describes. It plays anywhere in Area A (areas 19-22), and only while nobody in your current party carries a Tablet of the Sun with the green stone in it (state bit 0x20). So by the time it can play you've usually long since fitted the green stone; in practice it needs a late visit to Area A with a party lacking the Tablet or that stone. Same likely slip as 2:261. When it applies, a chat (a Talk press after introductions with no service offered) keeps it 9 times in 10.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: specials only when npc_stage has neither 0x10 nor 0x20 (0x800c9534/0x800c9564); cur_area test at 0x800c9578; Tablet item 0x143 state-bit scan over the current party; keep test 0x800c9a28 (90%); stone bits from square_examine's FUN_800b7310 calls (EVENTMES 256-258 blue = bit 2, 262-267 green = bit 5, 271-273 = bit 7); areas 0x13-0x16 -> block 30 'bar 248 | say 262'"
+ },
+ {
+  "ref": "2:263",
+  "note": "Balbo's progress report, the giant face statue (Area D) / Progress report: where is unknown (a room with a giant stone face) / Progress report: the giant face",
+  "verdict": "wrong",
+  "actual": "Area C, not Area D: it plays in areas 28-31 (Area C), which is also where Balbo's stage 3 starts, on your first entry. A chat topic, not a meeting at that spot: the bottom bar shows 2:248 \"We asked if they had any news.\" and Balbo says only this line. It plays only while nobody in your current party carries a Tablet of the Sun with the silver stone (state bit 0x80, the stone from Area C B4's device) in it, so it's the natural report during your time in Area C, before you set that stone. When it applies, a chat (a Talk press after introductions with no service offered) keeps it 9 times in 10.",
+  "evidence": "talk_balbo 0x800c7264 state 0x1e: specials only when npc_stage has neither 0x10 nor 0x20 (0x800c9534/0x800c9564); cur_area test at 0x800c9578; Tablet item 0x143 state-bit scan over the current party; keep test 0x800c9a28 (90%); stone bits from square_examine's FUN_800b7310 calls (EVENTMES 256-258 blue = bit 2, 262-267 green = bit 5, 271-273 = bit 7); areas 0x1c-0x1f -> block 31 'bar 248 | say 263'; MAZE 0x800a45b0 sets Balbo stage 3 on first entry to 0x1c-0x1f"
+ },
+ {
+  "ref": "2:264",
+  "note": "Balbo's progress report, the treasure trap; the named version of 2:265 / Area D, outside the small door, if you know his name / Alba turned to ash",
+  "verdict": "incomplete",
+  "actual": "A one-time scene (talk 17), not a chat: Balbo's party at the fixed square D-B1 E10 N12 in Area D, placed until it has played or you first enter Area E. Balbo shows, says this, and the talk ends at once (no menu). This named version plays if anyone in your party has been introduced to Balbo; otherwise 2:265. The scene doesn't choose a name for {ff12}: it shows whatever name the buffer last held, usually your last party member (the status panel draws names through it as the talk opens), so \"Oh, {ff12}, is it?\" greets an arbitrary member (original-game bug). The scene also runs Balbo's greeting picker unseen, so it can use up one-time greetings: a party that hadn't met Artemisia is marked as having met her, and her self-introduction (2:271) won't play later.",
+  "evidence": "talk_scene_balbo_treasure 0x800cf5f0: met_bits[0] & 0x10 any member -> talk_str_b 0x108 else 0x109; script 'load 4 | show 4 | face 4,0 | say talk_str_b | hide 4 | close'; sets npc_flags bit 4; DAT_800798b2 = 0x34 -> talk_load runs FUN_800ad89c then greet_balbo; A-maze.md fixed meeting 0x11; MAZE sets npc_flags 4 on first Area E entry"
+ },
+ {
+  "ref": "2:265",
+  "note": "The man in armor's warning about the treasure ahead / Area D, outside the small door, if you don't know his name / Alba turned to ash (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "The unnamed version of 2:264: the one-time scene (talk 17) at D-B1 E10 N12 in Area D, when nobody in your party has been introduced to Balbo, so he's \"Man in armor\". He says this and the talk ends at once (no menu). Placed until it has played or you first enter Area E.",
+  "evidence": "talk_scene_balbo_treasure 0x800cf5f0: no member with met_bits[0] & 0x10 -> talk_str_b 0x109; ends with close"
+ },
+ {
+  "ref": "2:266",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Bottom-bar line after you buy one of Balbo's items; {ff12} is the member who received it (the first one with an empty pack slot).",
+  "evidence": "npc_sale returns -1 (camp_char = receiver) -> sale block 4 'bar -2,camp_char,266'"
+ },
+ {
+  "ref": "2:267",
+  "note": "Services menu: you pick Healing (narration)",
+  "verdict": "wrong",
+  "actual": "There's no services menu. This is the bottom-bar line that opens a heal offer, which a Talk press turns into by chance (after everyone has been introduced, half the time Talk tries a service, then 50% when someone has a status or HP at 1/5 of max or lower). Both Balbo's offer (then 2:114) and Rosea's (then 2:124) open with it. The player doesn't choose it.",
+  "evidence": "talk_balbo state 0x1e -> state 0x2d; heal blocks 0 'bar 267 | say 114' and 12 'bar 267 | say 124'"
+ },
+ {
+  "ref": "2:269",
+  "note": "Services menu: you pick body collection (narration)",
+  "verdict": "wrong",
+  "actual": "Never plays. There's no services menu, and Balbo's rescue offer doesn't use a \"we asked\" line: it opens with his own 2:142 and the question 2:143.",
+  "evidence": "rescue block 0 'say 142 | bar 143'; nothing stores 269 (C-talk-lines 'not found')"
+ },
+ {
+  "ref": "2:271",
+  "note": "Introductions / Introduction (as \"Woman with a spear\", before you know her name)",
+  "verdict": "incomplete",
+  "actual": "Not part of the Talk introductions (there she's named: 2:101, 2:107). This plays inside Balbo's greeting, before the menu: at his stages 2-3, when you meet his party, someone in yours has already met Balbo (at stage 3 with a party whose alignment suits his: someone who has met Balbo, Alba and Rosea), and nobody has met Artemisia yet. Balbo says 2:6 \"Whaddaya want?\" if your alignment doesn't suit his, or 2:4 \"Hey! You holdin' up alright?\" if it does, then Artemisia, still \"Woman with a spear\", introduces herself with this. It marks everyone present as having met her, so it plays once per character.",
+  "evidence": "greet_balbo 0x800cbaa8: (greet_flags & 0x2000)==0 branches return blocks 26 (stage 2, incompatible), 29 (stage 3, incompatible), 34 (stage 2, compatible), 37 (stage 3, compatible) after setting met_bits[1] |= 8; blocks 'say 6|4 ... show 11 | say 271'"
+ }
+]

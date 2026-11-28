@@ -1,0 +1,1374 @@
+[
+ {
+  "ref": "3:0",
+  "note": "Greeting, first meeting, before you know his name",
+  "verdict": "right",
+  "actual": "Fontana's greeting on the first meeting with his party, before introductions (he's the 'Young samurai'): plays when nobody in your party has seen his party before (no member has talk_flags 4), at any stage, unless the one-time 'maze has changed' greeting is due, which comes first. It marks every member as having seen them. Caveat: the fixed first meeting in Shrine 4F (3:74, 'Are you searching for the Priestess too?') runs this same greeting picker behind the scenes and marks the party as seen, so a party that had that scene first never hears 3:0; it plays only when the party runs into Fontana's party at random before that scene (or with members who weren't there).",
+  "evidence": "greet_fontana 0x800d2f60: no member talk_flags & 4 -> block 2 (say 0), sets talk_flags 4 for all; handler 18 0x800d5750 stores 0x35 at 0x800798b2 and calls talk_load 0x800bfe4c, which runs greet_fontana"
+ },
+ {
+  "ref": "3:1",
+  "note": "Greeting, not yet introduced / Greeting, before you know his name",
+  "verdict": "right",
+  "actual": "Fontana's greeting at stage 1 (Zaril still with them) on a later meeting while nobody in your party has been introduced to him: he says this, alone 1 time in 5, otherwise followed by Zaril's, Artemisia's, Lilia's or Cephala's unnamed hello (3:3-6).",
+  "evidence": "greet_fontana 0x800d2f60: greet_flags 1 set, stage 1, met-Fontana clear -> rand_upto(4): 0 block 3, else block 4"
+ },
+ {
+  "ref": "3:2",
+  "note": "Greeting, not yet introduced / Greeting, before you know his name",
+  "verdict": "right",
+  "actual": "Fontana's greeting at stages 2 and 3 on a later meeting while nobody in your party has been introduced to him (at stage 1 he says 3:1 instead). At stage 2 he says it alone or with Cephala's 3:6 (50/50); at stage 3 he's followed by Reiran's 3:9 if someone has met Reiran, otherwise alone or with Cephala's 3:6.",
+  "evidence": "greet_fontana 0x800d2f60: stage 2 blocks 5/6; stage 3 blocks 7 (met Reiran), 8/9"
+ },
+ {
+  "ref": "3:6",
+  "note": "Greeting, not yet introduced: Cephala / Greeting, before you know her name (as \"Little elf\")",
+  "verdict": "right",
+  "actual": "Cephala's unnamed hello ('Little elf') on a later meeting before introductions. At stage 1 it follows Fontana's 3:1 'Wh-what is it?' (Cephala is picked 1 time in 5); at stages 2-3 it follows his 3:2 (1 time in 2; at stage 3 only when nobody has met Reiran).",
+  "evidence": "greet_fontana 0x800d2f60: block 4 with talk_speaker 4 (talk_str_a = 6); blocks 6 and 9"
+ },
+ {
+  "ref": "3:7",
+  "note": "Greeting, named: Fontana / Greeting",
+  "verdict": "right",
+  "actual": "Fontana's ordinary greeting once someone in your party has been introduced to him. At stages 1 and 2 it's his only greeting line (alone, or followed by a member's line). At stage 3 it's a 50/50 with 3:8.",
+  "evidence": "greet_fontana 0x800d2f60 blocks 10-13 (say 7); stage 3: FUN_800d3bd8 ends talk_str_b = 7 or 8 by rand_upto(1)"
+ },
+ {
+  "ref": "3:8",
+  "note": "Greeting, named: Fontana, when he knows the lead character / Greeting, when he knows your leader",
+  "verdict": "wrong",
+  "actual": "There's no check on knowing anyone. It plays only at stage 3 (after the split), once someone in your party has been introduced to Fontana: half the time his greeting is this instead of 3:7, and {ff12} is simply the first member in your party order. Cephala or Reiran may add a line after it.",
+  "evidence": "FUN_800d3bd8 0x800d3ec0: rand_upto(1) != 0 -> talk_str_b 8, name of the first party slot copied to 0x80089ac0; called only from greet_fontana 0x800d2f60 stage-3 met branch"
+ },
+ {
+  "ref": "3:12",
+  "note": "Goodbye, not yet introduced: Fontana / Goodbye, before you know his name",
+  "verdict": "right",
+  "actual": "Fontana's goodbye on Leave while nobody in your party has been introduced to him, when he was the one who greeted you (always the case on the first meeting and when he greeted alone). Any stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x5a: no member met Fontana; stage 1 talk_str_b = speaker+12, stages 2-3 speaker 0 -> 0xc"
+ },
+ {
+  "ref": "3:15",
+  "note": "Goodbye, not yet introduced: Lilia / Farewells",
+  "verdict": "right",
+  "actual": "Lilia's unnamed goodbye on Leave at stage 1, while nobody in your party has been introduced to Fontana, when Lilia gave the greeting (her 3:5). The goodbye always comes from whoever greeted. (Edge case: at the fixed Shrine 4F meeting, 3:74, the speaker is the one the greeting picker chose behind the scenes, so a party that had already seen Fontana's party could get this from Lilia though only Fontana spoke.)",
+  "evidence": "talk_fontana state 0x5a: not met, stage 1, talk_speaker 3 -> talk_str_b 15"
+ },
+ {
+  "ref": "3:16",
+  "note": "Goodbye, not yet introduced: Cephala / Goodbye, before you know her name",
+  "verdict": "right",
+  "actual": "Cephala's unnamed goodbye on Leave while nobody in your party has been introduced to Fontana, when Cephala gave the greeting (her 3:6). Any stage.",
+  "evidence": "talk_fontana state 0x5a: not met; stage 1 speaker 4 -> 16; stages 2-3 speaker 1 -> 0x10"
+ },
+ {
+  "ref": "3:18",
+  "note": "Goodbye, named: Fontana / Goodbye",
+  "verdict": "incomplete",
+  "actual": "The first of three boxes of Fontana's goodbye that he gives only when one of your party is dead (or ashes, or lost): 3:18 'Well then...', 3:19 names the dead member, 3:20 'I hope we meet again, safe and sound.' Plays on Leave once someone in your party has been introduced to him and he was the one who greeted you; any stage. With nobody dead he says 3:21 instead.",
+  "evidence": "talk_fontana state 0x5a: met, a member with status > 0x7f (name copied), speaker 0 -> farewell block 2 (say 18, 19, 20)"
+ },
+ {
+  "ref": "3:19",
+  "note": "Farewells / Goodbye when one of yours is dead",
+  "verdict": "right",
+  "actual": "Second box of Fontana's goodbye when one of your party is dead, ashes or lost; {ff12} is the first such member in your party order. Leave, once someone in your party has been introduced to him and he was the greeter; any stage.",
+  "evidence": "talk_fontana state 0x5a: farewell block 2; name from the first member with status > 0x7f"
+ },
+ {
+  "ref": "3:20",
+  "note": "Farewells / Goodbye",
+  "verdict": "incomplete",
+  "actual": "Third box of Fontana's goodbye, and it plays only when one of your party is dead, ashes or lost (after 3:18 and 3:19, which names them), so 'safe and sound' is said with a dead member in view. His plain goodbye is 3:21.",
+  "evidence": "talk_fontana state 0x5a: farewell block 2 (say 18, 19, 20)"
+ },
+ {
+  "ref": "3:21",
+  "note": "Farewells / Goodbye",
+  "verdict": "right",
+  "actual": "Fontana's plain goodbye on Leave, once someone in your party has been introduced to him, he was the greeter, and nobody in your party is dead. Any stage.",
+  "evidence": "talk_fontana state 0x5a: met, no member status > 0x7f, speaker 0 -> talk_str_b 0x15"
+ },
+ {
+  "ref": "3:22",
+  "note": "Zaril's goodbye when one of your party is dead (copy 5:8 follows) / Farewells / Goodbye when one of yours is dead",
+  "verdict": "right",
+  "actual": "Zaril's goodbye at stage 1, on Leave, when he gave the greeting, someone in your party has been introduced to Fontana, and one of your party is dead, ashes or lost ({ff12} is the first such member).",
+  "evidence": "talk_fontana state 0x5a: met, stage 1, speaker 1, dead member -> talk_str_b 0x16"
+ },
+ {
+  "ref": "3:23",
+  "note": "Zaril's plain goodbye (copy 5:9 follows) / Farewells / Goodbye",
+  "verdict": "right",
+  "actual": "Zaril's plain goodbye at stage 1, on Leave, when he gave the greeting, someone in your party has been introduced to Fontana, and nobody is dead.",
+  "evidence": "talk_fontana state 0x5a: met, stage 1, speaker 1 -> talk_str_b 0x17"
+ },
+ {
+  "ref": "3:24",
+  "note": "Farewells / Farewell when one of yours is dead or lost, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's goodbye at stage 1 when she gave the greeting, someone in your party has been introduced to Fontana, and one of your party is dead, ashes or lost ({ff12} is the first such member).",
+  "evidence": "talk_fontana state 0x5a: met, stage 1, speaker 2, dead member -> talk_str_b 0x18"
+ },
+ {
+  "ref": "3:25",
+  "note": "Farewell, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's goodbye at stage 1 when she gave the greeting, someone in your party has been introduced to Fontana, and nobody is dead; 3:26 follows in the same goodbye.",
+  "evidence": "talk_fontana state 0x5a: met, stage 1, speaker 2, no dead member -> farewell block 1 (say 25, 26)"
+ },
+ {
+  "ref": "3:27",
+  "note": "Farewells",
+  "verdict": "incomplete",
+  "actual": "Lilia's goodbye, and only when one of your party is dead, ashes or lost ({ff12} is the first such member): stage 1, on Leave, when she gave the greeting and someone in your party has been introduced to Fontana. Her plain goodbye is 3:28.",
+  "evidence": "talk_fontana state 0x5a: met, stage 1, speaker 3, dead member -> talk_str_b 0x1b"
+ },
+ {
+  "ref": "3:28",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Lilia's plain goodbye at stage 1, on Leave, when she gave the greeting, someone in your party has been introduced to Fontana, and nobody is dead.",
+  "evidence": "talk_fontana state 0x5a: met, stage 1, speaker 3 -> talk_str_b 0x1c"
+ },
+ {
+  "ref": "3:29",
+  "note": "Farewells / Goodbye when one of yours is dead",
+  "verdict": "right",
+  "actual": "Cephala's goodbye when one of your party is dead, ashes or lost ({ff12} is the first such member), on Leave, when she gave the greeting and someone in your party has been introduced to Fontana. Any stage.",
+  "evidence": "talk_fontana state 0x5a: met, dead member; stage 1 speaker 4, stages 2-3 speaker 1 -> talk_str_b 0x1d"
+ },
+ {
+  "ref": "3:30",
+  "note": "Farewells / Goodbye",
+  "verdict": "right",
+  "actual": "Cephala's plain goodbye, on Leave, when she gave the greeting, someone in your party has been introduced to Fontana, and nobody is dead. Any stage.",
+  "evidence": "talk_fontana state 0x5a: met, no dead; stage 1 speaker 4, stages 2-3 speaker 1 -> talk_str_b 0x1e"
+ },
+ {
+  "ref": "3:42",
+  "note": "Artemisia, a member whose age is unknown / Greeting that reacts to your party, in Fontana's party",
+  "verdict": "wrong",
+  "actual": "There's no 'age unknown' condition. Stage 1, once someone in your party has been introduced to Fontana: after his 3:7, Artemisia (picked 1 in 5) says this when a party member is younger than 11. New characters start at 15-20 and age only goes up, apart from an item effect that takes a year off, so in practice it doesn't come up; the line's 'age unknown?' is her puzzling over someone that young. When her 'training juniors' test (3:43) also fires, it's 50/50 with 3:43. {ff12} is the first member under 10; a member of exactly 10 triggers the line but isn't named, so {ff12} shows whatever name the buffer last held (an original slip: the tests use < 11 and < 10).",
+  "evidence": "FUN_800d42d4: any member age_years < 0xb -> talk_str_a 0x2a (or rand with 0x2b); name copy loop tests age_years < 10"
+ },
+ {
+  "ref": "3:46",
+  "note": "Lilia (common) / Greetings that react to your party / Greeting, once introduced (Fontana's party)",
+  "verdict": "right",
+  "actual": "Stage 1, once someone in your party has been introduced to Fontana: after his 3:7 'Oh, um, hello there...', Lilia (picked 1 in 5) greets. One of her three ordinary hellos (3:44-46, 1 in 3 each), not a reaction to anything; used when nobody in your party has Intelligence 5 or lower (that gets 3:47) and the party isn't all aged 40-59 (that gets 3:49).",
+  "evidence": "FUN_800d47ec (Lilia's picker): IQ, Richguy and age flags clear -> rand_upto(2) -> 0x2c-0x2e"
+ },
+ {
+  "ref": "3:48",
+  "note": "Lilia, a character named かねもち ('Richguy') left at the tavern / Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. It's meant for a character named かねもち ('Richguy') sitting in the tavern, but the name check can't match: it loads the stored name signed against unsigned name bytes, and it tests the first few roster records instead of the tavern characters it just listed (bugs.md 2.9). Stage 1, Lilia's greeting slot, if it worked.",
+  "evidence": "FUN_800d47ec (Lilia's picker): compare loop 0x800d4a0c/0x800d4a10 (lb vs lbu), list at 0x800a694c; bugs.md 2.9"
+ },
+ {
+  "ref": "3:49",
+  "note": "Lilia, an old male member / Greetings that react to your party",
+  "verdict": "wrong",
+  "actual": "Not one old male member: it needs the whole party aged 40-59, and all men or (by a bug) all women. Stage 1, once someone in your party has been introduced to Fontana: after his 3:7 'Oh, um, hello there...', Lilia (picked 1 in 5) greets. Plays when every member is 40-59 and all are men, or all are women, and nobody has Intelligence 5 or lower (that gets 3:47 instead). Original bug: the all-women test sets the same flag as the all-men test, so an all-women party is called 'grandpa' here and 3:50 'grandma' never plays.",
+  "evidence": "FUN_800d47ec (Lilia's picker): both age loops set t4 (0x800d4b8c, 0x800d4c34); t4 -> talk_str_a 0x31 at 0x800d4d18"
+ },
+ {
+  "ref": "3:50",
+  "note": "Lilia, an old female member (not placed in the code dump) / Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. It's meant for a party of women aged 40-59, but the picker's all-women test stores its result in the same register as the all-men test (so those parties get 3:49 'grandpa'), and the register 3:50 waits on (s2) is set to 0 and never changed. An original bug.",
+  "evidence": "FUN_800d47ec (Lilia's picker): s2 = 0 at 0x800d4858, never set; s2 == 1 -> 0x32 at 0x800d4d30-0x800d4d44 (and 0x800d4cbc-0x800d4ccc) unreachable"
+ },
+ {
+  "ref": "3:51",
+  "note": "Cephala (common) / Greeting",
+  "verdict": "right",
+  "actual": "Cephala's greeting line, after Fontana's 3:7. She's the second speaker 1 time in 5 at stage 1, 1 time in 2 at stage 2, and 1 time in 3 at stage 3 when someone has met Reiran. One of her three ordinary hellos (3:51-53, 1 in 3 each), used when none of her special cases applies: the party has some gold, isn't all men or all women aged 20-39, and nobody carries a cursed item or item 0x81.",
+  "evidence": "FUN_800d4da4 (Cephala's picker): no special flag -> rand_upto(2)=0 -> 0x33"
+ },
+ {
+  "ref": "3:52",
+  "note": "Cephala (common) / Greeting",
+  "verdict": "right",
+  "actual": "Cephala's greeting line, after Fontana's 3:7. She's the second speaker 1 time in 5 at stage 1, 1 time in 2 at stage 2, and 1 time in 3 at stage 3 when someone has met Reiran. One of her three ordinary hellos (3:51-53, 1 in 3 each), used when none of her special cases applies.",
+  "evidence": "FUN_800d4da4 (Cephala's picker): rand_upto(2)=1 -> 0x34"
+ },
+ {
+  "ref": "3:53",
+  "note": "Cephala, knows the lead character / Greeting, when she knows your leader",
+  "verdict": "wrong",
+  "actual": "There's no check on knowing anyone; {ff12} is simply the first member in your party order. It's one of Cephala's three ordinary hellos (1 in 3, after Fontana's 3:7, when no special case applies), and at stage 3 when nobody in your party has met Reiran it's Cephala's line every time, after Fontana's 3:7 or 3:8.",
+  "evidence": "FUN_800d4da4 (Cephala's picker): rand_upto(2)=2 -> 0x35, first party slot's name copied; greet_fontana block 16 (stage 3, Reiran not met): say -2, camp_char (first slot), 53"
+ },
+ {
+  "ref": "3:54",
+  "note": "Cephala, your party is broke / Greeting, when your party has no gold at all",
+  "verdict": "right",
+  "actual": "Cephala's greeting line, after Fontana's 3:7. She's the second speaker 1 time in 5 at stage 1, 1 time in 2 at stage 2, and 1 time in 3 at stage 3 when someone has met Reiran. Plays when the party's gold, all members together, is 0; it comes before every other check. The offer is real: the picker adds 100 G to the first member's gold each time it chooses this line.",
+  "evidence": "FUN_800d4da4 (Cephala's picker): DAT_800798dc (sum of gold) == 0 -> talk_str_a 0x36, first member's gold += 100"
+ },
+ {
+  "ref": "3:56",
+  "note": "Cephala, an all-male party (Inferred) / Greeting, when every member is male and 20-39",
+  "verdict": "right",
+  "actual": "Cephala's greeting line, after Fontana's 3:7. She's the second speaker 1 time in 5 at stage 1, 1 time in 2 at stage 2, and 1 time in 3 at stage 3 when someone has met Reiran. Plays when every member is male and aged 20-39 (and the party has some gold, and the race check behind 3:55 doesn't fire first).",
+  "evidence": "FUN_800d4da4 (Cephala's picker): all members male and 20 <= age <= 39 -> 0x38"
+ },
+ {
+  "ref": "3:57",
+  "note": "Cephala, an all-female party (Inferred) / Greeting, when every member is female and 20-39",
+  "verdict": "right",
+  "actual": "Cephala's greeting line, after Fontana's 3:7. She's the second speaker 1 time in 5 at stage 1, 1 time in 2 at stage 2, and 1 time in 3 at stage 3 when someone has met Reiran. Plays when every member is female and aged 20-39 (checked after the all-male case and the no-gold and 3:55 checks).",
+  "evidence": "FUN_800d4da4 (Cephala's picker): all members female and 20 <= age <= 39 -> 0x39"
+ },
+ {
+  "ref": "3:62",
+  "note": "Greeting that reacts to your party, in Fontana's party",
+  "verdict": "incomplete",
+  "actual": "Stage 3 (after the split), once someone in your party has been introduced to Fontana and someone has met Reiran: after Fontana's 3:7 or 3:8, Reiran (picked 1 in 3) greets. Plays when story_flags bit 28 is set, which only the card game's code sets (by the line, the Card Master's complete set). With that flag set, a party that also has one of her trait lines (3:63-66) gets this or the trait line 50/50; without a trait it's this every time.",
+  "evidence": "FUN_800d3664 (Reiran's picker): story_flags & 0x10000000 -> talk_str_a 0x3e, or rand_upto(1) with the trait line"
+ },
+ {
+  "ref": "3:63",
+  "note": "Greeting that reacts to your party, in Fontana's party",
+  "verdict": "incomplete",
+  "actual": "Stage 3 (after the split), once someone in your party has been introduced to Fontana and someone has met Reiran: after Fontana's 3:7 or 3:8, Reiran (picked 1 in 3) greets. Plays when every member is female and aged 10-19 ('girls'). Checked after the all-boys case. With the card flag (3:62) set, it's 50/50 with 3:62.",
+  "evidence": "FUN_800d3664 (Reiran's picker): all members female and 10 <= age <= 19 -> 0x3f"
+ },
+ {
+  "ref": "3:64",
+  "note": "Greeting that reacts to your party, in Fontana's party",
+  "verdict": "incomplete",
+  "actual": "Stage 3 (after the split), once someone in your party has been introduced to Fontana and someone has met Reiran: after Fontana's 3:7 or 3:8, Reiran (picked 1 in 3) greets. Plays when every member is male and aged 10-19 ('boys'); this is checked first, so it wins over her other trait lines. With the card flag (3:62) set, it's 50/50 with 3:62.",
+  "evidence": "FUN_800d3664 (Reiran's picker): all members male and 10 <= age <= 19 -> 0x40"
+ },
+ {
+  "ref": "3:65",
+  "note": "Greeting that reacts to your party, in Fontana's party",
+  "verdict": "incomplete",
+  "actual": "Stage 3 (after the split), once someone in your party has been introduced to Fontana and someone has met Reiran: after Fontana's 3:7 or 3:8, Reiran (picked 1 in 3) greets. Plays when every member is aged 40-59, men or women (after the all-boys and all-girls checks). With the card flag (3:62) set, it's 50/50 with 3:62.",
+  "evidence": "FUN_800d3664 (Reiran's picker): all members 40 <= age <= 59 -> 0x41"
+ },
+ {
+  "ref": "3:66",
+  "note": "The same greeting in Fontana's file (its Japanese breaks the pages differently, so the tool doesn't link them) / Greeting that reacts to your party, in Fontana's party",
+  "verdict": "incomplete",
+  "actual": "Patched build only: in the original the Ninja test masked the wrong bits and the line never showed (bugs.md 1.17). Stage 3 (after the split), once someone in your party has been introduced to Fontana and someone has met Reiran: after Fontana's 3:7 or 3:8, Reiran (picked 1 in 3) greets. Plays when a member is a Ninja aged 10-19 (15-19 in practice) and none of the whole-party traits (all boys, all girls, all 40-59) applies; {ff12} is that Ninja. With the card flag (3:62) set, it's 50/50 with 3:62.",
+  "evidence": "FUN_800d3664 (Reiran's picker) with asm/bugfix_reiran_ninja_greeting.asm (0x800d3718, 0x800d3a78 andi 0x7f; 0x800d3b78 j 0x800d39f4) -> 0x42 and name copy"
+ },
+ {
+  "ref": "3:69",
+  "note": "If you've met them: Artemisia / The STAFF statue in Fontana's file",
+  "verdict": "right",
+  "actual": "The statue scene (scene handler 19): a one-time fixed meeting with Fontana's party at the small statue in Area X (E15 N16), played when someone in your party has been introduced to Fontana (otherwise only 3:67). Fontana opens with 3:68, naming the first member of your party. Artemisia (at the right) interrupts him here.",
+  "evidence": "handler 19 0x800d5910 block 1 (any member met Fontana): say 68 | Artemisia say 69 | Fontana say 70, 71; npc_flags bit 13; A-maze fixed meeting 0x13"
+ },
+ {
+  "ref": "3:70",
+  "note": "If you've met them: Fontana / The Sun statue, to Artemisia",
+  "verdict": "right",
+  "actual": "The statue scene (scene handler 19): a one-time fixed meeting with Fontana's party at the small statue in Area X (E15 N16), played when someone in your party has been introduced to Fontana (otherwise only 3:67). Fontana opens with 3:68, naming the first member of your party. Fontana (now at the left) answers Artemisia's 3:69.",
+  "evidence": "handler 19 block 1"
+ },
+ {
+  "ref": "3:71",
+  "note": "If you've met them: Artemisia / The STAFF statue in Fontana's file",
+  "verdict": "right",
+  "actual": "The statue scene (scene handler 19): a one-time fixed meeting with Fontana's party at the small statue in Area X (E15 N16), played when someone in your party has been introduced to Fontana (otherwise only 3:67). Fontana opens with 3:68, naming the first member of your party. Artemisia's closing line, which also takes the party's leave; both portraits stay up and the scene ends after it.",
+  "evidence": "handler 19 block 1: say 70, say 71, hide both, close"
+ },
+ {
+  "ref": "3:72",
+  "note": "The maze changes / The maze has changed, before you know his name",
+  "verdict": "right",
+  "actual": "The first meeting with Fontana's party after the maze has changed, when nobody in your party has been introduced to him ('Young samurai'; 3:73 is the named copy). Plays once in the whole game (oneshot_flags bit 3), takes priority over every other greeting, and ends the meeting at once (no menu). Note that every Fontana scene (the Shrine 4F meeting, the statue, the split, the pit) runs the same greeting picker, so one of those happening after the maze change would use up this greeting silently.",
+  "evidence": "greet_fontana 0x800d2f60: (greet_flags & 0x1c) == 0x10 -> block 0 (say 72, close), sets oneshot_flags bit 3; handlers 18-21 run talk_load with 0x800798b2 = 0x35"
+ },
+ {
+  "ref": "3:75",
+  "note": "If you haven't been introduced: this one box plays instead of the whole quarrel (76-89 never show) / Zaril has quit (if you haven't met them: this box replaces the quarrel)",
+  "verdict": "right",
+  "actual": "The quarrel scene (scene handler 20): a one-time fixed meeting with Fontana's party in Area A B2F (E4 N12), where Zaril leaves; it moves Fontana's party to stage 3. When nobody in your party has been introduced to Fontana, this one box is the whole scene (3:76-89 don't show) and the talk ends.",
+  "evidence": "handler 20 0x800d5d2c: no member met Fontana -> block 0 (say 75, close); npc_flags bit 11; npc_stage &= ~0x1d0 | 0x220"
+ },
+ {
+  "ref": "3:76",
+  "note": "The quarrel: you walk in on it (if you've met them) / Zaril walks out, in Fontana's file",
+  "verdict": "right",
+  "actual": "The quarrel scene (scene handler 20): a one-time fixed meeting with Fontana's party in Area A B2F (E4 N12), where Zaril leaves; it moves Fontana's party to stage 3. With someone in your party introduced to Fontana, it plays in full; Artemisia's outburst opens it, as you walk in.",
+  "evidence": "handler 20 block 1: say 76 ... 89"
+ },
+ {
+  "ref": "3:77",
+  "note": "The quarrel",
+  "verdict": "right",
+  "actual": "The quarrel scene (scene handler 20): a one-time fixed meeting with Fontana's party in Area A B2F (E4 N12), where Zaril leaves; it moves Fontana's party to stage 3. Fontana answers Artemisia.",
+  "evidence": "handler 20 block 1"
+ },
+ {
+  "ref": "3:79",
+  "note": "The quarrel",
+  "verdict": "right",
+  "actual": "The quarrel scene (scene handler 20): a one-time fixed meeting with Fontana's party in Area A B2F (E4 N12), where Zaril leaves; it moves Fontana's party to stage 3. Cephala, after Zaril's 'You're not fit to be leader.' (3:78).",
+  "evidence": "handler 20 block 1"
+ },
+ {
+  "ref": "3:81",
+  "note": "The quarrel: Lilia, instead of smoothing it over / Zaril walks out",
+  "verdict": "right",
+  "actual": "The quarrel scene (scene handler 20): a one-time fixed meeting with Fontana's party in Area A B2F (E4 N12), where Zaril leaves; it moves Fontana's party to stage 3. Lilia, after Zaril says he's leaving (3:80).",
+  "evidence": "handler 20 block 1"
+ },
+ {
+  "ref": "3:83",
+  "note": "The quarrel: Lilia escalates / Zaril walks out",
+  "verdict": "right",
+  "actual": "The quarrel scene (scene handler 20): a one-time fixed meeting with Fontana's party in Area A B2F (E4 N12), where Zaril leaves; it moves Fontana's party to stage 3. Lilia again, after Fontana's 'Hey, don't go rubbing salt in it.' (3:82).",
+  "evidence": "handler 20 block 1"
+ },
+ {
+  "ref": "3:84",
+  "note": "The quarrel / The quarrel: Lilia suggests making Zaril leader",
+  "verdict": "right",
+  "actual": "The quarrel scene (scene handler 20): a one-time fixed meeting with Fontana's party in Area A B2F (E4 N12), where Zaril leaves; it moves Fontana's party to stage 3. Fontana turns down Lilia's suggestion (3:83).",
+  "evidence": "handler 20 block 1"
+ },
+ {
+  "ref": "3:86",
+  "note": "The quarrel: Artemisia sees him off / Zaril walks out, in Fontana's file",
+  "verdict": "right",
+  "actual": "The quarrel scene (scene handler 20): a one-time fixed meeting with Fontana's party in Area A B2F (E4 N12), where Zaril leaves; it moves Fontana's party to stage 3. Artemisia, after Zaril's 'Right then. Farewell.' (3:85); Cephala's 3:87 follows.",
+  "evidence": "handler 20 block 1"
+ },
+ {
+  "ref": "3:89",
+  "note": "Fontana, continued (the next box) / Fontana's second box, after 3:88. His portrait stays up and only his face changes. Like every continuation box, it has no name line.",
+  "verdict": "right",
+  "actual": "The quarrel scene (scene handler 20): a one-time fixed meeting with Fontana's party in Area A B2F (E4 N12), where Zaril leaves; it moves Fontana's party to stage 3. Fontana's second box to your party, after 3:88; his face changes from expression 3 to 0 between them. The talk ends after it.",
+  "evidence": "handler 20 block 1: face(9,3) say 88, face(9,0) say 89, hide, close"
+ },
+ {
+  "ref": "3:93",
+  "note": "Fontana, if everyone has met him / The pit, if everyone has met him",
+  "verdict": "right",
+  "actual": "The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. Fontana's first line after the fall narration (3:90-92), in the version for a party in which everyone has been introduced to him (with anyone not introduced it's 3:97 as the 'Young samurai').",
+  "evidence": "handler 21 0x800d5f8c state 0: talk_str_b = 0x5d if every member met Fontana, else 0x61; block 0 says base, base+1"
+ },
+ {
+  "ref": "3:94",
+  "note": "Fontana / The pit: the rope comes down",
+  "verdict": "right",
+  "actual": "The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. Fontana's second line in block 0, when everyone in your party has been introduced to him; the rope comes down after it.",
+  "evidence": "handler 21 block 0: say talk_str_b+1 (base 93)"
+ },
+ {
+  "ref": "3:96",
+  "note": "Fontana / The pit: they climb out first",
+  "verdict": "right",
+  "actual": "The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. Fontana's line after the rescuer's voice (3:95), when everyone in your party has been introduced to him; his party climbs out first. Patched build only: the original skipped this middle part (bugs.md 1.5).",
+  "evidence": "handler 21 block 1 (talk_str_b+3, base 93); asm/bugfix_pit_scene.asm"
+ },
+ {
+  "ref": "3:97",
+  "note": "The 'Young samurai', if someone hasn't met him / The pit, if someone hasn't met him",
+  "verdict": "right",
+  "actual": "The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. Fontana's first line as the 'Young samurai', when someone in your party hasn't been introduced to him.",
+  "evidence": "handler 21 state 0: a member without the met-Fontana bit -> talk_str_b 0x61; block 0"
+ },
+ {
+  "ref": "3:101",
+  "note": "Rescuer: Guy, if you've met him / The pit in the rubbish room",
+  "verdict": "incomplete",
+  "actual": "The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. Guy is the rescuer only while npc_flags bit 7 is set, that is from your first visit to Area A until you give him the Ruby Slippers (or first reach Area D), and only if someone in your party has met Guy. Once you've given him the slippers, Balbo (or the 'Man in armor') comes instead. Guy's 3:102 follows.",
+  "evidence": "handler 21 state 0xf: bit_test(npc_flags,7) and a member with met_bits[0] & 1 -> block 2 (say 101, 102); bit 7 set by MAZE 0x800a45b0 on first entering areas 0x13-0x16, cleared by handler 9 on giving the slippers and on first entering 0x20-0x23"
+ },
+ {
+  "ref": "3:103",
+  "note": "Rescuer: Balbo, if you haven't helped Guy but have met Balbo / The pit in Fontana's file: Balbo is the rescuer",
+  "verdict": "wrong",
+  "actual": "The condition is the other way round: Balbo comes when Guy can't, which is once you HAVE given Guy the Ruby Slippers (npc_flags bit 7 clear), or after you first reach Area D, and, in the patched build, also when bit 7 is set but nobody in your party has met Guy. The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. It's Balbo by name when someone in your party has met Balbo; otherwise the 'Man in armor' version (3:105-107). 3:104 follows.",
+  "evidence": "handler 21 state 0xf: bit 7 clear -> block 3 if a member has met_bits[0] & 0x10 (Balbo), else block 4; asm/bugfix_pit_rescuer.asm sends the 'nobody met Guy' case here"
+ },
+ {
+  "ref": "3:104",
+  "note": "Balbo, continued / The pit in Fontana's file: Balbo is the rescuer",
+  "verdict": "right",
+  "actual": "The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. Balbo's second box, after 3:103; the talk ends after it. (When he comes: see 3:103.)",
+  "evidence": "handler 21 block 3 (say 103, 104, close)"
+ },
+ {
+  "ref": "3:105",
+  "note": "Rescuer: 'Man in armor' (Balbo, if you haven't learned his name) / The pit in Fontana's file (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. Balbo as the 'Man in armor', when nobody in your party has met him; he comes when Guy can't (after you've given Guy the Ruby Slippers, or when nobody has met Guy; see 3:103). 3:106-107 follow.",
+  "evidence": "handler 21 block 4 (say 105, 106, 107, close)"
+ },
+ {
+  "ref": "3:106",
+  "note": "'Man in armor', continued / The pit in Fontana's file (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. The 'Man in armor' (unnamed Balbo), second box, after 3:105.",
+  "evidence": "handler 21 block 4"
+ },
+ {
+  "ref": "3:107",
+  "note": "'Man in armor', continued / The pit in Fontana's file (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "The pit scene (scene handler 21), a one-time scene in Area C's rubbish rooms. The 'Man in armor' (unnamed Balbo), last box; the talk ends after it.",
+  "evidence": "handler 21 block 4"
+ },
+ {
+  "ref": "3:109",
+  "note": "Greeting, when some of your party are new to them: Fontana / Greeting, when some of your party are new to them",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. Fontana's stage-3 line picker sets it when someone in your party hasn't met him, but then always finishes with a coin flip that overwrites it with 3:7 or 3:8 (the same slip as Zaril's 3:36-38). An original bug.",
+  "evidence": "FUN_800d3bd8: talk_str_b 0x6d at 0x800d3cbc/0x800d3dc4, then 0x800d3ec0 rand_upto(1) -> 7 or 8 on every path; no patch touches this function"
+ },
+ {
+  "ref": "3:110",
+  "note": "Greeting, Fontana, when he knows the lead character from the tavern / Greeting, when he knows your leader from the tavern",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched build, and the intended trigger isn't the leader: Fontana's stage-3 picker sets it when any member is a tavern recruit (a character with a portrait of their own) and names the first such member, but then always overwrites it with 3:7 or 3:8. An original bug.",
+  "evidence": "FUN_800d3bd8: portrait != 0 -> talk_str_b 0x6e, name copy 0x800d3e00-0x800d3e9c, then 0x800d3ec0 rand_upto(1) overwrites"
+ },
+ {
+  "ref": "3:115",
+  "note": "Introductions: Cephala / Introductions",
+  "verdict": "right",
+  "actual": "Cephala's self-introduction, in the introductions Fontana's party gives on Talk when nobody in your party has been introduced to Fontana; bottom bar 'We asked them who they were.' Every stage (she's in all three line-ups).",
+  "evidence": "talk_fontana state 0x1e: every member unmet -> intro block 0/1/2 by stage, all say 115"
+ },
+ {
+  "ref": "3:116",
+  "note": "Introductions: Reiran (after the split) / Introductions, in Fontana's party",
+  "verdict": "right",
+  "actual": "Reiran's self-introduction, in the stage-3 introductions (after the split: Fontana, Cephala, Reiran), on Talk when nobody in your party has been introduced to Fontana.",
+  "evidence": "talk_fontana intro block 2 (stage 3): say 111, 115, 116"
+ },
+ {
+  "ref": "3:117",
+  "note": "Re-introductions, when some of you already know them: Fontana / Re-introductions",
+  "verdict": "right",
+  "actual": "Patched build only (the original never re-introduced, bugs.md 2.3): on Talk when some but not all of your party have been introduced to Fontana (a newcomer joined), Fontana opens the short re-introduction with this, at every stage, under the bar line 'We asked them who they were.'",
+  "evidence": "asm/bugfix_reintroductions.asm: hook 0x800d0e80 -> talk_block 3/4/5 by stage, each starts with Fontana's 117"
+ },
+ {
+  "ref": "3:120",
+  "note": "Re-introductions: Lilia / Introductions",
+  "verdict": "right",
+  "actual": "Patched build only: Lilia's part of the re-introduction (some but not all of your party introduced to Fontana), stages 1 and 2; her 3:121 follows at once.",
+  "evidence": "asm/bugfix_reintroductions.asm re-intro blocks 3 and 4"
+ },
+ {
+  "ref": "3:121",
+  "note": "Lilia, continued / Introductions",
+  "verdict": "right",
+  "actual": "Patched build only: Lilia's second box in the re-introduction, right after 3:120 ('kidding'), stages 1 and 2.",
+  "evidence": "asm/bugfix_reintroductions.asm re-intro blocks 3 and 4"
+ },
+ {
+  "ref": "3:122",
+  "note": "Re-introductions: Cephala / Re-introductions",
+  "verdict": "right",
+  "actual": "Patched build only: Cephala's part of the re-introduction (some but not all of your party introduced to Fontana), every stage.",
+  "evidence": "asm/bugfix_reintroductions.asm re-intro blocks 3, 4 and 5"
+ },
+ {
+  "ref": "3:124",
+  "note": "Healing / Healing, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's healing offer: on Talk, once your whole party has been introduced to Fontana, when someone in your party has a status problem or is at 1/5 of max HP or less, after two 50% rolls (25% of such presses); stages 1-2, 50/50 with Cephala. The game makes the offer unasked; the bottom bar shows 'We asked them for healing.' Then you pick a member.",
+  "evidence": "talk_fontana state 0x1e: rand_upto(1) != 0, hurt member, rand_upto(1) == 0, then rand_upto(1) (and stage 3) picks heal block 0 or 9; heal block 0: bar 279, say 124"
+ },
+ {
+  "ref": "3:125",
+  "note": "Healing / Healing, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's healing, at stages 1 and 2 (she's the healer for half the offers; Cephala the other half, and always at stage 3). The member you picked has full HP and no status problem; the picker opens again.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: hp == max_hp and status 0 -> block 1; state 0x37 sends blocks 1-3 back to the picker"
+ },
+ {
+  "ref": "3:126",
+  "note": "Healing / Healing, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's healing, at stages 1 and 2 (she's the healer for half the offers; Cephala the other half, and always at stage 3). The member you picked has something she can't cure: at stage 1 any status problem at all (poison, paralysis, stone, death, ashes); at stage 2 poison, stone, death or ashes (paralysis she cures). The picker opens again.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 1 status & 0x1e4 -> block 2; stage 2 status & 0x1c4 -> block 3 (both say 126)"
+ },
+ {
+  "ref": "3:127",
+  "note": "Healing / Healing, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's healing, at stages 1 and 2 (she's the healer for half the offers; Cephala the other half, and always at stage 3). Dialko for a paralyzed member, at stage 2 only (at stage 1 paralysis gets 3:126).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 2, status & 0x20 -> block 4 (cure 1)"
+ },
+ {
+  "ref": "3:128",
+  "note": "Healing / Healing, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's healing, at stages 1 and 2 (she's the healer for half the offers; Cephala the other half, and always at stage 3). A 20% roll made right after you pick a member who needs something, before she looks at what's wrong; nothing is cured.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: rand_upto(99) < 20 -> block 5"
+ },
+ {
+  "ref": "3:129",
+  "note": "Healing / Healing, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's healing, at stages 1 and 2 (she's the healer for half the offers; Cephala the other half, and always at stage 3). Dios for a member who's only hurt (HP below max, no status problem), at stage 1.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 1, hp < max_hp -> block 6 (cure 0)"
+ },
+ {
+  "ref": "3:130",
+  "note": "Healing / Healing, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's healing, at stages 1 and 2 (she's the healer for half the offers; Cephala the other half, and always at stage 3). Dial for a member who's only hurt, at stage 2.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 2, hp < max_hp -> block 7 (cure 2)"
+ },
+ {
+  "ref": "3:131",
+  "note": "Healing / Healing, in Fontana's party",
+  "verdict": "right",
+  "actual": "Artemisia's healing, at stages 1 and 2 (she's the healer for half the offers; Cephala the other half, and always at stage 3). You cancel at the member picker.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: picker cancelled, talk_block 0 -> 8"
+ },
+ {
+  "ref": "3:133",
+  "note": "Healing / Healing: the one you pick isn't hurt",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). The member you picked has nothing she treats (full HP, no status she handles); the picker opens again.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: hp == max_hp and status 0, or no case applies -> block 10; state 0x37 re-picks after 10"
+ },
+ {
+  "ref": "3:134",
+  "note": "Healing / Healing: something she can't treat",
+  "verdict": "incomplete",
+  "actual": "Never plays: the healing script table has no block for it, which is what threw Cephala's table off by one (bugs.md 1.3). The patch plays 3:138, the same Japanese word for word, in its place.",
+  "evidence": "no script block or store uses 0x86; asm/bugfix_cephala_heal_table.asm uses block 14 (3:138)"
+ },
+ {
+  "ref": "3:135",
+  "note": "Healing / Healing: paralysis",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). Dialko for a paralyzed member, at stage 1 only (at stages 2-3 Madi, 3:137). Side effect of the fix: after this line the member picker opens again, so she can treat someone else in the same offer (the 'pick again' list wasn't renumbered with the table; see the report).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 1, status & 0x20 -> block 11 (patched 0x800d19ac); state 0x37 re-picks after blocks 1-3, 10, 11, 15 (0x800d1cd0-0x800d1d04)"
+ },
+ {
+  "ref": "3:136",
+  "note": "Healing / Healing: poison",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). Latumofis for a poisoned member, at stage 1 only.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 1, status & 4 -> block 12 (patched 0x800d19c8)"
+ },
+ {
+  "ref": "3:137",
+  "note": "Healing / Healing: Madi",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). Madi for poison, paralysis or stone, at stages 2 and 3.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 2-3, status & 0x64 -> block 13 (patched 0x800d1a28)"
+ },
+ {
+  "ref": "3:139",
+  "note": "Healing / Healing: raising the dead",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). Kadorto for a dead (or ashes) member, at stage 3 only; NPC Kadorto always works and costs nothing. At stage 2 the dead get 3:138 'can't'. Side effect of the fix: the member picker opens again after it (see 3:135).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 3, status & 0x180 -> block 15 (patched 0x800d1ae8, cure 6); state 0x37 re-picks after 15"
+ },
+ {
+  "ref": "3:140",
+  "note": "Healing / Healing: out of magic",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). Her 20% 'out of magic' roll, made right after you pick a member who needs something; nothing happens. (In the original this played Dial instead.)",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: rand_upto(99) < 20 -> block 16 (patched 0x800d1934)"
+ },
+ {
+  "ref": "3:141",
+  "note": "Healing / Healing: wounds",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). Dial for a member who's only hurt, at stage 1.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 1, hp < max_hp -> block 17 (patched 0x800d1b4c)"
+ },
+ {
+  "ref": "3:142",
+  "note": "Healing / Healing: wounds",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). Dialma for a member who's only hurt, at stage 2.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 2, hp < max_hp -> block 18 (patched 0x800d1bb0)"
+ },
+ {
+  "ref": "3:143",
+  "note": "Healing / Healing: Madi",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). Madi (full heal) for a member who's only hurt, at stage 3.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: stage 3, hp < max_hp -> block 19 (patched 0x800d1c10)"
+ },
+ {
+  "ref": "3:144",
+  "note": "Healing / Healing: you cancel",
+  "verdict": "right",
+  "actual": "Cephala's healing (half the offers at stages 1-2, every offer at stage 3), with the patch's fix to her table (bugs.md 1.3). You cancel at the member picker.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x32: picker cancelled, talk_block 9 -> 20"
+ },
+ {
+  "ref": "3:147",
+  "note": "Identify / Identify: you decline",
+  "verdict": "incomplete",
+  "actual": "Never plays: the identify service it belongs to was never coded (no handler offers it or stores these lines), and it was left unused by Chris's decision (bugs.md 2.1).",
+  "evidence": "C-talk.md section 8 item 11; bugs.md 2.1; no store of 0x93/0x94/0x96"
+ },
+ {
+  "ref": "3:148",
+  "note": "Identify / Identify: she fails and it bites",
+  "verdict": "incomplete",
+  "actual": "Never plays: the identify service it belongs to was never coded (no handler offers it or stores these lines), and it was left unused by Chris's decision (bugs.md 2.1).",
+  "evidence": "C-talk.md section 8 item 11; bugs.md 2.1; no store of 0x93/0x94/0x96"
+ },
+ {
+  "ref": "3:150",
+  "note": "Identify / Identify: success",
+  "verdict": "incomplete",
+  "actual": "Never plays: the identify service it belongs to was never coded (no handler offers it or stores these lines), and it was left unused by Chris's decision (bugs.md 2.1).",
+  "evidence": "C-talk.md section 8 item 11; bugs.md 2.1; no store of 0x93/0x94/0x96"
+ },
+ {
+  "ref": "3:151",
+  "note": "Recovering your dead / Rescue offer",
+  "verdict": "right",
+  "actual": "Fontana's rescue offer, made unasked on Talk once your whole party has been introduced to him, when another of your parties has every member out of action (paralyzed, stoned, dead, ashes or lost) and the third service roll comes up (about 25% of presses with nobody hurt and no empty pack slot). The yes/no 'Have them take the party back?' (3:152) follows.",
+  "evidence": "talk_fontana state 0x1e: rescue candidates (all members status > 0x1f), progress_bits & 0x1e, rand_upto(1) == 0 -> state 0x41, rescue block 0"
+ },
+ {
+  "ref": "3:153",
+  "note": "Recovering your dead / Rescue offer: you accept",
+  "verdict": "right",
+  "actual": "You answer Yes to the rescue: one of the candidate parties is carried back to town, and each rescued member pays half their gold and the items in their first, third, fifth, seventh and ninth pack slots. In the patched build the rescued party's record is then freed, so it isn't offered again.",
+  "evidence": "talk_fontana state 0x42 yes -> rescue block 1; asm/bugfix_rescue_repeat.asm 0x800d24e4"
+ },
+ {
+  "ref": "3:157",
+  "note": "Selling an unidentified item / Sale offer: which one",
+  "verdict": "right",
+  "actual": "After you answer Yes to Fontana's sale offer (3:155): he names the price ({ff11} is the price, in tens of gold), then 'Which one?' and the item list.",
+  "evidence": "talk_fontana state 0x3d yes -> sale block 1 (say -3, price, 157; bar 159)"
+ },
+ {
+  "ref": "3:163",
+  "note": "A practice fight / Practice fight",
+  "verdict": "right",
+  "actual": "You choose Fight at Fontana's party: his warning, then 'Fight anyway?' (3:164). Fight is on the menu only until a service has been used in this meeting.",
+  "evidence": "talk_fontana state 99/100: fight block 0 (say 163, bar 164)"
+ },
+ {
+  "ref": "3:165",
+  "note": "A practice fight / Practice fight: you back out",
+  "verdict": "right",
+  "actual": "You answer No to 'Fight anyway?': he says this and the talk ends.",
+  "evidence": "talk_fontana fight block 1 (say 165, close)"
+ },
+ {
+  "ref": "3:166",
+  "note": "Talk: news, told them, about themselves / Talk: news",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: news. Bottom bar \"We asked if they had any news.\" Fontana's answer, in both the stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala) and the stage 3 version (Fontana, Cephala, Reiran).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 topic 0 -> blocks 0/1"
+ },
+ {
+  "ref": "3:170",
+  "note": "Talk: news, told them, about themselves / Talk: news",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: news. Bottom bar \"We asked if they had any news.\" Cephala's answer, every stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 blocks 0/1"
+ },
+ {
+  "ref": "3:171",
+  "note": "Talk: news, told them, about themselves / Talk: you told them what you know",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: you told them what you know. Bottom bar \"We told them everything we knew.\" Fontana's reaction, every stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 topic 1 -> blocks 2/3"
+ },
+ {
+  "ref": "3:173",
+  "note": "Talk: news, told them, about themselves / Talk: told them, in Fontana's party",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: you told them what you know. Bottom bar \"We told them everything we knew.\" Artemisia's reaction, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 2"
+ },
+ {
+  "ref": "3:175",
+  "note": "Talk: news, told them, about themselves / Talk: you told them what you know",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: you told them what you know. Bottom bar \"We told them everything we knew.\" Cephala's reaction, every stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 blocks 2/3"
+ },
+ {
+  "ref": "3:176",
+  "note": "Talk: news, told them, about themselves / Talk: about themselves",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: about themselves. Bottom bar \"We asked them about themselves.\" Fontana's answer, every stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 topic 2 -> blocks 4/5"
+ },
+ {
+  "ref": "3:178",
+  "note": "Talk: news, told them, about themselves / Talk: about themselves, in Fontana's party",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: about themselves. Bottom bar \"We asked them about themselves.\" Artemisia's answer, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 4"
+ },
+ {
+  "ref": "3:179",
+  "note": "Talk: news, told them, about themselves",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic: it's 'about themselves'. A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Bottom bar \"We asked them about themselves.\" Lilia's answer, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 4"
+ },
+ {
+  "ref": "3:180",
+  "note": "Talk: news, told them, about themselves / Talk: about themselves",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: about themselves. Bottom bar \"We asked them about themselves.\" Cephala's answer, every stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 blocks 4/5"
+ },
+ {
+  "ref": "3:181",
+  "note": "Other parties: Guy",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Guy). Bottom bar \"We asked about other parties.\" Stage 1 only. Fontana opens it.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 stage-1 special list 0x800d130c (block 6); asm/bugfix_chat_specials.asm 0x800d12b0, 0x800d1394"
+ },
+ {
+  "ref": "3:184",
+  "note": "Other parties: Guy / Other parties: Guy, in Fontana's party",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Guy). Bottom bar \"We asked about other parties.\" Stage 1 only. Artemisia's part; 3:185 follows.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 6"
+ },
+ {
+  "ref": "3:185",
+  "note": "Other parties: Guy / Other parties: Guy, in Fontana's party",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Guy). Bottom bar \"We asked about other parties.\" Stage 1 only. Artemisia, continuing 3:184.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 6"
+ },
+ {
+  "ref": "3:186",
+  "note": "Other parties: Guy",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Guy). Bottom bar \"We asked about other parties.\" Stage 1 only. Lilia's part; 3:187 follows.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 6"
+ },
+ {
+  "ref": "3:187",
+  "note": "Other parties: Guy",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Guy). Bottom bar \"We asked about other parties.\" Stage 1 only. Lilia, continuing 3:186.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 6"
+ },
+ {
+  "ref": "3:188",
+  "note": "Other parties: Guy",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Guy). Bottom bar \"We asked about other parties.\" Stage 1 only. Cephala's part; 3:189 follows.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 6"
+ },
+ {
+  "ref": "3:190",
+  "note": "Other parties: Balbo",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Balbo). Bottom bar \"We asked about other parties.\" Stage 1 only. Fontana opens it; 3:191 follows.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 7"
+ },
+ {
+  "ref": "3:191",
+  "note": "Other parties: Balbo",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Balbo). Bottom bar \"We asked about other parties.\" Stage 1 only. Fontana, continuing 3:190.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 7"
+ },
+ {
+  "ref": "3:193",
+  "note": "About other parties, Balbo (chat 7): Artemisia / Other parties: Balbo, in Fontana's party",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Balbo). Bottom bar \"We asked about other parties.\" Stage 1 only. Artemisia's part; 3:194 follows.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 7"
+ },
+ {
+  "ref": "3:194",
+  "note": "Artemisia, continued / Other parties: Balbo, in Fontana's party",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Balbo). Bottom bar \"We asked about other parties.\" Stage 1 only. Artemisia, continuing 3:193.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 7"
+ },
+ {
+  "ref": "3:195",
+  "note": "Fontana's party, talk: other parties (Lilia) / Other parties: Balbo",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Balbo). Bottom bar \"We asked about other parties.\" Stage 1 only. Lilia's part.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 7"
+ },
+ {
+  "ref": "3:196",
+  "note": "Other parties: Balbo",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Patched build only: in the original this block was always thrown away and rerolled (bugs.md 1.8). Topic: other parties (Balbo). Bottom bar \"We asked about other parties.\" Stage 1 only. Cephala's part.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 7"
+ },
+ {
+  "ref": "3:198",
+  "note": "Other parties: Zaril / Other parties: Zaril, in Fontana's party",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. It isn't in chat block 8 (Fontana's 3:197, Cephala's 3:199-200) or anywhere else, and Artemisia isn't in Fontana's party at stage 3, when block 8 plays.",
+  "evidence": "chat block 8: say 197, 199, 200; no store of 0xc6; bugs.md 2.5"
+ },
+ {
+  "ref": "3:199",
+  "note": "Later, after the split (for context): Cephala in the chat about other parties / Other parties: Zaril / Other parties: Zaril, after the split",
+  "verdict": "right",
+  "actual": "Patched build only (bugs.md 2.5): at stage 3 (after the split), the ninth random topic (1 in 9 of the topic rolls). Topic: other parties (Zaril's new party). Bottom bar \"We asked about other parties.\" Cephala's part, after Fontana's 3:197; 3:200 follows.",
+  "evidence": "asm/bugfix_fontana_chat8.asm (0x800d13b4 rand_upto(8) at stage 3); chat block 8"
+ },
+ {
+  "ref": "3:200",
+  "note": "Other parties: Zaril / Other parties: Zaril (continued)",
+  "verdict": "right",
+  "actual": "Patched build only (bugs.md 2.5): at stage 3 (after the split), the ninth random topic (1 in 9 of the topic rolls). Topic: other parties (Zaril's new party). Bottom bar \"We asked about other parties.\" Cephala, continuing 3:199; the topic ends with it.",
+  "evidence": "chat block 8"
+ },
+ {
+  "ref": "3:205",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: other parties (the scholars). Bottom bar \"We asked about other parties.\" Stage 1 only. Lilia, continuing her 3:204.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 9"
+ },
+ {
+  "ref": "3:206",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: other parties (the scholars). Bottom bar \"We asked about other parties.\" Stage 1 only. Cephala's part.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 9"
+ },
+ {
+  "ref": "3:207",
+  "note": "Other parties: the stranger",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: other parties (the stranger). Bottom bar \"We asked about other parties.\" Stage 1 only; it plays whether or not you've met him. Fontana opens it; 3:208 follows.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 10"
+ },
+ {
+  "ref": "3:208",
+  "note": "Other parties: the stranger",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: other parties (the stranger). Bottom bar \"We asked about other parties.\" Stage 1 only; it plays whether or not you've met him. Fontana, continuing 3:207.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 10"
+ },
+ {
+  "ref": "3:213",
+  "note": "Other parties: the stranger",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: other parties (the stranger). Bottom bar \"We asked about other parties.\" Stage 1 only; it plays whether or not you've met him. Lilia's part.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 10"
+ },
+ {
+  "ref": "3:214",
+  "note": "Other parties: the stranger",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: other parties (the stranger). Bottom bar \"We asked about other parties.\" Stage 1 only; it plays whether or not you've met him. Cephala's part.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 10"
+ },
+ {
+  "ref": "3:219",
+  "note": "Talk: news, nothing / Talk: news",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: news (nothing new). Bottom bar \"We asked if they had any news.\" Cephala's answer, every stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 topic 3 -> blocks 11/12"
+ },
+ {
+  "ref": "3:223",
+  "note": "Talk: personal and about themselves / Talk: personal, in Fontana's party",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: something personal. Bottom bar \"We asked them something personal.\" Artemisia's answer, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala); 3:224-226 follow.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 topic 4 -> block 13"
+ },
+ {
+  "ref": "3:224",
+  "note": "Talk: personal and about themselves / Talk: personal, in Fontana's party",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: something personal. Bottom bar \"We asked them something personal.\" Artemisia, continuing 3:223, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 13"
+ },
+ {
+  "ref": "3:225",
+  "note": "Talk: personal and about themselves / Talk: personal, in Fontana's party",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: something personal. Bottom bar \"We asked them something personal.\" Artemisia, continuing, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 13"
+ },
+ {
+  "ref": "3:226",
+  "note": "Talk: personal and about themselves / Talk: personal, in Fontana's party",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: something personal. Bottom bar \"We asked them something personal.\" Artemisia, continuing, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 13"
+ },
+ {
+  "ref": "3:227",
+  "note": "Talk: personal and about themselves",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic: it's 'something personal', not 'about themselves'. A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: something personal. Bottom bar \"We asked them something personal.\" Lilia's answer, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 13"
+ },
+ {
+  "ref": "3:228",
+  "note": "Talk: personal and about themselves / Talk: personal",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: something personal. Bottom bar \"We asked them something personal.\" Cephala's answer, every stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 blocks 13/14"
+ },
+ {
+  "ref": "3:235",
+  "note": "Talk: personal and about themselves",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic or that it's stage 1 only. A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: something personal. Bottom bar \"We asked them something personal.\" Stage 1 only. Lilia, continuing her 3:234.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 15"
+ },
+ {
+  "ref": "3:238",
+  "note": "Zaril, talk: personal (the same line is in Zaril's own party, 5:80) / Talk: personal",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: something personal. Bottom bar \"We asked them something personal.\" Stage 1 only. It opens with Fontana's '...A sword is about all I'm good for.' (3:237). Zaril's reply.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 16"
+ },
+ {
+  "ref": "3:239",
+  "note": "Talk: personal and about themselves / Talk: personal, in Fontana's party",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: something personal. Bottom bar \"We asked them something personal.\" Stage 1 only. It opens with Fontana's '...A sword is about all I'm good for.' (3:237). Artemisia's reply.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 16"
+ },
+ {
+  "ref": "3:240",
+  "note": "Talk: personal and about themselves",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic or that it's stage 1 only. A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: something personal. Bottom bar \"We asked them something personal.\" Stage 1 only. It opens with Fontana's '...A sword is about all I'm good for.' (3:237). Lilia's reply.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 16"
+ },
+ {
+  "ref": "3:241",
+  "note": "Talk: personal and about themselves / Talk: personal",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: something personal. Bottom bar \"We asked them something personal.\" Stage 1 only. It opens with Fontana's '...A sword is about all I'm good for.' (3:237). Cephala's reply, the last line.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 16"
+ },
+ {
+  "ref": "3:246",
+  "note": "Talk: news, nothing / Talk: news",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: news (nothing new). Bottom bar \"We asked if they had any news.\" Cephala's answer, every stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 topic 5 -> blocks 17/18"
+ },
+ {
+  "ref": "3:251",
+  "note": "Talk: personal and about themselves / Talk: personal, in Fontana's party",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: something personal. Bottom bar \"We asked them something personal.\" Stage 1 only. It opens with Fontana's 'I changed my name the other day...' (3:247-248). Artemisia's part.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 19"
+ },
+ {
+  "ref": "3:252",
+  "note": "Talk: personal and about themselves",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic or that it's stage 1 only. A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: something personal. Bottom bar \"We asked them something personal.\" Stage 1 only. It opens with Fontana's 'I changed my name the other day...' (3:247-248). Lilia's part.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 19"
+ },
+ {
+  "ref": "3:253",
+  "note": "Talk: personal and about themselves / Talk: personal",
+  "verdict": "right",
+  "actual": "A stage-1 special topic: at stage 1, Talk's chat picks one of seven specials and keeps it 90% of the time. Topic: something personal. Bottom bar \"We asked them something personal.\" Stage 1 only. It opens with Fontana's 'I changed my name the other day...' (3:247-248). Cephala's part, the last line.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 19"
+ },
+ {
+  "ref": "3:256",
+  "note": "Talk: personal and about themselves / Talk: personal, in Fontana's party",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: something personal. Bottom bar \"We asked them something personal.\" It opens with Fontana's '...We won't lose to you, you know!' (3:254). Artemisia's part, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 topic 6 -> block 20"
+ },
+ {
+  "ref": "3:257",
+  "note": "Talk: personal and about themselves",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic: it's 'something personal'. A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: something personal. Bottom bar \"We asked them something personal.\" It opens with Fontana's '...We won't lose to you, you know!' (3:254). Lilia's part, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala); 3:258 follows.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 20"
+ },
+ {
+  "ref": "3:258",
+  "note": "Talk: personal and about themselves",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic: it's 'something personal'. A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: something personal. Bottom bar \"We asked them something personal.\" It opens with Fontana's '...We won't lose to you, you know!' (3:254). Lilia, continuing 3:257, stages 1-2 version (Fontana, Zaril, Artemisia, Lilia, Cephala).",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 block 20"
+ },
+ {
+  "ref": "3:264",
+  "note": "You told me that already",
+  "verdict": "right",
+  "actual": "A random chat topic on Talk (once your whole party has been introduced to Fontana, when no service comes up). Topic: you told them what you know, and they'd heard it. Bottom bar \"We told them everything we knew.\" Cephala's reply, every stage.",
+  "evidence": "talk_fontana 0x800cf8c0 state 0x1e chat pick; chat array sp+0xab8 topic 7 -> blocks 22/23"
+ },
+ {
+  "ref": "4:44",
+  "note": "The shadow appears",
+  "verdict": "incomplete",
+  "actual": "Never plays, as far as the code shows. The control-room scene (handler 25) has two scripts: 4:55 alone (the same opening narration, ending with the shadow's challenge) for a party that hasn't met Cleo, and Cleo's and Bergamot's reveal starting at 4:45 for one that has. Neither uses 4:44, and nothing else stores it. It reads like an opening for the reveal that was left out.",
+  "evidence": "handler 25 0x800d97e4: block 0 'say 55 | close', block 1 starts 'say 45'; no immediate 0x2c stored in 0x800d65c8-0x800d9b34 (clean or patched); not in any script dump"
+ },
+ {
+  "ref": "4:145",
+  "note": "Bergamot, the old scholar, too tired to talk / Ask the others; told me already",
+  "verdict": "incomplete",
+  "actual": "Never plays, as far as the code shows: no script block in the scholars' handlers uses it and nothing stores it (like its neighbors 4:144 and 4:146). The 'heard that already' topic (block 17) uses 4:147-149.",
+  "evidence": "not in any handler 3 or 22-25 script; no immediate 0x91 in 0x800d65c8-0x800d9b34"
+ },
+ {
+  "ref": "4:151",
+  "note": "Cresson's history of Ganess, second box (after 4:150). His portrait stays up; like every continuation box, it has no name line. \"The king\" is the current one, Ganess III.",
+  "verdict": "right",
+  "actual": "Second box of Cresson's history of Ganess, right after 4:150 in the same script. It's the chat topic under the bottom bar 'We asked if they had any news.', one of the random topics on Talk with the scholars, before the control-room battle and only until you first enter Area X. (Which king the text means is a reading of the text; the code has nothing to say about it.)",
+  "evidence": "talk_cresson 0x800d65c8 chat block 18: bar 156 | load 17 | say 150 | say 151"
+ },
+ {
+  "ref": "5:3",
+  "note": "Unnamed greetings and farewells",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build: nothing stores it. Gaura's unnamed hello ('Shaggy man') was meant for a greeting before you've met him, but Zaril's greeting picker uses 5:123 ('Heyyy. H-hello. I'm Gaura.') there instead.",
+  "evidence": "greet_zaril 0x800db730 stores only 0x7a/0x7b for unmet greeters; no store of 3 in 0x800d9b34-0x800dc800"
+ },
+ {
+  "ref": "5:4",
+  "note": "Unnamed greetings and farewells",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build: nothing stores it. Fritillaria's unnamed hello ('Short man') was meant for a greeting before you've met him, but the picker uses 5:122 there instead.",
+  "evidence": "greet_zaril stores 0x7a for an unmet Fritillaria; no store of 4"
+ },
+ {
+  "ref": "5:6",
+  "note": "Unnamed greetings and farewells",
+  "verdict": "incomplete",
+  "actual": "A goodbye, not a greeting. Gaura's unnamed goodbye ('Shaggy man') on Leave when nobody in your party has met Gaura and Gaura gave the greeting. That happens only when your party knows Zaril (from Fontana's party) but not his new companions: Zaril says 5:2, Gaura introduces himself with 5:123, and if you leave without Talk (which would play the introductions), he says this, still unnamed.",
+  "evidence": "talk_zaril 0x800d9b34 state 0x5a: no member met_bits[1] & 1 -> talk_str_b = speaker + 5; speaker 1 only from greet_zaril's met-Zaril branch"
+ },
+ {
+  "ref": "5:7",
+  "note": "Unnamed greetings and farewells",
+  "verdict": "incomplete",
+  "actual": "A goodbye, not a greeting. Fritillaria's unnamed goodbye ('Short man') on Leave when nobody in your party has met Gaura and Fritillaria gave the greeting: your party knows Zaril (from Fontana's party), Zaril says 5:2, Fritillaria introduces himself (5:122), and you leave without Talk.",
+  "evidence": "talk_zaril 0x800d9b34 state 0x5a: not met Gaura, speaker 2 -> talk_str_b 7"
+ },
+ {
+  "ref": "5:8",
+  "note": "Zaril's goodbye in Zaril's own file, the same line as 3:22 (its Japanese breaks the pages differently, so the tool doesn't link them) / The same, in Zaril's party",
+  "verdict": "right",
+  "actual": "Zaril's goodbye on Leave when he gave the greeting, someone in your party has met Gaura, and one of your party is dead, ashes or lost; {ff12} is the first such member.",
+  "evidence": "talk_zaril 0x800d9b34 state 0x5a: met Gaura, member status > 0x7f (name copied), speaker 0 -> talk_str_b 8"
+ },
+ {
+  "ref": "5:10",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Gaura's plain goodbye on Leave when he gave the greeting, someone in your party has met him, and nobody in your party is dead.",
+  "evidence": "talk_zaril 0x800d9b34 state 0x5a: met Gaura, speaker 1, no dead -> talk_str_b 10"
+ },
+ {
+  "ref": "5:11",
+  "note": "Farewells",
+  "verdict": "incomplete",
+  "actual": "Gaura's goodbye only when one of your party is dead, ashes or lost ({ff12} is the first such member): on Leave, when he gave the greeting and someone in your party has met him. His plain goodbye is 5:10.",
+  "evidence": "talk_zaril 0x800d9b34 state 0x5a: met Gaura, speaker 1, dead member -> talk_str_b 0xb"
+ },
+ {
+  "ref": "5:12",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Fritillaria's goodbye on Leave when he gave the greeting and someone in your party has met Gaura. He has only this one, so it plays even when one of your party is dead.",
+  "evidence": "talk_zaril 0x800d9b34 state 0x5a: met Gaura, speaker 2 -> talk_str_b 0xc (no dead check)"
+ },
+ {
+  "ref": "5:13",
+  "note": "Greetings, including reactions to your party",
+  "verdict": "right",
+  "actual": "Fritillaria's greeting line, after Zaril's 5:2 'Yo! Long time no see.': on a meeting with Zaril's party once someone in your party has been introduced to Zaril and someone has met Fritillaria, when Fritillaria is the random second speaker (1 in 3). One of his three ordinary hellos (5:13-15, 1 in 3 each), not a reaction: used when nobody in your party has 10,000+ kills or has died 10+ times.",
+  "evidence": "greet_zaril -> greet_fritillaria_line 0x800dba44: rand_upto(2) -> 0xd"
+ },
+ {
+  "ref": "5:14",
+  "note": "Greetings, including reactions to your party",
+  "verdict": "right",
+  "actual": "Fritillaria's greeting line, after Zaril's 5:2 'Yo! Long time no see.': on a meeting with Zaril's party once someone in your party has been introduced to Zaril and someone has met Fritillaria, when Fritillaria is the random second speaker (1 in 3). One of his three ordinary hellos (5:13-15, 1 in 3 each), not a reaction.",
+  "evidence": "greet_fritillaria_line: rand_upto(2) -> 0xe"
+ },
+ {
+  "ref": "5:15",
+  "note": "Greetings, including reactions to your party",
+  "verdict": "right",
+  "actual": "Fritillaria's greeting line, after Zaril's 5:2 'Yo! Long time no see.': on a meeting with Zaril's party once someone in your party has been introduced to Zaril and someone has met Fritillaria, when Fritillaria is the random second speaker (1 in 3). One of his three ordinary hellos (5:13-15, 1 in 3 each), not a reaction.",
+  "evidence": "greet_fritillaria_line: rand_upto(2) -> 0xf"
+ },
+ {
+  "ref": "5:16",
+  "note": "Greetings, including reactions to your party",
+  "verdict": "incomplete",
+  "actual": "Fritillaria's greeting line, after Zaril's 5:2 'Yo! Long time no see.': on a meeting with Zaril's party once someone in your party has been introduced to Zaril and someone has met Fritillaria, when Fritillaria is the random second speaker (1 in 3). Plays when a member of your party has 10,000 kills or more. If someone has also died 10+ times, it's 50/50 with 5:17 (patched build; the original always chose this one then).",
+  "evidence": "greet_fritillaria_line: kills > 9999 -> 0x10; asm/bugfix_fritillaria_corpse.asm 0x800dbb34, 0x800dbc38"
+ },
+ {
+  "ref": "5:17",
+  "note": "Greetings, including reactions to your party",
+  "verdict": "incomplete",
+  "actual": "Fritillaria's greeting line, after Zaril's 5:2 'Yo! Long time no see.': on a meeting with Zaril's party once someone in your party has been introduced to Zaril and someone has met Fritillaria, when Fritillaria is the random second speaker (1 in 3). Plays when a member of your party has died 10 times or more; {ff12} is the first such member (patched build: the original's name loop searched kills instead and named roster character 0, bugs.md 1.6). With someone at 10,000+ kills too, it's 50/50 with 5:16.",
+  "evidence": "greet_fritillaria_line + asm/bugfix_fritillaria_corpse.asm (deaths loops 0x800dbb98/0x800dbcc4)"
+ },
+ {
+  "ref": "5:18",
+  "note": "Greetings, including reactions to your party",
+  "verdict": "right",
+  "actual": "Gaura's greeting line, after Zaril's 5:2 'Yo! Long time no see.': on a meeting with Zaril's party once someone in your party has been introduced to Zaril and someone has met Gaura, when Gaura is the random second speaker (1 in 3). One of his two plain hellos (50/50 with 5:19), not a reaction.",
+  "evidence": "greet_zaril -> greet_gaura_line 0x800dc604: rand_upto(1) == 0 -> 0x12"
+ },
+ {
+  "ref": "5:19",
+  "note": "Greetings, including reactions to your party",
+  "verdict": "right",
+  "actual": "Gaura's greeting line, after Zaril's 5:2 'Yo! Long time no see.': on a meeting with Zaril's party once someone in your party has been introduced to Zaril and someone has met Gaura, when Gaura is the random second speaker (1 in 3). One of his two plain hellos (50/50 with 5:18), not a reaction.",
+  "evidence": "greet_gaura_line: -> 0x13"
+ },
+ {
+  "ref": "5:29",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "The introductions of Zaril's party, on Talk when nobody in your party has met Zaril (block 0) or only some have (block 1); bottom bar 'We asked them who they were.' Fritillaria objects to being called 'this little one' in Zaril's 5:27/5:28; 5:30 follows.",
+  "evidence": "talk_zaril 0x800d9b34 state 0x1e -> intro block 0/1 (say 26, 27|28, 29, 30, 31, 32, 33, 34)"
+ },
+ {
+  "ref": "5:30",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "The introductions of Zaril's party, on Talk when nobody in your party has met Zaril (block 0) or only some have (block 1); bottom bar 'We asked them who they were.' Fritillaria's self-introduction, right after 5:29.",
+  "evidence": "talk_zaril 0x800d9b34 intro blocks 0/1"
+ },
+ {
+  "ref": "5:32",
+  "note": "Greeting in Zaril's party",
+  "verdict": "wrong",
+  "actual": "Not a greeting: it's part of the introductions. The introductions of Zaril's party, on Talk when nobody in your party has met Zaril (block 0) or only some have (block 1); bottom bar 'We asked them who they were.' Gaura's 'Hey!' answers Zaril's 'And this shaggy one here is...' (5:31); Zaril's 5:33 follows.",
+  "evidence": "talk_zaril 0x800d9b34 intro blocks 0/1: say 31 | Gaura say 32 | say 33"
+ },
+ {
+  "ref": "5:52",
+  "note": "Zaril's party: fight prompt",
+  "verdict": "right",
+  "actual": "The yes/no after Zaril's warning when you choose Fight (5:51). Yes starts the battle.",
+  "evidence": "talk_zaril fight block 0 (say 51, bar 52)"
+ },
+ {
+  "ref": "5:55",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: news, bottom bar \"We asked if they had any news.\" Fritillaria's reply, after Zaril's 5:54.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 0 (bar 98: 54, 55, 56)"
+ },
+ {
+  "ref": "5:56",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: news, bottom bar \"We asked if they had any news.\" Gaura's reply (asleep), the last line.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 0"
+ },
+ {
+  "ref": "5:58",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. The fixed topic on the second Talk press of a meeting (when no sale or heal offer comes up on that press): bottom bar \"We told them everything we knew.\" Fritillaria's reply, after Zaril's '...And? So what?' (5:57). This block is never picked by the random roll.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) talk_count == 2 -> block 1 (bar 99: 57, 58, 59); rand_upto(0xd) rerolls 1"
+ },
+ {
+  "ref": "5:59",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. The fixed topic on the second Talk press of a meeting (when no sale or heal offer comes up on that press): bottom bar \"We told them everything we knew.\" Gaura's 'Mmm...', the last line.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 1"
+ },
+ {
+  "ref": "5:61",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: you told them what you know, bottom bar \"We told them everything we knew.\" Fritillaria's reply, after Zaril's 5:60.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 2 (bar 99: 60, 61, 62)"
+ },
+ {
+  "ref": "5:62",
+  "note": "Talk in Zaril's party (humming)",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: you told them what you know, bottom bar \"We told them everything we knew.\" Gaura hums in reply, the last line.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 2"
+ },
+ {
+  "ref": "5:64",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: other parties (Balbo), bottom bar \"We asked about other parties.\" Fritillaria's first box, after Zaril's 5:63; 5:65 follows.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 3 (bar 101: 63, 64, 65, 66)"
+ },
+ {
+  "ref": "5:65",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: other parties (Balbo), bottom bar \"We asked about other parties.\" Fritillaria, continuing 5:64.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 3"
+ },
+ {
+  "ref": "5:66",
+  "note": "Talk in Zaril's party: other parties, Balbo",
+  "verdict": "right",
+  "actual": "A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: other parties (Balbo), bottom bar \"We asked about other parties.\" Gaura's reply, the last line.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 3"
+ },
+ {
+  "ref": "5:68",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: other parties (the scholars), bottom bar \"We asked about other parties.\" Fritillaria's reply, after Zaril's 5:67.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 4 (bar 101: 67, 68, 69)"
+ },
+ {
+  "ref": "5:69",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: other parties (the scholars), bottom bar \"We asked about other parties.\" Gaura's reply, the last line.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 4"
+ },
+ {
+  "ref": "5:72",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: other parties (the stranger), bottom bar \"We asked about other parties.\" Fritillaria's reply, after Zaril's 5:70-71.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 5 (bar 101: 70, 71, 72, 73)"
+ },
+ {
+  "ref": "5:73",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: other parties (the stranger), bottom bar \"We asked about other parties.\" Gaura's reply, the last line.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 5"
+ },
+ {
+  "ref": "5:75",
+  "note": "Talk / Talk: new information",
+  "verdict": "right",
+  "actual": "A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: news, bottom bar \"We asked if they had any news.\" (patched build; the original showed 'We told them everything we knew.' here). Fritillaria's reply, after Zaril's 5:74.",
+  "evidence": "asm/bugfix_zaril_chat_topics.asm 0x800a8e3a: block 6 bar 99 -> 98"
+ },
+ {
+  "ref": "5:78",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: something personal, bottom bar \"We asked them something personal.\" Fritillaria's reply, after Zaril's 5:77.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 7 (bar 102: 77, 78, 79)"
+ },
+ {
+  "ref": "5:84",
+  "note": "Talk / Talk: personal",
+  "verdict": "right",
+  "actual": "A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: something personal, bottom bar \"We asked them something personal.\" Patched build: the chat fix moved this line from block 9 to block 10, where it follows Zaril's 5:86 (he likes Balbo's style) and comes before Gaura's 5:88; in the original it sat under 'We told them everything we knew.'",
+  "evidence": "asm/bugfix_zaril_chat_topics.asm 0x800a918c: block 10 Fritillaria say 87 -> 84 (face 1)"
+ },
+ {
+  "ref": "5:87",
+  "note": "Talk / Talk: new information",
+  "verdict": "right",
+  "actual": "A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: news, bottom bar \"We asked if they had any news.\" Patched build: the chat fix moved this line from block 10 to block 9, after Zaril's 5:83 and before Gaura's 5:85.",
+  "evidence": "asm/bugfix_zaril_chat_topics.asm 0x800a9092 (bar 98), 0x800a90c4 (say 84 -> 87, face 3)"
+ },
+ {
+  "ref": "5:90",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Topic: something personal, bottom bar \"We asked them something personal.\" Fritillaria's reply, after Zaril's 5:89.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 11 (bar 102: 89, 90, 91)"
+ },
+ {
+  "ref": "5:93",
+  "note": "Talk",
+  "verdict": "incomplete",
+  "actual": "The note doesn't say which topic. It matters here: the line reads as a reaction to news, but it plays under \"We asked them about themselves.\" (Chris kept it there, bugs.md 2.10). A random chat topic with Zaril's party on Talk (once your whole party has been introduced to Zaril, when no sale or heal offer comes up; 1 in 13 of the topic rolls). Fritillaria's reply, after Zaril's 'Huh? Why should I have to tell you that?' (5:92), before Gaura's Muramasa line (5:94).",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 12 (bar 100: 92, 93, 94)"
+ },
+ {
+  "ref": "5:98",
+  "note": "Talk narration / Talk topic: news",
+  "verdict": "right",
+  "actual": "Bottom-bar line for Zaril's party's news topic (the game picks the topic; the player only chose Talk). In the patched build it heads random topics 0, 6 and 9; the original had it on 0 and 13.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) blocks 0, 6, 9 (patched 0x800a8e3a, 0x800a9092; 0x800a93b2 moved 13 to 99)"
+ },
+ {
+  "ref": "5:99",
+  "note": "Talk narration",
+  "verdict": "right",
+  "actual": "Bottom-bar line for the 'told them' topic: the fixed topic on the second Talk press (block 1), and random topics 2 and 13 (patched build; the original had it on 1, 2, 6 and 9).",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) blocks 1, 2, 13 (patched)"
+ },
+ {
+  "ref": "5:100",
+  "note": "Talk narration",
+  "verdict": "right",
+  "actual": "Bottom-bar line for the 'about themselves' topic: random topic 12 only (Zaril's 5:92, Fritillaria's 5:93, Gaura's 5:94).",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) block 12"
+ },
+ {
+  "ref": "5:101",
+  "note": "Talk narration",
+  "verdict": "right",
+  "actual": "Bottom-bar line for the 'other parties' topics: random topics 3 (Balbo), 4 (the scholars) and 5 (the stranger).",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) blocks 3, 4, 5"
+ },
+ {
+  "ref": "5:102",
+  "note": "Talk narration",
+  "verdict": "right",
+  "actual": "Bottom-bar line for the 'something personal' topics: random topics 7, 8, 10 and 11.",
+  "evidence": "talk_zaril 0x800d9b34 chat array 0x800a8988 (sp+0x3d8) blocks 7, 8, 10, 11"
+ },
+ {
+  "ref": "5:114",
+  "note": "Narration (unused: Zaril has no healing)",
+  "verdict": "wrong",
+  "actual": "It does play in the patched build: the patch reopened Zaril's healing (bugs.md 2.2), and this is the bottom-bar line at the start of his heal offer (5:35), shown on a Talk press once everyone is introduced, when the sale didn't come up and someone is hurt or has a status problem (25% of such presses).",
+  "evidence": "asm/bugfix_zaril_heal.asm: offer script block 0 (bar 114, say 35); hooks 0x800da4b8, 0x800daae0"
+ },
+ {
+  "ref": "5:117",
+  "note": "Talk narration",
+  "verdict": "right",
+  "actual": "Bottom-bar line at the start of Zaril's party's introductions (both versions: nobody in your party had met Zaril, or only some had).",
+  "evidence": "talk_zaril 0x800d9b34 intro blocks 0/1: bar 117"
+ },
+ {
+  "ref": "5:118",
+  "note": "Zaril's party / Zaril's party rescued",
+  "verdict": "wrong",
+  "actual": "Not a rescue: Zaril's party is being attacked, just before the Chimera Warrior fight. On the square in Area B (by the laboratory door), before that fight has been won: Gaura groans (this line), Zaril yells (5:119), Fritillaria cries for help (5:120), and the narration says a party suddenly appeared (5:121); the event text then turns them into the monster you fight. (Same finding as the earlier check of 5:119-121.)",
+  "evidence": "MAZE square_arrive case 0x69 -> talk 0x1c, talk_scene_zaril_attacked 0x800dc2d8 (ends talk_state -5); docs/re/whenplays/whenplays-125.json 5:119-121"
+ },
+ {
+  "ref": "5:122",
+  "note": "Introductions",
+  "verdict": "wrong",
+  "actual": "Not part of the introductions: it's a greeting. On a meeting with Zaril's party when someone in your party has been introduced to Zaril (usually from Fontana's party) but nobody has met Fritillaria: after Zaril's 5:2 'Yo! Long time no see.', Fritillaria (the random second speaker, 1 in 3) introduces himself with this. It's word for word his 5:30 from the introductions.",
+  "evidence": "greet_zaril 0x800db730: (greet_flags & 10) == 10, speaker 2, greet_flags & 4 clear -> talk_str_a 0x7a, block 5"
+ },
+ {
+  "ref": "5:123",
+  "note": "Greeting in Zaril's party, not yet introduced",
+  "verdict": "incomplete",
+  "actual": "'Not yet introduced' needs pinning down: your party has been introduced to Zaril (usually from Fontana's party) but nobody has met Gaura. After Zaril's 5:2 'Yo! Long time no see.', Gaura (the random second speaker, 1 in 3) introduces himself with this. A party that doesn't know Zaril gets Zaril alone (5:0 or 5:1).",
+  "evidence": "greet_zaril: speaker 1, greet_flags & 1 clear -> talk_str_a 0x7b, block 5"
+ }
+]
