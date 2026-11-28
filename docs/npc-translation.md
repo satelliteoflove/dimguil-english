@@ -181,9 +181,20 @@ What marks each one in the Japanese, and what that becomes in English:
   "totally" only where the Japanese has slang to match, not as a habit: her Japanese has
   no verbal tic, none of the late-90s kogal markers (チョー, マジ, じゃん), and its feminine
   endings make her a little older and sharper than a Valley girl (Chris, 2026-11-08).
-- **Fontana**. 僕, polite ですよ. Earnest young samurai, polite and a bit
-  unsure of himself; real name Kikunoshin, renamed by Zaril. Proper, eager, a little
-  stiff, "sir"/"ma'am" optional.
+- **Fontana**. 僕, です/ます, さん on others' names, a stammer when caught off guard
+  (こ,こんにちは, ぼ,僕のこと), trailing ・・・. A 13-year-old Samurai from a samurai family
+  and leader of a party of kids; real name Kikunoshin, registered as "Fontana" by Zaril,
+  and his name is a sore spot he keeps coming back to. Shy and modest ("nothing
+  interesting about me", "the sword's about the only thing I'm good at"), eager around
+  seasoned adventurers, a little proud ("We won't lose to you!"), easily spooked (Balbo's
+  party, the stranger). Level-headed for his age (Rosea's しっかりしてた), and he takes
+  leading seriously: in his maze reports and at the altar he uses the leaders' stiffer
+  voice (君たち, だ, かい, さらば; settled 2026-10-17). Twice the polite boy slips: he loses
+  his temper with Zaril (おれのせいかよ, おい) and does a hard-boiled sigh over his name
+  (フッ・・・やっぱりな). English: a polite, earnest kid in full sentences, "please" and
+  "sorry", a stammer when flustered, no "sir" or "ma'am" (his Japanese has no titles),
+  formal only where he's being proper ("we'll take our leave", "That's out of the
+  question"), never an adult's idiom (Chris, 2026-11-28).
 - **Cephala**. わたし, です/ます, humble forms (差し上げます, 我がリーダー), ・・・ pauses;
   plain speech only with friends (冷たいね,アルテミシアは) or when flustered (ごめんね). A
   13-year-old elf Bishop, prim and well-mannered, shy and terse with strangers. Under the
