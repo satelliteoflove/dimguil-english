@@ -413,13 +413,13 @@
                 {
                     "length": 136,
                     "source": "NA",
-                    "translation": "Young samurai\n\"Who are you?\n\r This statue seems to hide some kind of\n secret, so we're looking into it.\n\r It's pretty much what we expected, but\n we forgot to bring that thing with us.\n We're hurrying back for it, so maybe later.\"",
+                    "translation": "Young samurai\n\"Who are you?\n\r This statue seems to hide a secret,\n so we're looking into it.\n\r It's pretty much what we expected, but\n we forgot to bring that thing with us.\n We're hurrying back for it, so maybe later.\"",
                     "addStringTerminator": true
                 },
                 {
                     "length": 144,
                     "source": "NA",
-                    "translation": "Fontana\n\"So you've ended up here too,\n {ff12}...\n\r This statue had a slot for\n the Tablet of the Sun.\n\r I can't tell what it might do, but\n I have a feeling these ancient glyphs\n are some kind of key.\"",
+                    "translation": "Fontana\n\"So you've ended up here too,\n {ff12}...\n\r This statue has a slot for\n the Tablet of the Sun.\n\r I can't tell what it might do, but\n I have a feeling these ancient glyphs\n are some kind of key.\"",
                     "addStringTerminator": true
                 },
                 {
@@ -455,7 +455,7 @@
                 {
                     "length": 161,
                     "source": "NA",
-                    "translation": "Young samurai\n\"Hello. Are you searching for the\n Priestess too?\n\r We're still green, but we're looking\n for her as well.\n\r We haven't found any leads yet.\n Have you found anything?\n\r Let's keep trading information.\n We look forward to working with you.\"",
+                    "translation": "Young samurai\n\"Hello. Are you searching\n for the Priestess too?\n\r We're still green, but we're looking\n for her as well.\n\r We haven't found any leads yet.\n Have you found anything?\n\r Let's keep sharing what we learn.\n I hope we can count on each other!\"",
                     "addStringTerminator": true
                 },
                 {
@@ -503,7 +503,7 @@
                 {
                     "length": 31,
                     "source": "NA",
-                    "translation": "Fontana\n\"Hey, don't go rubbing salt in it.\"",
+                    "translation": "Fontana\n\"Hey, don't you start on me too.\"",
                     "addStringTerminator": true
                 },
                 {
@@ -539,7 +539,7 @@
                 {
                     "length": 51,
                     "source": "NA",
-                    "translation": "Fontana\n\"Oh, it's you.\n\r Ah, you caught us at an\n embarrassing moment.\"",
+                    "translation": "Fontana\n\"Oh, it's you.\n\r Ah, you caught us\n at an embarrassing moment.\"",
                     "addStringTerminator": true
                 },
                 {

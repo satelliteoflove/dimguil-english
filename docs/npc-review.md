@@ -174,7 +174,9 @@ NPC_MES5 (Zaril, Fritillaria, Gaura)
   remember his name?
 - Zaril's やあ、同輩 ("comrade", NPC_MES3 38 and NPC_MES5 25) and Cresson's ご同輩
   (NPC_MES4 20): what triggers them? If it's class or age, the English can say so.
-- NPC_MES3 82: "Whose side are you on?" or "Don't encourage him!"
+- ~~NPC_MES3 82: "Whose side are you on?" or "Don't encourage him!"~~ Settled
+  2026-11-28 (voice-fontana-1): "Hey, don't you start on me too." 追い討ち is a second blow,
+  and he's the one just told he's unfit to lead (Chris).
 - Marguda and Arabik (NPC_MES4 12): a name easter egg; source unknown.
 - Bergamot's ジジイ: "old coot" or "old geezer"?
 - Fritillaria's ザリルさん: plain "Zaril", or "Mister Zaril" in his lines only?

@@ -1038,6 +1038,16 @@ work after all." (3:149).
 Part 3 (voice-cephala-3): 3:259's pause sits on the same page as "Apparently I was
 born with strong magic.", as in the Japanese (Chris). The other three stay.
 
+Fontana's voice, part 1 (voice-fontana-1). In the quarrel, Zaril tells him he isn't fit
+to lead and Lilia agrees Zaril could manage alone; おい,そんな追い討ちかけること言うなよ
+is him taking a second blow, so "Hey, don't you start on me too." (3:82, Chris) for "don't
+go rubbing salt in it" (傷口に塩, a different idiom). "Kick me when I'm down" and a Brutus
+reference were weighed and dropped: the Japanese has neither, and ブルータス,お前もか was
+there for the writers to use. よろしくおねがいします after an offer to trade information is
+"I hope we can count on each other!" (3:74), not an office email's "We look forward to
+working with you". The statue "has" a slot (3:68, ありました of discovery), and 3:67 and
+3:88 are rewrapped so no line ends on "of" or "an".
+
 The "news" Talk topic (topic-news, 2026-11-09). The bottom-bar line 何か新しい情報はないかと
 尋ねてみた was "We asked if they had any news." 情報 is "information", wider than news, and
 the replies under it answer a request for information: tips and directions as well as
