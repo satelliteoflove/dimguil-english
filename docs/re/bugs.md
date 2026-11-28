@@ -1198,6 +1198,14 @@ None is fixed; each needs Chris's call.
   equipment), 37 (a high kill count) or 38 ("comrade"), then falls through and always
   overwrites talk_str_a with 3:33-35. The one early return needs a Ninja count that is
   always 0: `(class_sex & 0x80) == 0xc`, the slip from 1.17 (engine-notes line 872).
+  **Left disabled for now (Chris, 2026-11-28).** Bringing them back is more than a
+  one-word fix: the picker needs exits added after each choice (Cephala's and Reiran's
+  pickers are if/else chains with the random hello only as the fallback), the Ninja test
+  needs its mask fixed, and the equipment test would have to be rewritten. It resets its
+  count to 6 for each member, so only the last member counts, and it subtracts one for
+  every slot that matches any of five masks, which an empty slot (0xffff) always does, so
+  the count never comes out at 1. What "fine equipment" was meant to be isn't recoverable,
+  so 3:36 would need a guess. 3:38 (everyone aged 10-19) would be the easy one.
 - **Zaril's own party never greets with 5:20-25**: greet_zaril uses only 5:0-2 for him.
 - **Cresson's and Bergamot's name checks (4:12, 4:14, and so 4:21) can't match**: signed
   loads (lb at 0x800d8d64, 0x800d8858, 0x800d88d8) against unsigned name bytes, the
