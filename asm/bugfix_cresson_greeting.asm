@@ -23,7 +23,7 @@
     j       cresson_sex         ; was: lh v0, 0x44(v1) (level; next: nop)
 
 .org 0x800a8280
-.area 0x800a82c4 - .
+.area 0x800a82a8 - .            ; bugfix_name_checks.asm follows
 cresson_sex:
     lbu     v0, 0x0b(v1)        ; class_sex
     nop
