@@ -1061,6 +1061,15 @@ thing I'm good at." (3:237), since "A sword is about all I'm good for" can read 
 useful only as a weapon. The rest stays; "Fontana" is only ever explained by his own
 secondhand 3:221, and nothing else in the game names Zaril's homeland.
 
+Fritillaria's 1:297 (2026-11-28, from the "when it plays" check of reviewed lines). だ,だめだ。
+何にも分からない。 was "N-no good. I can't make sense of any of it.", written when the line's
+topic was unknown and read as him puzzling over something. The code puts it in the stage-2
+"news" chat: Guy asks "anybody find anything new?" (1:177), Linaria, Alstron and Lychee
+say they don't know, Fritillaria says this in Lilia's later slot ("I don't know either",
+1:181), and Guy wraps up "So there you have it." It's now "N-no good. I don't know
+anything." (Chris). It was the only reviewed line whose English read wrong for where it
+actually plays (docs/re/whenplays/README.md).
+
 The "news" Talk topic (topic-news, 2026-11-09). The bottom-bar line 何か新しい情報はないかと
 尋ねてみた was "We asked if they had any news." 情報 is "information", wider than news, and
 the replies under it answer a request for information: tips and directions as well as

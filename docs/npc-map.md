@@ -306,9 +306,10 @@ room?" (the god's name, S45).
 Links: 2:84-89, 2:261-263 (Balbo's), 3:278 (Fontana's god-word), SISETU Fortune Teller.
 
 **1.29 Fritillaria's and Lilia's greetings (290-294, 297).** Not flagged.
-290-292 Fritillaria (= 5:13-15), 293-294 Lilia (= 3:44-45). 297 Fritillaria "I can't
-make sense of any of it": topic unknown (Inferred: his reply in the puzzle-hint or
-told-them set).
+290-292 Fritillaria (= 5:13-15), 293-294 Lilia (= 3:44-45). 297 Fritillaria "N-no good.
+I don't know anything.": not a greeting; his answer in the stage-2 "news" chat, in the
+slot Lilia's 1:181 takes at stage 3 (code, 2026-11-28; was "I can't make sense of any of
+it", read as a puzzle-hint reply).
 
 ## NPC_MES2: Balbo's party
 
