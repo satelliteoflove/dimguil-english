@@ -1,0 +1,1010 @@
+[
+ {
+  "ref": "1:150",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's party offers healing on a Talk press (after the 50% service roll, then 50%) when someone in your party has a status or HP at or below a fifth of max; Guy or Alstron is picked 50/50 to make the offer, then you pick a member. This is Guy's Dialma: Guy's stage 3 (from your first trip into Area B on), the member you picked is below max HP and has no status Guy treats. Talk then goes back to the menu, and Fight is gone from it for this meeting.",
+  "evidence": "talk_guy state 0x32 Guy branch: stage bit 3 (npc_stage & 8), hp < max_hp -> healing block 11 (say 150, cure 4); 0x800b76a0 clears talk_menu bit 0"
+ },
+ {
+  "ref": "1:151",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's line when you cancel out of the member picker after his healing offer (1:142). Fight drops off the menu afterwards.",
+  "evidence": "talk_guy state 0x32: DAT_80079566 == 3 with talk_block 0 -> block 12 (say 151)"
+ },
+ {
+  "ref": "1:152",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's party offers healing on a Talk press (after the 50% service roll, then 50%) when someone in your party has a status or HP at or below a fifth of max; Guy or Alstron is picked 50/50 to make the offer, then you pick a member. This is Alstron's offer, under the bottom-bar line \"We asked them for healing.\" (1:299).",
+  "evidence": "healing block 13: bar 299, load 2 (Alstron), say 152"
+ },
+ {
+  "ref": "1:153",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron, after his healing offer, when the member you picked has full HP and no status; you then pick again. It also plays for a member at full HP whose only status is one he has no cure for (none is left in the patched build at stages 2-3; in the original, poisoned or paralyzed members at stages 2-3 got this line, bugs.md 1.4).",
+  "evidence": "talk_guy state 0x32 Alstron branch: hp == max && status == 0 -> block 14; fallthrough else -> block 14; state 0x37 sends block 14 back to the picker"
+ },
+ {
+  "ref": "1:154",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron, after his healing offer, for a member he can't treat: at Guy's stage 1 (before your first trip into the Underground) a stoned, dead or ashed member; at stage 2 a dead or ashed one. You then pick again. It comes after the 20% out-of-magic roll.",
+  "evidence": "state 0x32 Alstron: stage 1 status & 0x1c0 -> block 16; stage 2 status & 0x180 -> block 20; both say 154 and loop back to the picker"
+ },
+ {
+  "ref": "1:155",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron casts Dialko on a paralyzed member, at Guy's stage 1 only (before your first trip into the Underground). Paralysis is checked before poison, so a member with both gets this.",
+  "evidence": "state 0x32 Alstron: npc_stage & 2, status & 0x20 -> block 17 (say 155, cure 1)"
+ },
+ {
+  "ref": "1:156",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron casts Latumofis on a poisoned member, at Guy's stage 1 only (before your first trip into the Underground).",
+  "evidence": "state 0x32 Alstron: npc_stage & 2, status & 4 -> block 18 (say 156, cure 3)"
+ },
+ {
+  "ref": "1:157",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron's Madi for a poisoned, paralyzed or stoned member at Guy's stages 2-3 (from your first trip into the Underground on). It plays in the patched build only: the original's check needed stages 2 and 3 at once and never fired (bugs.md 1.4, fixed by asm/bugfix_alstron_madi.asm).",
+  "evidence": "state 0x32 Alstron: 0x800b74c8 patched to beqz on (npc_stage & 0xc), then status & 0x64 -> block 19 (say 157, cure 5)"
+ },
+ {
+  "ref": "1:158",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron's Kadorto on a dead or ashed member at Guy's stage 3 (from your first trip into Area B on), after the 20% out-of-magic roll. The cast always works and costs nothing, though the line hopes it succeeds (C-talk.md 'NPC Kadorto always works').",
+  "evidence": "state 0x32 Alstron: npc_stage & 8, status & 0x180 -> block 21 (say 158, cure 6); npc_cure 6 has no roll"
+ },
+ {
+  "ref": "1:159",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron's 20% 'out of magic' result: after his healing offer, when the member you picked does need healing, one time in five he fails before anything else is checked. Talk goes back to the menu.",
+  "evidence": "state 0x32 Alstron: rand_upto(99) < 0x14 -> block 15 (say 159)"
+ },
+ {
+  "ref": "1:160",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron's Dialma for a member below max HP with no status he treats, at Guy's stages 1-2 (before your first trip into Area B).",
+  "evidence": "state 0x32 Alstron: (npc_stage & 6) && hp < max -> block 22 (say 160, cure 4)"
+ },
+ {
+  "ref": "1:161",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron's Madi for a member below max HP with no status he treats, at Guy's stage 3 (from your first trip into Area B on).",
+  "evidence": "state 0x32 Alstron: npc_stage & 8 && hp < max -> block 23 (say 161, cure 5)"
+ },
+ {
+  "ref": "1:162",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Alstron's line when you cancel out of the member picker after his healing offer (1:152). Fight drops off the menu afterwards.",
+  "evidence": "state 0x32: DAT_80079566 == 3 with talk_block 13 -> block 24 (say 162)"
+ },
+ {
+  "ref": "1:163",
+  "note": "Recovering your dead",
+  "verdict": "right",
+  "actual": "Guy's rescue offer: on a Talk press, after the healing and sale offers don't come up, 50% of the time when another of your parties has every member out of action (paralyzed, stoned, dead, ashes or lost) and you've been into the maze at all. Guy says this, then the bottom bar asks 1:164.",
+  "evidence": "talk_guy state 0x1e: candidates with every member status > 0x1f, progress_bits & 0x1e, rand_upto(1)==0 -> state 0x41, rescue block 0 (say 163, bar 164)"
+ },
+ {
+  "ref": "1:164",
+  "note": "Recovering your dead",
+  "verdict": "right",
+  "actual": "The yes/no prompt in the bottom bar after Guy's rescue offer (1:163).",
+  "evidence": "rescue block 0: bar 164; state 0x42 yes/no"
+ },
+ {
+  "ref": "1:165",
+  "note": "Recovering your dead",
+  "verdict": "right",
+  "actual": "Guy's answer when you say Yes to his rescue offer (no name box; Guy's portrait is on screen). One stranded party is carried back to town, and every rescued member's gold is taken as the fee, which is what 'we'll help ourselves' refers to.",
+  "evidence": "state 0x42 yes -> rescue block 1 (face 0, say 165); member loop sets gold = 0 and area = 0xff; bugfix_rescue_repeat frees the record"
+ },
+ {
+  "ref": "1:166",
+  "note": "Recovering your dead",
+  "verdict": "right",
+  "actual": "Guy's answer when you say No to his rescue offer.",
+  "evidence": "state 0x42 no -> rescue block 2 (say 166)"
+ },
+ {
+  "ref": "1:167",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Guy's sale offer: on a Talk press with nobody hurt (or the heal roll missed), 50% of the time when someone in your party has an empty pack slot and your party's alignment suits Guy's. Guy says this, then the bottom bar asks 1:168.",
+  "evidence": "talk_guy state 0x1e: empty slot, greet_flags & 1, rand_upto(1)==0 -> state 0x3c, sale block 0 (say 167, bar 168)"
+ },
+ {
+  "ref": "1:168",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "The yes/no prompt in the bottom bar after Guy's sale offer (1:167).",
+  "evidence": "sale block 0: bar 168; state 0x3d"
+ },
+ {
+  "ref": "1:169",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "After you say Yes to Guy's sale: Guy names the price (the number fills {ff11}), then the bottom bar asks 1:171.",
+  "evidence": "state 0x3d yes -> npc_sale_set picked by progress_bits, sale block 1 (say -3, price, 169; bar 171)"
+ },
+ {
+  "ref": "1:170",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "The list you pick from after Guy names the price: one unidentified weapon, one armor, one other item, or quit.",
+  "evidence": "state 0x3e: talk_str_b = 0xaa, then npc_sale (state 0x3f) draws the picker"
+ },
+ {
+  "ref": "1:171",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "The bottom-bar prompt over the item list, right after Guy names the price (1:169).",
+  "evidence": "sale block 1: bar 171"
+ },
+ {
+  "ref": "1:172",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Guy's line when you pick an item but nobody in your party can pay, even with the gold pooled.",
+  "evidence": "state 0x3f: npc_sale returns -2 -> sale block 2 (say 172)"
+ },
+ {
+  "ref": "1:173",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "Guy's line when you turn down his sale: No at 'Buy one?' (1:168), cancel there, or Quit in the item list. (The rescue array has a copy of this block, but the rescue never runs it.)",
+  "evidence": "state 0x3d no/cancel -> block 3; state 0x3f npc_sale -3 -> block 3 (say 173); rescue state 0x42 only uses blocks 1-2"
+ },
+ {
+  "ref": "1:174",
+  "note": "A practice fight",
+  "verdict": "right",
+  "actual": "Guy's line when you choose Fight from the menu (only offered while the menu has Fight, before any service this meeting). The bottom bar then asks 1:175.",
+  "evidence": "talk_guy state 100: fight block 0 (say 174, bar 175)"
+ },
+ {
+  "ref": "1:175",
+  "note": "A practice fight",
+  "verdict": "right",
+  "actual": "The yes/no prompt after Guy's 1:174; Yes starts the battle.",
+  "evidence": "fight block 0: bar 175; state 0x69 yes -> talk_state -2"
+ },
+ {
+  "ref": "1:176",
+  "note": "A practice fight",
+  "verdict": "right",
+  "actual": "Guy's line when you answer No to 'Fight anyway?'; the talk then ends (his portrait fades and the window closes).",
+  "evidence": "state 0x69 no -> fight block 1 (say 176, hide, close)"
+ },
+ {
+  "ref": "1:177",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Guy's opening line, turning the question to his party, all stages. Linaria, Alstron and Lychee answer (1:178-180), then Fritillaria (1:297) at stage 2 or Lilia (1:181) at stage 3, then Guy wraps up (1:182).",
+  "evidence": "talk_guy 0x800b6b48 roll 0 -> talk_topic_str 0x119, blocks 0/1/2 by stage"
+ },
+ {
+  "ref": "1:178",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Linaria's answer after Guy's 1:177, all stages.",
+  "evidence": "roll 0 -> blocks 0/1/2"
+ },
+ {
+  "ref": "1:179",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Alstron's answer after Linaria's 1:178, all stages.",
+  "evidence": "roll 0 -> blocks 0/1/2"
+ },
+ {
+  "ref": "1:180",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Lychee's answer after Alstron's 1:179, all stages.",
+  "evidence": "roll 0 -> blocks 0/1/2"
+ },
+ {
+  "ref": "1:181",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Lilia's answer after Lychee's 1:180, before Guy's wrap-up 1:182, stage 3 version (Lilia with them; from Area B on).",
+  "evidence": "roll 0, npc_stage & 8 -> block 2 (load 12, say 181)"
+ },
+ {
+  "ref": "1:182",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Guy's wrap-up after everyone has said they know nothing, all stages.",
+  "evidence": "blocks 0/1/2: last say 182"
+ },
+ {
+  "ref": "1:183",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing to tell), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Guy's opening line; Linaria, Alstron and Lychee follow (1:184-186), then Fritillaria (1:187) at stage 2 or Lilia (1:188) at stage 3, all stages.",
+  "evidence": "roll 1 -> talk_topic_str 0x119, blocks 3/4/5"
+ },
+ {
+  "ref": "1:184",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing to tell), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Linaria, after Guy's 1:183, all stages.",
+  "evidence": "roll 1 -> blocks 3/4/5"
+ },
+ {
+  "ref": "1:185",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing to tell), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Alstron, after Linaria's 1:184, all stages.",
+  "evidence": "roll 1 -> blocks 3/4/5"
+ },
+ {
+  "ref": "1:186",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing to tell), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Lychee, after Alstron's 1:185 (the last line at stage 1), all stages.",
+  "evidence": "roll 1 -> blocks 3/4/5"
+ },
+ {
+  "ref": "1:187",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing to tell), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Fritillaria, after Lychee's 1:186 (the last line), stage 2 version (Fritillaria with them; from the Underground until Area B).",
+  "evidence": "roll 1, npc_stage & 4 -> block 4 (load 14, say 187)"
+ },
+ {
+  "ref": "1:189",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Guy's reaction; Linaria, Alstron and Lychee follow (1:190-192), then Fritillaria (1:193) at stage 2 or Lilia (1:194) at stage 3, all stages.",
+  "evidence": "roll 2 -> talk_topic_str 0x11a, blocks 6/7/8"
+ },
+ {
+  "ref": "1:190",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Linaria's reaction, after Guy's 1:189, all stages.",
+  "evidence": "roll 2 -> blocks 6/7/8"
+ },
+ {
+  "ref": "1:191",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Alstron's reaction, after Linaria's 1:190, all stages.",
+  "evidence": "roll 2 -> blocks 6/7/8"
+ },
+ {
+  "ref": "1:192",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Lychee's reaction, after Alstron's 1:191, all stages.",
+  "evidence": "roll 2 -> blocks 6/7/8"
+ },
+ {
+  "ref": "1:193",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Fritillaria's reaction, the last line, stage 2 version (Fritillaria with them; from the Underground until Area B).",
+  "evidence": "roll 2, npc_stage & 4 -> block 7 (load 14, say 193)"
+ },
+ {
+  "ref": "1:194",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Lilia's reaction, the last line, stage 3 version (Lilia with them; from Area B on).",
+  "evidence": "roll 2, npc_stage & 8 -> block 8 (load 12, say 194)"
+ },
+ {
+  "ref": "1:195",
+  "note": "Other parties: Fontana's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, and only once story_flags bits 1 and 2 are both set: the 3F side door opened by the two switches (EV 45 / 302) and the Underground's winding drum wound in (EV 84). The drum is in the Underground, and the first step into the Underground moves Guy to stage 2, so the two conditions can never hold together. The patch's chat fix (bugs.md 1.8) stops the game throwing this block away, but its emulator check used RAM writes; in natural play it still can't come up. If it did play, it would be the Fontana's-party version, chosen when the first member of your party lacks talk_flags bit 0x40 (no code sets that bit, so it would always be this one rather than Balbo's). Guy's opening line.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 9"
+ },
+ {
+  "ref": "1:196",
+  "note": "Other parties: Fontana's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, and only once story_flags bits 1 and 2 are both set: the 3F side door opened by the two switches (EV 45 / 302) and the Underground's winding drum wound in (EV 84). The drum is in the Underground, and the first step into the Underground moves Guy to stage 2, so the two conditions can never hold together. The patch's chat fix (bugs.md 1.8) stops the game throwing this block away, but its emulator check used RAM writes; in natural play it still can't come up. If it did play, it would be the Fontana's-party version, chosen when the first member of your party lacks talk_flags bit 0x40 (no code sets that bit, so it would always be this one rather than Balbo's). Linaria's part.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 9"
+ },
+ {
+  "ref": "1:197",
+  "note": "Other parties: Fontana's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, and only once story_flags bits 1 and 2 are both set: the 3F side door opened by the two switches (EV 45 / 302) and the Underground's winding drum wound in (EV 84). The drum is in the Underground, and the first step into the Underground moves Guy to stage 2, so the two conditions can never hold together. The patch's chat fix (bugs.md 1.8) stops the game throwing this block away, but its emulator check used RAM writes; in natural play it still can't come up. If it did play, it would be the Fontana's-party version, chosen when the first member of your party lacks talk_flags bit 0x40 (no code sets that bit, so it would always be this one rather than Balbo's). Alstron's part.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 9"
+ },
+ {
+  "ref": "1:198",
+  "note": "Other parties: Fontana's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, and only once story_flags bits 1 and 2 are both set: the 3F side door opened by the two switches (EV 45 / 302) and the Underground's winding drum wound in (EV 84). The drum is in the Underground, and the first step into the Underground moves Guy to stage 2, so the two conditions can never hold together. The patch's chat fix (bugs.md 1.8) stops the game throwing this block away, but its emulator check used RAM writes; in natural play it still can't come up. If it did play, it would be the Fontana's-party version, chosen when the first member of your party lacks talk_flags bit 0x40 (no code sets that bit, so it would always be this one rather than Balbo's). Lychee's part.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 9"
+ },
+ {
+  "ref": "1:199",
+  "note": "Other parties: Fontana's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, and only once story_flags bits 1 and 2 are both set: the 3F side door opened by the two switches (EV 45 / 302) and the Underground's winding drum wound in (EV 84). The drum is in the Underground, and the first step into the Underground moves Guy to stage 2, so the two conditions can never hold together. The patch's chat fix (bugs.md 1.8) stops the game throwing this block away, but its emulator check used RAM writes; in natural play it still can't come up. If it did play, it would be the Fontana's-party version, chosen when the first member of your party lacks talk_flags bit 0x40 (no code sets that bit, so it would always be this one rather than Balbo's). Guy's closing line.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 9"
+ },
+ {
+  "ref": "1:200",
+  "note": "Other parties: Balbo's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, once story_flags bits 1 and 2 are both set (the 3F side door opened, the Underground's winding drum wound in); the drum is in the Underground, and the first step there moves Guy to stage 2, so that never happens. On top of that, the Balbo's-party version needs the first member of your party to have talk_flags bit 0x40, which no code sets. The patch's chat fix (bugs.md 1.8) doesn't change either of these. Guy's opening line.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 10"
+ },
+ {
+  "ref": "1:201",
+  "note": "Other parties: Balbo's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, once story_flags bits 1 and 2 are both set (the 3F side door opened, the Underground's winding drum wound in); the drum is in the Underground, and the first step there moves Guy to stage 2, so that never happens. On top of that, the Balbo's-party version needs the first member of your party to have talk_flags bit 0x40, which no code sets. The patch's chat fix (bugs.md 1.8) doesn't change either of these. Linaria's part; Guy cuts in with 1:202.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 10"
+ },
+ {
+  "ref": "1:202",
+  "note": "Other parties: Balbo's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, once story_flags bits 1 and 2 are both set (the 3F side door opened, the Underground's winding drum wound in); the drum is in the Underground, and the first step there moves Guy to stage 2, so that never happens. On top of that, the Balbo's-party version needs the first member of your party to have talk_flags bit 0x40, which no code sets. The patch's chat fix (bugs.md 1.8) doesn't change either of these. Guy cutting in on Linaria's 1:201.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 10"
+ },
+ {
+  "ref": "1:203",
+  "note": "Other parties: Balbo's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, once story_flags bits 1 and 2 are both set (the 3F side door opened, the Underground's winding drum wound in); the drum is in the Underground, and the first step there moves Guy to stage 2, so that never happens. On top of that, the Balbo's-party version needs the first member of your party to have talk_flags bit 0x40, which no code sets. The patch's chat fix (bugs.md 1.8) doesn't change either of these. Linaria, answering Guy's 1:202.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 10"
+ },
+ {
+  "ref": "1:204",
+  "note": "Other parties: Balbo's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, once story_flags bits 1 and 2 are both set (the 3F side door opened, the Underground's winding drum wound in); the drum is in the Underground, and the first step there moves Guy to stage 2, so that never happens. On top of that, the Balbo's-party version needs the first member of your party to have talk_flags bit 0x40, which no code sets. The patch's chat fix (bugs.md 1.8) doesn't change either of these. Guy, closing the Lord/Hero exchange before Alstron and Lychee speak.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 10"
+ },
+ {
+  "ref": "1:205",
+  "note": "Other parties: Balbo's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, once story_flags bits 1 and 2 are both set (the 3F side door opened, the Underground's winding drum wound in); the drum is in the Underground, and the first step there moves Guy to stage 2, so that never happens. On top of that, the Balbo's-party version needs the first member of your party to have talk_flags bit 0x40, which no code sets. The patch's chat fix (bugs.md 1.8) doesn't change either of these. Alstron's part, after the Guy/Linaria exchange.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 10"
+ },
+ {
+  "ref": "1:206",
+  "note": "Other parties: Balbo's",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched build. This topic (bottom bar \"We asked about other parties.\") is only picked in the Shrine (areas 1-4) at Guy's stage 1, once story_flags bits 1 and 2 are both set (the 3F side door opened, the Underground's winding drum wound in); the drum is in the Underground, and the first step there moves Guy to stage 2, so that never happens. On top of that, the Balbo's-party version needs the first member of your party to have talk_flags bit 0x40, which no code sets. The patch's chat fix (bugs.md 1.8) doesn't change either of these. Lychee's part, the last line.",
+  "evidence": "talk_guy 0x800b6724-0x800b6810: cur_area 1-4, (story_flags & 6) == 6, npc_stage & 2 -> topic 0x11c, block 9 (10 if first member talk_flags & 0x40); else block 40. story_flags |= 2 at MAZE 0x800be2ac / 0x800c1070 case 0x36, |= 4 only at maze_prompt_result case 5 (drum); MAZE 0x800a45b0 sets Guy stage 2 on entering areas 5-8; no writer of talk_flags 0x40 found; block 10"
+ },
+ {
+  "ref": "1:207",
+  "note": "Other parties: Zaril's split",
+  "verdict": "incomplete",
+  "actual": "Plays in the patched build only (the original always threw this block away, bugs.md 1.8). It's a location topic: Talk with Guy's party in Area B (areas 0x17-0x1b, so Guy's stage 3) before the Chimera Warrior fight, the fight with Zaril's fused party (npc_flags bit 5, set as that fight ends with EV 151). There it's chosen 90% of the time a chat topic is picked. Bottom bar \"We asked about other parties.\" Only the original four speak (no Lilia), in the order Guy, Linaria, Alstron, Lychee. The code doesn't check that the split scene in Area A B2 (Fontana's handler 20) has happened. Guy's opening line.",
+  "evidence": "talk_guy 0x800b6814-0x800b6850: cur_area 0x17-0x1b, (npc_flags & 0x20) == 0 -> topic 0x11c, block 11; kept if rand_upto(99) < 90 (0x800b6b28 patched to slti 0); npc_flags |= 0x20 at MAZE 0x800c0748 case 0x13 with EV 0x97"
+ },
+ {
+  "ref": "1:208",
+  "note": "Other parties: Zaril's split",
+  "verdict": "incomplete",
+  "actual": "Plays in the patched build only (the original always threw this block away, bugs.md 1.8). It's a location topic: Talk with Guy's party in Area B (areas 0x17-0x1b, so Guy's stage 3) before the Chimera Warrior fight, the fight with Zaril's fused party (npc_flags bit 5, set as that fight ends with EV 151). There it's chosen 90% of the time a chat topic is picked. Bottom bar \"We asked about other parties.\" Only the original four speak (no Lilia), in the order Guy, Linaria, Alstron, Lychee. The code doesn't check that the split scene in Area A B2 (Fontana's handler 20) has happened. Linaria's part.",
+  "evidence": "talk_guy 0x800b6814-0x800b6850: cur_area 0x17-0x1b, (npc_flags & 0x20) == 0 -> topic 0x11c, block 11; kept if rand_upto(99) < 90 (0x800b6b28 patched to slti 0); npc_flags |= 0x20 at MAZE 0x800c0748 case 0x13 with EV 0x97"
+ },
+ {
+  "ref": "1:209",
+  "note": "Other parties: Zaril's split",
+  "verdict": "incomplete",
+  "actual": "Plays in the patched build only (the original always threw this block away, bugs.md 1.8). It's a location topic: Talk with Guy's party in Area B (areas 0x17-0x1b, so Guy's stage 3) before the Chimera Warrior fight, the fight with Zaril's fused party (npc_flags bit 5, set as that fight ends with EV 151). There it's chosen 90% of the time a chat topic is picked. Bottom bar \"We asked about other parties.\" Only the original four speak (no Lilia), in the order Guy, Linaria, Alstron, Lychee. The code doesn't check that the split scene in Area A B2 (Fontana's handler 20) has happened. Alstron's part.",
+  "evidence": "talk_guy 0x800b6814-0x800b6850: cur_area 0x17-0x1b, (npc_flags & 0x20) == 0 -> topic 0x11c, block 11; kept if rand_upto(99) < 90 (0x800b6b28 patched to slti 0); npc_flags |= 0x20 at MAZE 0x800c0748 case 0x13 with EV 0x97"
+ },
+ {
+  "ref": "1:210",
+  "note": "Other parties: Zaril's split",
+  "verdict": "incomplete",
+  "actual": "Plays in the patched build only (the original always threw this block away, bugs.md 1.8). It's a location topic: Talk with Guy's party in Area B (areas 0x17-0x1b, so Guy's stage 3) before the Chimera Warrior fight, the fight with Zaril's fused party (npc_flags bit 5, set as that fight ends with EV 151). There it's chosen 90% of the time a chat topic is picked. Bottom bar \"We asked about other parties.\" Only the original four speak (no Lilia), in the order Guy, Linaria, Alstron, Lychee. The code doesn't check that the split scene in Area A B2 (Fontana's handler 20) has happened. Lychee's part, the last line.",
+  "evidence": "talk_guy 0x800b6814-0x800b6850: cur_area 0x17-0x1b, (npc_flags & 0x20) == 0 -> topic 0x11c, block 11; kept if rand_upto(99) < 90 (0x800b6b28 patched to slti 0); npc_flags |= 0x20 at MAZE 0x800c0748 case 0x13 with EV 0x97"
+ },
+ {
+  "ref": "1:211",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Random Talk topic (the scholars), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Guy's opening line; Linaria, Alstron and Lychee follow, then Fritillaria (1:215) or Lilia (1:216), then Guy's 1:217, all stages.",
+  "evidence": "roll 3 -> talk_topic_str 0x11c, blocks 12/13/14"
+ },
+ {
+  "ref": "1:212",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Random Talk topic (the scholars), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Linaria, after Guy's 1:211, all stages.",
+  "evidence": "roll 3 -> talk_topic_str 0x11c, blocks 12/13/14"
+ },
+ {
+  "ref": "1:213",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Random Talk topic (the scholars), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Alstron, answering Linaria's 1:212, all stages.",
+  "evidence": "roll 3 -> talk_topic_str 0x11c, blocks 12/13/14"
+ },
+ {
+  "ref": "1:214",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Random Talk topic (the scholars), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Lychee, after Alstron's 1:213, all stages.",
+  "evidence": "roll 3 -> talk_topic_str 0x11c, blocks 12/13/14"
+ },
+ {
+  "ref": "1:215",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Random Talk topic (the scholars), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Fritillaria, after Lychee's 1:214 and before Guy's 1:217, stage 2 version (Fritillaria with them; from the Underground until Area B).",
+  "evidence": "roll 3, npc_stage & 4 -> block 13 (load 14, say 215)"
+ },
+ {
+  "ref": "1:216",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Random Talk topic (the scholars), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Lilia, after Lychee's 1:214 and before Guy's 1:217, stage 3 version (Lilia with them; from Area B on).",
+  "evidence": "roll 3, npc_stage & 8 -> block 14 (load 12, say 216)"
+ },
+ {
+  "ref": "1:217",
+  "note": "Other parties: the scholars",
+  "verdict": "right",
+  "actual": "Random Talk topic (the scholars), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Guy's closing line, all stages.",
+  "evidence": "roll 3 -> talk_topic_str 0x11c, blocks 12/13/14"
+ },
+ {
+  "ref": "1:218",
+  "note": "Other parties: the shady man",
+  "verdict": "right",
+  "actual": "Random Talk topic (the shady man), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Guy's opening line; Linaria, Alstron and Lychee follow, then Fritillaria (1:222) or Lilia (1:223), all stages.",
+  "evidence": "roll 4 -> talk_topic_str 0x11c, blocks 15/16/17"
+ },
+ {
+  "ref": "1:219",
+  "note": "Other parties: the shady man",
+  "verdict": "right",
+  "actual": "Random Talk topic (the shady man), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Linaria, after Guy's 1:218, all stages.",
+  "evidence": "roll 4 -> talk_topic_str 0x11c, blocks 15/16/17"
+ },
+ {
+  "ref": "1:220",
+  "note": "Other parties: the shady man",
+  "verdict": "right",
+  "actual": "Random Talk topic (the shady man), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Alstron, after Linaria's 1:219, all stages.",
+  "evidence": "roll 4 -> talk_topic_str 0x11c, blocks 15/16/17"
+ },
+ {
+  "ref": "1:221",
+  "note": "Other parties: the shady man",
+  "verdict": "right",
+  "actual": "Random Talk topic (the shady man), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Lychee, after Alstron's 1:220 (the last line at stage 1), all stages.",
+  "evidence": "roll 4 -> talk_topic_str 0x11c, blocks 15/16/17"
+ },
+ {
+  "ref": "1:222",
+  "note": "Other parties: the shady man",
+  "verdict": "right",
+  "actual": "Random Talk topic (the shady man), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Fritillaria, the last line, stage 2 version (Fritillaria with them; from the Underground until Area B).",
+  "evidence": "roll 4, npc_stage & 4 -> block 16 (load 14, say 222)"
+ },
+ {
+  "ref": "1:223",
+  "note": "Other parties: the shady man",
+  "verdict": "right",
+  "actual": "Random Talk topic (the shady man), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked about other parties.\" Lilia, the last line, stage 3 version (Lilia with them; from Area B on).",
+  "evidence": "roll 4, npc_stage & 8 -> block 17 (load 12, say 223)"
+ },
+ {
+  "ref": "1:224",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Guy's reaction; Linaria, Alstron and Lychee follow, then Fritillaria (1:228) or Lilia (1:229), all stages.",
+  "evidence": "roll 5 -> talk_topic_str 0x11a, blocks 18/19/20"
+ },
+ {
+  "ref": "1:225",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Linaria's reaction, after Guy's 1:224, all stages.",
+  "evidence": "roll 5 -> talk_topic_str 0x11a, blocks 18/19/20"
+ },
+ {
+  "ref": "1:226",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Alstron's reaction, after Linaria's 1:225, all stages.",
+  "evidence": "roll 5 -> talk_topic_str 0x11a, blocks 18/19/20"
+ },
+ {
+  "ref": "1:227",
+  "note": "Talk: told them",
+  "verdict": "incomplete",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Lychee's reaction after Alstron's 1:226, all stages. The {ff12} name isn't chosen for this line: the script uses a plain 'say' with no name copy, so it shows whatever name the {ff12} buffer last held. That's usually the last member of your party (the status panel draws names through the same buffer), or the member Guy's greeting named this meeting (1:114). So it reads '<some member>'s party', not reliably the leader. An original-game slip; the English should work with any member's name.",
+  "evidence": "roll 5 -> blocks 18/19/20: plain say 227 (no -2 form); only copies into 0x80089ac0 in Guy's code are greeting FUN_800bd4a4 and the farewell (talk_guy ~line 1408); engine-notes.md on the status panel using the buffer"
+ },
+ {
+  "ref": "1:228",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Fritillaria's reaction, the last line, stage 2 version (Fritillaria with them; from the Underground until Area B).",
+  "evidence": "roll 5, npc_stage & 4 -> block 19 (load 14, say 228)"
+ },
+ {
+  "ref": "1:229",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Lilia's reaction, the last line, stage 3 version (Lilia with them; from Area B on).",
+  "evidence": "roll 5, npc_stage & 8 -> block 20 (load 12, say 229)"
+ },
+ {
+  "ref": "1:230",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Guy's opening line; Linaria, Alstron and Lychee follow, then Fritillaria (1:234) or Lilia (1:235), all stages.",
+  "evidence": "roll 6 -> talk_topic_str 0x119, blocks 21/22/23"
+ },
+ {
+  "ref": "1:231",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Linaria, after Guy's 1:230, all stages.",
+  "evidence": "roll 6 -> talk_topic_str 0x119, blocks 21/22/23"
+ },
+ {
+  "ref": "1:232",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Alstron, after Linaria's 1:231, all stages.",
+  "evidence": "roll 6 -> talk_topic_str 0x119, blocks 21/22/23"
+ },
+ {
+  "ref": "1:233",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Lychee, after Alstron's 1:232 (the last line at stage 1), all stages.",
+  "evidence": "roll 6 -> talk_topic_str 0x119, blocks 21/22/23"
+ },
+ {
+  "ref": "1:234",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Fritillaria, the last line, stage 2 version (Fritillaria with them; from the Underground until Area B).",
+  "evidence": "roll 6, npc_stage & 4 -> block 22 (load 14, say 234)"
+ },
+ {
+  "ref": "1:235",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Lilia, the last line, stage 3 version (Lilia with them; from Area B on).",
+  "evidence": "roll 6, npc_stage & 8 -> block 23 (load 12, say 235)"
+ },
+ {
+  "ref": "1:236",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Guy's line; Linaria, Alstron and Lychee follow, each with an unrelated remark about themselves, then Fritillaria (1:240) or Lilia (1:241), all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 7 -> talk_topic_str 0x11d, blocks 24/25/26"
+ },
+ {
+  "ref": "1:237",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Linaria, after Guy's 1:236, all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 7 -> talk_topic_str 0x11d, blocks 24/25/26"
+ },
+ {
+  "ref": "1:238",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Alstron, after Linaria's 1:237, all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 7 -> talk_topic_str 0x11d, blocks 24/25/26"
+ },
+ {
+  "ref": "1:239",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Lychee, after Alstron's 1:238 (the last line at stage 1), all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 7 -> talk_topic_str 0x11d, blocks 24/25/26"
+ },
+ {
+  "ref": "1:240",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Fritillaria, the last line, stage 2 version (Fritillaria with them; from the Underground until Area B). Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 7, npc_stage & 4 -> block 25 (load 14, say 240)"
+ },
+ {
+  "ref": "1:241",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Lilia, the last line, stage 3 version (Lilia with them; from Area B on). Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 7, npc_stage & 8 -> block 26 (load 12, say 241)"
+ },
+ {
+  "ref": "1:242",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Guy's opening line; Linaria, Alstron and Lychee follow, then Fritillaria (1:246) or Lilia (1:247), all stages.",
+  "evidence": "roll 8 -> talk_topic_str 0x119, blocks 27/28/29"
+ },
+ {
+  "ref": "1:243",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Linaria, after Guy's 1:242, all stages.",
+  "evidence": "roll 8 -> talk_topic_str 0x119, blocks 27/28/29"
+ },
+ {
+  "ref": "1:244",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Alstron, after Linaria's 1:243, all stages.",
+  "evidence": "roll 8 -> talk_topic_str 0x119, blocks 27/28/29"
+ },
+ {
+  "ref": "1:245",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Lychee, after Alstron's 1:244 (the last line at stage 1), all stages.",
+  "evidence": "roll 8 -> talk_topic_str 0x119, blocks 27/28/29"
+ },
+ {
+  "ref": "1:246",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Fritillaria, the last line, stage 2 version (Fritillaria with them; from the Underground until Area B).",
+  "evidence": "roll 8, npc_stage & 4 -> block 28 (load 14, say 246)"
+ },
+ {
+  "ref": "1:247",
+  "note": "Talk: news",
+  "verdict": "right",
+  "actual": "Random Talk topic (news, nothing new), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked if they had any news.\" Lilia, the last line, stage 3 version (Lilia with them; from Area B on).",
+  "evidence": "roll 8, npc_stage & 8 -> block 29 (load 12, say 247)"
+ },
+ {
+  "ref": "1:248",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Guy's line; Linaria, Alstron (1:250-251) and Lychee (1:252-253) follow, then Fritillaria (1:254) or Lilia (1:255-256), all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 9 -> talk_topic_str 0x11d, blocks 30/31/32"
+ },
+ {
+  "ref": "1:249",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Linaria, after Guy's 1:248, all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 9 -> talk_topic_str 0x11d, blocks 30/31/32"
+ },
+ {
+  "ref": "1:250",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Alstron's first line; his 1:251 follows straight on, all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 9 -> talk_topic_str 0x11d, blocks 30/31/32"
+ },
+ {
+  "ref": "1:251",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Alstron, continuing 1:250, all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 9 -> talk_topic_str 0x11d, blocks 30/31/32"
+ },
+ {
+  "ref": "1:252",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Lychee's first line; her 1:253 follows with a new expression, all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 9 -> talk_topic_str 0x11d, blocks 30/31/32"
+ },
+ {
+  "ref": "1:253",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Lychee, continuing 1:252 (the last line at stage 1), all stages. Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 9 -> talk_topic_str 0x11d, blocks 30/31/32"
+ },
+ {
+  "ref": "1:254",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Fritillaria, the last line, stage 2 version (Fritillaria with them; from the Underground until Area B). Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 9, npc_stage & 4 -> block 31 (load 14, say 254)"
+ },
+ {
+  "ref": "1:255",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Lilia's first line; 1:256 follows, stage 3 version (Lilia with them; from Area B on). Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "roll 9, npc_stage & 8 -> block 32 (load 12, say 255, say 256)"
+ },
+ {
+  "ref": "1:256",
+  "note": "Talk: about themselves and personal",
+  "verdict": "right",
+  "actual": "Random Talk topic (something personal), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We asked them something personal.\" Lilia, continuing 1:255, the last line, stage 3 version (Lilia with them; from Area B on). Of the note's two topics it's 'something personal', not 'about themselves'.",
+  "evidence": "block 32"
+ },
+ {
+  "ref": "1:257",
+  "note": "Talk: about themselves and personal",
+  "verdict": "incomplete",
+  "actual": "A special topic, not a random one: bottom bar \"We asked them about themselves.\" (not 'something personal'). It's picked at Guy's stage 1 only (before your first trip into the Underground, while his party has no Thief), outside the Shrine and Areas A, B and D, so in practice only when you meet Guy's party out on the Grounds; there it's the topic 90% of the time a chat comes up. Order: Guy, Linaria, Alstron, Lychee. Guy's opening line.",
+  "evidence": "talk_guy 0x800b6a44/0x800b6af4: final else (cur_area not 1-4, 0x13-0x16, 0x17-0x1b, 0x20-0x23), progress_bits & 0x200 clear, npc_stage & 2 -> topic 0x11b, block 33; kept 90% (0x800b6b28); MAZE 0x800a45b0 moves Guy to stage 2 on entering areas 5-8"
+ },
+ {
+  "ref": "1:258",
+  "note": "Talk: about themselves and personal",
+  "verdict": "incomplete",
+  "actual": "A special topic, not a random one: bottom bar \"We asked them about themselves.\" (not 'something personal'). It's picked at Guy's stage 1 only (before your first trip into the Underground, while his party has no Thief), outside the Shrine and Areas A, B and D, so in practice only when you meet Guy's party out on the Grounds; there it's the topic 90% of the time a chat comes up. Order: Guy, Linaria, Alstron, Lychee. Linaria's part.",
+  "evidence": "talk_guy 0x800b6a44/0x800b6af4: final else (cur_area not 1-4, 0x13-0x16, 0x17-0x1b, 0x20-0x23), progress_bits & 0x200 clear, npc_stage & 2 -> topic 0x11b, block 33; kept 90% (0x800b6b28); MAZE 0x800a45b0 moves Guy to stage 2 on entering areas 5-8"
+ },
+ {
+  "ref": "1:259",
+  "note": "Talk: about themselves and personal",
+  "verdict": "incomplete",
+  "actual": "A special topic, not a random one: bottom bar \"We asked them about themselves.\" (not 'something personal'). It's picked at Guy's stage 1 only (before your first trip into the Underground, while his party has no Thief), outside the Shrine and Areas A, B and D, so in practice only when you meet Guy's party out on the Grounds; there it's the topic 90% of the time a chat comes up. Order: Guy, Linaria, Alstron, Lychee. Alstron's part.",
+  "evidence": "talk_guy 0x800b6a44/0x800b6af4: final else (cur_area not 1-4, 0x13-0x16, 0x17-0x1b, 0x20-0x23), progress_bits & 0x200 clear, npc_stage & 2 -> topic 0x11b, block 33; kept 90% (0x800b6b28); MAZE 0x800a45b0 moves Guy to stage 2 on entering areas 5-8"
+ },
+ {
+  "ref": "1:260",
+  "note": "Talk: about themselves and personal",
+  "verdict": "incomplete",
+  "actual": "A special topic, not a random one: bottom bar \"We asked them about themselves.\" (not 'something personal'). It's picked at Guy's stage 1 only (before your first trip into the Underground, while his party has no Thief), outside the Shrine and Areas A, B and D, so in practice only when you meet Guy's party out on the Grounds; there it's the topic 90% of the time a chat comes up. Order: Guy, Linaria, Alstron, Lychee. Lychee's part, the last line.",
+  "evidence": "talk_guy 0x800b6a44/0x800b6af4: final else (cur_area not 1-4, 0x13-0x16, 0x17-0x1b, 0x20-0x23), progress_bits & 0x200 clear, npc_stage & 2 -> topic 0x11b, block 33; kept 90% (0x800b6b28); MAZE 0x800a45b0 moves Guy to stage 2 on entering areas 5-8"
+ },
+ {
+  "ref": "1:261",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Guy's reaction; Linaria, Alstron and Lychee follow, then Fritillaria (1:265) or Lilia (1:266-267), all stages.",
+  "evidence": "roll 10 -> talk_topic_str 0x11a, blocks 34/35/36"
+ },
+ {
+  "ref": "1:262",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Linaria's reaction, after Guy's 1:261, all stages.",
+  "evidence": "roll 10 -> talk_topic_str 0x11a, blocks 34/35/36"
+ },
+ {
+  "ref": "1:263",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Alstron's reaction, after Linaria's 1:262, all stages.",
+  "evidence": "roll 10 -> talk_topic_str 0x11a, blocks 34/35/36"
+ },
+ {
+  "ref": "1:264",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Lychee's reaction, after Alstron's 1:263 (the last line at stage 1), all stages.",
+  "evidence": "roll 10 -> talk_topic_str 0x11a, blocks 34/35/36"
+ },
+ {
+  "ref": "1:265",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Fritillaria's reaction, the last line, stage 2 version (Fritillaria with them; from the Underground until Area B).",
+  "evidence": "roll 10, npc_stage & 4 -> block 35 (load 14, say 265)"
+ },
+ {
+  "ref": "1:266",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Lilia's reaction; 1:267 follows with a new expression, stage 3 version (Lilia with them; from Area B on).",
+  "evidence": "roll 10, npc_stage & 8 -> block 36 (load 12, say 266, face, say 267)"
+ },
+ {
+  "ref": "1:267",
+  "note": "Talk: told them",
+  "verdict": "right",
+  "actual": "Random Talk topic (you told them what you know), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Lilia, continuing 1:266, the last line, stage 3 version (Lilia with them; from Area B on).",
+  "evidence": "block 36"
+ },
+ {
+  "ref": "1:268",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Random Talk topic (you told them what you know: they've heard it), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Guy's reaction; Linaria, Alstron and Lychee follow, then Fritillaria (1:272) or Lilia (1:273), all stages. It's an ordinary random topic: the game doesn't track what you've told them, so 'heard that already' can come up on your very first Talk with them. Its bar line is the same as the other 'told them' topics.",
+  "evidence": "roll 11 -> talk_topic_str 0x11a, blocks 37/38/39"
+ },
+ {
+  "ref": "1:269",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Random Talk topic (you told them what you know: they've heard it), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Linaria, after Guy's 1:268, all stages. It's an ordinary random topic: the game doesn't track what you've told them, so 'heard that already' can come up on your very first Talk with them. Its bar line is the same as the other 'told them' topics.",
+  "evidence": "roll 11 -> talk_topic_str 0x11a, blocks 37/38/39"
+ },
+ {
+  "ref": "1:270",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Random Talk topic (you told them what you know: they've heard it), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Alstron, after Linaria's 1:269, all stages. It's an ordinary random topic: the game doesn't track what you've told them, so 'heard that already' can come up on your very first Talk with them. Its bar line is the same as the other 'told them' topics.",
+  "evidence": "roll 11 -> talk_topic_str 0x11a, blocks 37/38/39"
+ },
+ {
+  "ref": "1:271",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Random Talk topic (you told them what you know: they've heard it), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Lychee, after Alstron's 1:270 (the last line at stage 1), all stages. It's an ordinary random topic: the game doesn't track what you've told them, so 'heard that already' can come up on your very first Talk with them. Its bar line is the same as the other 'told them' topics.",
+  "evidence": "roll 11 -> talk_topic_str 0x11a, blocks 37/38/39"
+ },
+ {
+  "ref": "1:272",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Random Talk topic (you told them what you know: they've heard it), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Fritillaria, the last line, stage 2 version (Fritillaria with them; from the Underground until Area B). It's an ordinary random topic: the game doesn't track what you've told them, so 'heard that already' can come up on your very first Talk with them. Its bar line is the same as the other 'told them' topics.",
+  "evidence": "roll 11, npc_stage & 4 -> block 38 (load 14, say 272)"
+ },
+ {
+  "ref": "1:273",
+  "note": "You told me that already",
+  "verdict": "incomplete",
+  "actual": "Random Talk topic (you told them what you know: they've heard it), picked 1 in 12 when everyone in your party has been introduced and no service comes up. Bottom bar \"We told them everything we knew.\" Lilia, the last line, stage 3 version (Lilia with them; from Area B on). It's an ordinary random topic: the game doesn't track what you've told them, so 'heard that already' can come up on your very first Talk with them. Its bar line is the same as the other 'told them' topics.",
+  "evidence": "roll 11, npc_stage & 8 -> block 39 (load 12, say 273)"
+ },
+ {
+  "ref": "1:274",
+  "note": "The King's title, after the ending",
+  "verdict": "right",
+  "actual": "A special topic after the ending: a member of your party carries the King's title (roster +0xc5 bit 0, set only by the ending) and you've reached Area E (progress_bits bit 9). Bottom bar \"We told them everything we knew.\" It's picked 90% of the time a chat comes up, anywhere except the Shrine and Areas A, B and D (those have their own topics). Guy's party is at stage 3, and Lilia is in this scene. Play order: Guy 274, Linaria 275, Alstron 276, Lychee 277, Alstron 278, Lilia 280, Guy 279 (Lilia's line comes before Guy's closing one).",
+  "evidence": "talk_guy 0x800b6a44-0x800b6aec: final else, progress_bits & 0x200, a member with +0xc5 & 1 -> topic 0x11a, block 44 (say 274, 275, 276, 277, 278, 280, 279); kept 90%; postgame.md (title bit)"
+ },
+ {
+  "ref": "1:275",
+  "note": "The King's title, after the ending",
+  "verdict": "right",
+  "actual": "A special topic after the ending: a member of your party carries the King's title (roster +0xc5 bit 0, set only by the ending) and you've reached Area E (progress_bits bit 9). Bottom bar \"We told them everything we knew.\" It's picked 90% of the time a chat comes up, anywhere except the Shrine and Areas A, B and D (those have their own topics). Guy's party is at stage 3, and Lilia is in this scene. Play order: Guy 274, Linaria 275, Alstron 276, Lychee 277, Alstron 278, Lilia 280, Guy 279 (Lilia's line comes before Guy's closing one).",
+  "evidence": "talk_guy 0x800b6a44-0x800b6aec: final else, progress_bits & 0x200, a member with +0xc5 & 1 -> topic 0x11a, block 44 (say 274, 275, 276, 277, 278, 280, 279); kept 90%; postgame.md (title bit)"
+ },
+ {
+  "ref": "1:276",
+  "note": "The King's title, after the ending",
+  "verdict": "right",
+  "actual": "A special topic after the ending: a member of your party carries the King's title (roster +0xc5 bit 0, set only by the ending) and you've reached Area E (progress_bits bit 9). Bottom bar \"We told them everything we knew.\" It's picked 90% of the time a chat comes up, anywhere except the Shrine and Areas A, B and D (those have their own topics). Guy's party is at stage 3, and Lilia is in this scene. Play order: Guy 274, Linaria 275, Alstron 276, Lychee 277, Alstron 278, Lilia 280, Guy 279 (Lilia's line comes before Guy's closing one).",
+  "evidence": "talk_guy 0x800b6a44-0x800b6aec: final else, progress_bits & 0x200, a member with +0xc5 & 1 -> topic 0x11a, block 44 (say 274, 275, 276, 277, 278, 280, 279); kept 90%; postgame.md (title bit)"
+ },
+ {
+  "ref": "1:277",
+  "note": "The King's title, after the ending",
+  "verdict": "right",
+  "actual": "A special topic after the ending: a member of your party carries the King's title (roster +0xc5 bit 0, set only by the ending) and you've reached Area E (progress_bits bit 9). Bottom bar \"We told them everything we knew.\" It's picked 90% of the time a chat comes up, anywhere except the Shrine and Areas A, B and D (those have their own topics). Guy's party is at stage 3, and Lilia is in this scene. Play order: Guy 274, Linaria 275, Alstron 276, Lychee 277, Alstron 278, Lilia 280, Guy 279 (Lilia's line comes before Guy's closing one).",
+  "evidence": "talk_guy 0x800b6a44-0x800b6aec: final else, progress_bits & 0x200, a member with +0xc5 & 1 -> topic 0x11a, block 44 (say 274, 275, 276, 277, 278, 280, 279); kept 90%; postgame.md (title bit)"
+ },
+ {
+  "ref": "1:278",
+  "note": "The King's title, after the ending",
+  "verdict": "right",
+  "actual": "A special topic after the ending: a member of your party carries the King's title (roster +0xc5 bit 0, set only by the ending) and you've reached Area E (progress_bits bit 9). Bottom bar \"We told them everything we knew.\" It's picked 90% of the time a chat comes up, anywhere except the Shrine and Areas A, B and D (those have their own topics). Guy's party is at stage 3, and Lilia is in this scene. Play order: Guy 274, Linaria 275, Alstron 276, Lychee 277, Alstron 278, Lilia 280, Guy 279 (Lilia's line comes before Guy's closing one).",
+  "evidence": "talk_guy 0x800b6a44-0x800b6aec: final else, progress_bits & 0x200, a member with +0xc5 & 1 -> topic 0x11a, block 44 (say 274, 275, 276, 277, 278, 280, 279); kept 90%; postgame.md (title bit)"
+ },
+ {
+  "ref": "1:279",
+  "note": "The King's title, after the ending",
+  "verdict": "incomplete",
+  "actual": "A special topic after the ending: a member of your party carries the King's title (roster +0xc5 bit 0, set only by the ending) and you've reached Area E (progress_bits bit 9). Bottom bar \"We told them everything we knew.\" It's picked 90% of the time a chat comes up, anywhere except the Shrine and Areas A, B and D (those have their own topics). Guy's party is at stage 3, and Lilia is in this scene. Play order: Guy 274, Linaria 275, Alstron 276, Lychee 277, Alstron 278, Lilia 280, Guy 279 (Lilia's line comes before Guy's closing one). So Guy's 'No, we'll try to figure it out ourselves' answers Lilia's 1:280 and Alstron's 1:278 together, and it's the scene's last line.",
+  "evidence": "talk_guy 0x800b6a44-0x800b6aec: final else, progress_bits & 0x200, a member with +0xc5 & 1 -> topic 0x11a, block 44 (say 274, 275, 276, 277, 278, 280, 279); kept 90%; postgame.md (title bit)"
+ },
+ {
+  "ref": "1:280",
+  "note": "The King's title, after the ending",
+  "verdict": "incomplete",
+  "actual": "A special topic after the ending: a member of your party carries the King's title (roster +0xc5 bit 0, set only by the ending) and you've reached Area E (progress_bits bit 9). Bottom bar \"We told them everything we knew.\" It's picked 90% of the time a chat comes up, anywhere except the Shrine and Areas A, B and D (those have their own topics). Guy's party is at stage 3, and Lilia is in this scene. Play order: Guy 274, Linaria 275, Alstron 276, Lychee 277, Alstron 278, Lilia 280, Guy 279 (Lilia's line comes before Guy's closing one). So Lilia's line comes right after Alstron's 1:278 and before Guy's 1:279, not after it.",
+  "evidence": "talk_guy 0x800b6a44-0x800b6aec: final else, progress_bits & 0x200, a member with +0xc5 & 1 -> topic 0x11a, block 44 (say 274, 275, 276, 277, 278, 280, 279); kept 90%; postgame.md (title bit)"
+ },
+ {
+  "ref": "1:286",
+  "note": "Guy's puzzle hints",
+  "verdict": "incomplete",
+  "actual": "A location topic: Talk with Guy's party in the Shrine (areas 1-4, 1F-4F) until both the 3F side door has been opened with the two switches and the Underground's winding drum has been wound in (story_flags bits 1 and 2). Guy speaks alone. Bottom bar \"We asked if they had any news.\" Kept 90% of the time a chat comes up there (any stage). (C-talk-lines' 'before the walls change' is wrong: the maze change isn't tested here.)",
+  "evidence": "talk_guy 0x800b6724-0x800b6754: cur_area 1-4, (story_flags & 6) != 6 -> topic 0x119, block 40 (say 286); story_flags |= 2 at EV 45/302 (the side door), |= 4 at EV 84 (drum)"
+ },
+ {
+  "ref": "1:287",
+  "note": "Guy's puzzle hints",
+  "verdict": "incomplete",
+  "actual": "A location topic: Talk with Guy's party in Area A (areas 0x13-0x16) after the maze has changed (the metal walls, story_flags bit 10). Guy speaks alone. Bottom bar \"We asked if they had any news.\" Kept 90% of the time a chat comes up there (any stage).",
+  "evidence": "talk_guy 0x800b69d4-0x800b6a08: cur_area 0x13-0x16, story_flags & 0x400 -> topic 0x119, block 41 (say 287)"
+ },
+ {
+  "ref": "1:288",
+  "note": "Guy's puzzle hints",
+  "verdict": "incomplete",
+  "actual": "A location topic: Talk with Guy's party in Area B (areas 0x17-0x1b) after the Chimera Warrior fight (npc_flags bit 5; before it, Zaril's-split gossip 1:207-210 plays instead), as long as nobody in your party carries the Tablet of the Sun with its stone bit 0x02 set (inferred to be the red stone from the vault behind this dial). Guy speaks alone. Bottom bar \"We asked if they had any news.\" Kept 90% of the time a chat comes up there (any stage). A small original quirk: the Tablet check is skipped when your sixth party slot holds roster character 0, because the code tests a leftover loop value.",
+  "evidence": "talk_guy 0x800b6814-0x800b69d0: npc_flags & 0x20 set; item 0x143 with item_state & 2 in any pack -> no special; else topic 0x119, block 42 (say 288); 0x800b68d8 tests s6 (slot 5's roster index) == 0"
+ },
+ {
+  "ref": "1:289",
+  "note": "Guy's puzzle hints",
+  "verdict": "incomplete",
+  "actual": "A location topic: Talk with Guy's party in Area D (areas 0x20-0x23) before the maze changes (story_flags bit 10 clear). Guy speaks alone. Bottom bar \"We asked if they had any news.\" Kept 90% of the time a chat comes up there (any stage).",
+  "evidence": "talk_guy 0x800b6a0c-0x800b6a40: cur_area 0x20-0x23, !(story_flags & 0x400) -> topic 0x119, block 43 (say 289)"
+ },
+ {
+  "ref": "1:290",
+  "note": "Fritillaria's and Lilia's greetings",
+  "verdict": "right",
+  "actual": "Fritillaria's ordinary greeting, 1:290 or 1:291 at random (50/50). It plays on a meeting with Guy's party at Guy's stage 2 (from your first trip into the Underground until Area B), when your party suits their alignment, someone in it has been introduced to Guy's four and to Fritillaria, and Fritillaria is the random second speaker (1 in 5; otherwise Guy speaks alone, or Linaria, Alstron or Lychee follows him, 1 in 5 each). Guy greets first. It needs nobody in your party with over 10,000 kills (1:78) or over 10 deaths (1:79).",
+  "evidence": "greet_guy: greet_flags & 1, & 0x4100 == 0x4100, & 0x80 -> rand_upto(4) == 4 -> FUN_800bf174, block 27; FUN_800bf174 else-branch: rand_upto(1) + 0x122"
+ },
+ {
+  "ref": "1:292",
+  "note": "Fritillaria's and Lilia's greetings",
+  "verdict": "incomplete",
+  "actual": "Never plays. Fritillaria's greeting picker rolls rand_upto(1), which only gives 0 or 1, so it picks 1:290 or 1:291; this third line (with its own expression set up in the code's else-branch) can't be reached. Looks like an original-game slip, rand_upto(1) where rand_upto(2) was meant, as with Cresson's 4:19-20.",
+  "evidence": "FUN_800bf174 0x800bf35c: jal rand_upto, a0 = 1; talk_str_a = r + 0x122; the r == 2 face branch is dead; no store of 0x124 or script use of 292 in MCARD"
+ },
+ {
+  "ref": "1:293",
+  "note": "Fritillaria's and Lilia's greetings",
+  "verdict": "right",
+  "actual": "Lilia's ordinary greeting, one of 1:293, 1:294 and 1:73 at random (1 in 3 each). It plays on a meeting with Guy's party at Guy's stage 3 (from Area B on), when your party suits their alignment, someone in it has been introduced to Guy's four and to Lilia, and Lilia is the random second speaker (1 in 5). Guy greets first. It needs nobody in your party with an IQ under 6 (that gets 1:74) and a party that isn't all men aged 40-59 (1:76) or all women aged 40-59 (1:77). (Her 'Richguy' check for 1:75 can never match, bugs.md 2.9.)",
+  "evidence": "greet_guy: greet_flags & 1, & 0x8100 == 0x8100, & 0x40 -> rand_upto(4) == 4 -> FUN_800bf3b8, block 30; FUN_800bf3b8 fallback: rand_upto(2): 0 -> 0x125, 1 -> 0x126, 2 -> 0x49"
+ },
+ {
+  "ref": "1:294",
+  "note": "Fritillaria's and Lilia's greetings",
+  "verdict": "right",
+  "actual": "Lilia's ordinary greeting, one of 1:293, 1:294 and 1:73 at random (1 in 3 each). It plays on a meeting with Guy's party at Guy's stage 3 (from Area B on), when your party suits their alignment, someone in it has been introduced to Guy's four and to Lilia, and Lilia is the random second speaker (1 in 5). Guy greets first. It needs nobody in your party with an IQ under 6 (that gets 1:74) and a party that isn't all men aged 40-59 (1:76) or all women aged 40-59 (1:77). (Her 'Richguy' check for 1:75 can never match, bugs.md 2.9.)",
+  "evidence": "greet_guy: greet_flags & 1, & 0x8100 == 0x8100, & 0x40 -> rand_upto(4) == 4 -> FUN_800bf3b8, block 30; FUN_800bf3b8 fallback: rand_upto(2): 0 -> 0x125, 1 -> 0x126, 2 -> 0x49"
+ },
+ {
+  "ref": "1:295",
+  "note": "Guy's altar warning",
+  "verdict": "right",
+  "actual": "Guy's statue warning, the stranger's version (name box 'Man with a greatsword'). A one-off fixed meeting in the Underground B3 (E22 N12), outside the room with the statue on the altar, when nobody in your party has met Guy; those who have get the same speech as Guy (1:86). Guy is alone: his party was wiped out by what the statue called up, and he's heading back to the castle. The talk ends after the line. (It isn't one of Lilia's greetings, despite C-talk-lines listing her picker.)",
+  "evidence": "talk_scene_guy_statue_b (handler 8, 0x800c08d0): no member with met_bits[0] & 1 -> talk_str_b = 0x127 (0x800c0b10); sets npc_flags bit 15; A-maze.md fixed meeting 8"
+ },
+ {
+  "ref": "1:296",
+  "note": "Guy resting outside a trap room",
+  "verdict": "right",
+  "actual": "The stranger's version of Guy resting before the trap room (name box 'Man with a greatsword'): a one-off fixed meeting in Area C B4 (E7 N2) when nobody in your party has met Guy. 1:89 ('crazy trap') and 1:90 ('heading back to the castle') follow, then the talk ends. Those who've met him get 1:91-93.",
+  "evidence": "talk_scene_guy_trap (handler 10, 0x800c12f4): no member met Guy -> block 1 (say 296, 89, 90, close); sets npc_flags bit 8"
+ },
+ {
+  "ref": "1:297",
+  "note": "Fritillaria's and Lilia's greetings",
+  "verdict": "wrong",
+  "actual": "Not a greeting. It's Fritillaria's answer in the random 'news' chat topic, under the bottom bar \"We asked if they had any news.\", in its stage 2 version: Guy asks his party whether anyone found anything new (1:177), Linaria, Alstron and Lychee say they don't know (1:178-180), then Fritillaria says this, and Guy wraps up 'So there you have it. We haven't found anything new' (1:182). So it means he has nothing to report, not that he can't make sense of something.",
+  "evidence": "talk_guy roll 0 -> chat block 1 (npc_stage & 4): load 14, face 14,2, say 297, then say 182"
+ },
+ {
+  "ref": "1:298",
+  "note": "Selling an unidentified item",
+  "verdict": "right",
+  "actual": "The bottom-bar line after you buy from Guy's sale: {ff12} is the member who received the item (the first with a free pack slot).",
+  "evidence": "talk_guy state 0x3f: npc_sale returns -1 (bought) -> sale block 4 (bar -2, camp_char, 0x12a); npc_sale sets camp_char to the receiving member"
+ },
+ {
+  "ref": "1:301",
+  "note": "Recovering your dead",
+  "verdict": "incomplete",
+  "actual": "Never plays. Guy's party offers the rescue themselves (1:163), and the rescue script has no bottom-bar line; nothing in the code shows this one.",
+  "evidence": "rescue blocks 0-2 (say 163/bar 164, say 165, say 166); no immediate 0x12d in talk_guy and no 'bar 301' in MCARD's script data (clean and patched)"
+ },
+ {
+  "ref": "1:303",
+  "note": "A practice fight",
+  "verdict": "wrong",
+  "actual": "Not a practice fight. It's the centered narration that ends the Ruby Slippers scene (handler 9), a one-off fixed meeting in Area A B4 (E19 N13) while Guy's party is in trouble there (npc_flags bit 7, which also keeps them from turning up at random): after Guy's 'you took down that big green brute' (1:80/81), 'Give the Ruby Slippers?' (1:82) and Yes with the RUBY SLIPPERS in a pack, Guy thanks you (1:85), his party vanishes, and this line plays; then the talk ends. No gold is actually paid here: the 10,000 G comes with Guy's 1:104 at your next meeting.",
+  "evidence": "talk_scene_guy_slippers (handler 9, 0x800c0b68): yes with item 0x11e -> say 85, hide, say2 303, close; removes the item, sets flag 20; greeting block 4 adds 10,000 G later"
+ }
+]

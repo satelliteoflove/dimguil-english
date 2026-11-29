@@ -1286,6 +1286,51 @@ None is fixed; each needs Chris's call.
 - **Doc correction**: C-talk.md says Fontana's party uses Cephala at stage 3 only; the
   greeting code uses her 50/50 with Artemisia at stages 1-2 and always at stage 3.
 
+### 2.12 Found by the second "when it plays" check (2026-11-28): not yet re-read
+
+The second pass covered the 736 lines already reviewed (results in
+`docs/re/whenplays/whenplays-r-*.json`). These are each one agent's code read, not yet
+re-read by me or tried in the emulator; none is fixed, and each needs Chris's call.
+
+Patch-side (our own fixes), to check first:
+- **The chat-specials fix (1.8) may make ordinary chat rare.** Reopened special topics
+  are kept 90% of the time, so at Balbo's stages 1-2 each ordinary topic would come up
+  about 1 chat in 120 (whenplays-r-2b).
+- **The same fix doesn't reopen Guy's gossip about Fontana's and Balbo's parties
+  (1:195-206) in natural play**: it needs Guy's stage 1 and the Underground's winding
+  drum wound in, but the drum is in the Underground and the first step there moves Guy
+  to stage 2. The fix's test used RAM writes (whenplays-r-1b).
+- **Cephala's heal fix didn't renumber the "pick again" list**: after Dialko (3:135) or
+  Kadorto (3:139) the picker reopens, while "can't treat" (3:138) ends the offer
+  (whenplays-r-345).
+- **Zaril's 5:17 name fix** wasn't applied to Guy's copy: Fritillaria's 1:79 shows a
+  leftover name when someone also has over 10,000 kills (whenplays-r-1a).
+
+Original game:
+- **Guy's party is never Evil and Balbo's never Good.** Each party's alignment flag is
+  set on the first trip onto the Grounds and the flip only runs while it's clear (MAZE
+  0x800a47ec), so the flip greetings (1:1, 1:94-97, 2:92-93) and Good-Balbo's
+  introductions (2:102-107) never play (whenplays-r-1a, -2a, -2b).
+- **Alstron's ordinary greetings 1:53-55 never play**: his "the shop has everything"
+  check reads one stock byte for an item that's always unlimited, so 1:61 becomes his
+  default (r-1a).
+- **Lilia's all-women test sets the all-men flag**: women get "grandpa" (3:49) and 3:50
+  never plays (r-345). Lilia's dead-member goodbye slot in Guy's party shows Lychee's
+  1:44, so 1:45 never plays (r-1a). Linaria's Evil check never records (1:50, r-1a).
+- **Fritillaria's and Lilia's met checks look reversed** in greetings to parties not
+  introduced to Guy (1:10/1:11 unnamed vs 1:14/1:15 named; r-1a).
+- **Unfilled {ff12}**: 1:58 names the first member, not the tavern recruit; 1:227 and
+  2:264 copy no name at all (r-1a, -1b, -2b).
+- **Speaker slips**: Reiran's slot 2:19 is skipped, so Gaura's greeting gets Reiran's
+  goodbye 2:30; the path that plays Artemisia's 2:12 never picks a goodbye speaker
+  (r-2a). Fritillaria's greeting picker uses rand_upto(1), so 1:292 can't be picked (r-1b).
+- **Smaller**: Alba's Evil-gear check (2:49) is a broken bit test; Rosea has no stone
+  check at stages 1-2 (2:125); Artemisia's 2:258-259 sit under "We told them everything
+  we knew" where Fontana's copies are under "something personal"; scenes run the
+  greeting pickers as a side effect, using up one-time greetings (3:0, 3:72-73, 5:0,
+  2:271); Fontana's stage-3 greeting always overwrites 3:109/3:110; the Area B Tablet
+  check is skipped if party slot 6 holds roster character 0.
+
 ## Group 3: fixes that would change how the game plays
 
 ### 3.1 A wipe destroys only one character's items

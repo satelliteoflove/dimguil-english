@@ -1,0 +1,1010 @@
+[
+ {
+  "ref": "1:0",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "right",
+  "actual": "Guy's greeting at a party's very first meeting with his party: no member has met them before or been introduced. It plays whatever your alignment. In practice it's nearly always the fixed scene at the Shrine door on the Grounds, once per game: this line, then the introductions under the bar line \"We asked them who they were.\" (1:115-119, 1:124-127) with no Talk press, then the sealed-door talk (1:105-112), and the meeting ends. A party of new characters meeting Guy's party later in the maze gets it too, followed by the Talk/Fight/Leave menu.",
+  "evidence": "greet_guy 0x800b9ed0: greet_flags & 0xd08 == 0x800 (Guy Good, no member has flag 24, nobody introduced) -> block 5, sets flag 24 on all; handler 6 0x800bff60 runs greet_guy's block, then the introduction block by stage (0x800a1f44), then 0x800a219c (1:105-112); fixed meeting 6 on the Grounds keeps random Guy tokens off the Grounds while pending (A-maze.md section 8)"
+ },
+ {
+  "ref": "1:1",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. It's the first-meeting greeting for when Guy's party is Evil, and they never become Evil: the maze sets their Evil flag on your first trip into the Underground only if their Good flag is clear, but the Good flag is set on your first trip onto the Grounds and nothing ever clears it. So 1:0 is always used. This looks like an original-game bug (or a cut); it also kills 1:94-97 and the plain farewells 1:29-34.",
+  "evidence": "greet_guy block 6 needs oneshot_flags bit 10 (0x400) with bit 11 clear; MAZE 0x800a45b0: first Grounds entry sets bit 11 (0x800a46e8), areas 5-8 set bit 10 only if bit 11 is clear (flag_test at 0x800a47ec), areas 0x13-0x16 clear bit 10; no other writer of bit 10/11 (store scan of all modules)"
+ },
+ {
+  "ref": "1:2",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Not the first meeting. Guy's greeting on a later meeting with a party that has met Guy's party before (someone got 1:0 at an earlier meeting) but was never introduced to them (nobody in it has been through their introductions), when your party has no Evil member (Guy's party is always Good in practice (see 1:1), so a party 'suits their alignment' when it has no Evil member; with an Evil member he says 1:6). He speaks alone or a member follows. At stage 1 (before your first trip into the Underground): Guy alone, Linaria 1:3, Alstron 1:4 or Lychee 1:5, 1 in 4 each. At stage 2 (Underground until Area B, Fritillaria in their party): if nobody in your party knows Fritillaria, he always follows with his named 1:14; otherwise 1 in 5 each, his slot being 1:10. At stage 3 (Area B on, Lilia in place of Fritillaria): if nobody knows Lilia, her face always follows with 1:15; otherwise 1 in 5, her slot being 1:11.",
+  "evidence": "greet_guy: compatible, greet_flags 0x100 clear -> blocks 7-14, all 'say 2' (stage 1: 7 or 8, rand_upto(3); stage 2: 9, or 10/11 with rand_upto(4); stage 3: 12, or 13/14)"
+ },
+ {
+  "ref": "1:3",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Not the first meeting (that's Guy's 1:0 alone). Linaria's greeting under her unnamed tag (\"Brawny woman\"), after Guy's 1:2, on a later meeting with a party that has met Guy's party before (someone got 1:0 at an earlier meeting) but was never introduced to them (nobody in it has been through their introductions), when your party has no Evil member (otherwise the same slot is 1:7 after Guy's 1:6). Linaria is picked 1 time in 4 at stage 1. At stages 2-3 it's 1 in 5, but only when your party already knows the fifth member (Fritillaria, later Lilia); if not, that member always takes the slot instead.",
+  "evidence": "greet_guy: compatible, not introduced, rand_upto(3)/rand_upto(4) = 1 -> talk_str_a = 1+2 = 3, blocks 8/11/14 (Guy 'say 2', then the member's portrait 1)"
+ },
+ {
+  "ref": "1:4",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Not the first meeting (that's Guy's 1:0 alone). Alstron's greeting under his unnamed tag (\"Tall man\"), after Guy's 1:2, on a later meeting with a party that has met Guy's party before (someone got 1:0 at an earlier meeting) but was never introduced to them (nobody in it has been through their introductions), when your party has no Evil member (otherwise the same slot is 1:8 after Guy's 1:6). Alstron is picked 1 time in 4 at stage 1. At stages 2-3 it's 1 in 5, but only when your party already knows the fifth member (Fritillaria, later Lilia); if not, that member always takes the slot instead.",
+  "evidence": "greet_guy: compatible, not introduced, rand_upto(3)/rand_upto(4) = 2 -> talk_str_a = 2+2 = 4, blocks 8/11/14 (Guy 'say 2', then the member's portrait 2)"
+ },
+ {
+  "ref": "1:5",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Not the first meeting (that's Guy's 1:0 alone). Lychee's greeting under her unnamed tag (\"Hooded woman\"), after Guy's 1:2, on a later meeting with a party that has met Guy's party before (someone got 1:0 at an earlier meeting) but was never introduced to them (nobody in it has been through their introductions), when your party has no Evil member (otherwise the same slot is 1:9 after Guy's 1:6). Lychee is picked 1 time in 4 at stage 1. At stages 2-3 it's 1 in 5, but only when your party already knows the fifth member (Fritillaria, later Lilia); if not, that member always takes the slot instead.",
+  "evidence": "greet_guy: compatible, not introduced, rand_upto(3)/rand_upto(4) = 3 -> talk_str_a = 3+2 = 5, blocks 8/11/14 (Guy 'say 2', then the member's portrait 3)"
+ },
+ {
+  "ref": "1:6",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Not the first meeting. Guy's greeting on a later meeting with a party that has met Guy's party before (someone got 1:0 at an earlier meeting) but was never introduced to them (nobody in it has been through their introductions), when your party has an Evil member (the friendlier version for parties with no Evil member is 1:2). Alone, or followed by Linaria 1:7, Alstron 1:8 or Lychee 1:9 (1 in 4 each at stage 1). At stage 2, if nobody knows Fritillaria, he always follows with his named 1:14, otherwise his slot is 1:12; at stage 3, if nobody knows Lilia, her face always follows with 1:15, otherwise her slot is 1:13 (1 in 5 each).",
+  "evidence": "greet_guy: incompatible, greet_flags 0x100 clear -> blocks 15-22, all 'say 6' (stage 1: 15/16; stage 2: 17, or 18/19; stage 3: 20, or 21/22)"
+ },
+ {
+  "ref": "1:7",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Not the first meeting. Linaria's greeting under the unnamed tag (\"Brawny woman\"), after Guy's 1:6, on a later meeting with a party that has met Guy's party before (someone got 1:0 at an earlier meeting) but was never introduced to them (nobody in it has been through their introductions), when your party has an Evil member (the version for parties with no Evil member is 1:3). Picked 1 time in 4 at stage 1; 1 in 5 at stages 2-3 when your party already knows Fritillaria or Lilia, otherwise that member always takes the slot.",
+  "evidence": "greet_guy: incompatible, not introduced, rand = 1 -> talk_str_a = 1+6 = 7, blocks 16/19/22"
+ },
+ {
+  "ref": "1:8",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Not the first meeting. Alstron's greeting under the unnamed tag (\"Tall man\"), after Guy's 1:6, on a later meeting with a party that has met Guy's party before (someone got 1:0 at an earlier meeting) but was never introduced to them (nobody in it has been through their introductions), when your party has an Evil member (the version for parties with no Evil member is 1:4). Picked 1 time in 4 at stage 1; 1 in 5 at stages 2-3 when your party already knows Fritillaria or Lilia, otherwise that member always takes the slot.",
+  "evidence": "greet_guy: incompatible, not introduced, rand = 2 -> talk_str_a = 2+6 = 8, blocks 16/19/22"
+ },
+ {
+  "ref": "1:10",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Fritillaria's greeting under his unnamed tag (\"Short man\"), after Guy's 1:2, at stage 2 (Underground until Area B, when he's in Guy's party): a party that hasn't been introduced to Guy's party, has no Evil member, but has met Fritillaria. Picked 1 in 5. That combination is rare, because the name check looks reversed (an original-game slip): a party that knows him sees \"Short man\" here, while the usual case, a party that has never met him, always gets his named 1:14 (\"Oh, it's just you guys!\"). When he greets this way, his Leave line is 1:27.",
+  "evidence": "greet_guy 0x800baee0: met-Fritillaria bit (greet_flags 0x80, met_bits[1] & 0x40) set -> rand_upto(4), 4 -> talk_str_a 10, portrait 14, block 11; clear -> block 9 (say 14)"
+ },
+ {
+  "ref": "1:11",
+  "note": "First-meeting greetings, unnamed / First meeting, before introductions (also 3:5)",
+  "verdict": "incomplete",
+  "actual": "Lilia's greeting under her unnamed tag (\"Green-haired elf\"), after Guy's 1:2, at stage 3 (Area B on): a party that hasn't been introduced to Guy's party, has no Evil member, and has met Lilia (for instance in Fontana's party). Picked 1 in 5. It isn't the first meeting. The name check looks reversed (an original-game slip): a party that knows Lilia sees the unnamed tag, while one that has never met her gets her face with 1:15 (\"Artemisia: Hello.\"). Her Leave line after this is 1:28.",
+  "evidence": "greet_guy 0x800bb21c: met-Lilia bit (greet_flags 0x40) set -> rand_upto(4), 4 -> talk_str_a 11, portrait 12, block 14; clear -> block 12"
+ },
+ {
+  "ref": "1:12",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "incomplete",
+  "actual": "Two cases, and the main one isn't a first meeting with the party. Mainly: at stage 2, a party already introduced to Guy's party but not to Fritillaria, with no Evil member. Guy greets (1:16, 1:17, 1:113 or 1:114), then Fritillaria's face comes up and he says this, followed straight away by his self-introduction 1:121 (\"Hiya! I'm Fritillaria the Thief!\"). That marks everyone present as having met him. Rarely: at stage 2, a party with an Evil member that hasn't been introduced to Guy's party but knows Fritillaria, as the 1 in 5 second speaker after Guy's 1:6, on its own.",
+  "evidence": "greet_guy block 25 (compatible, greet_flags 0x100 set, 0x80 clear): talk_str_b, show 14, say 12, say 121, sets met bit 14 for all; incompatible, not introduced, met Fritillaria, rand 4 -> talk_str_a 0xc, block 19"
+ },
+ {
+  "ref": "1:13",
+  "note": "First-meeting greetings, unnamed / First meeting, alignments differ",
+  "verdict": "wrong",
+  "actual": "Its main use is with parties whose alignment suits Guy's party, so the note's \"alignments differ\" doesn't describe the situation. Mainly: at stage 3, a party with no Evil member that has been introduced to Guy's party but has never met Lilia. Guy greets (1:16, 1:17, 1:113 or 1:114), then Lilia's face comes up with this, followed straight away by 1:123 (\"My name's Liliaceus. Call me Lilia, 'kay?\"), and everyone is marked as having met her. So \"our alignments differ\" can only be Lilia's own alignment against some of yours. The parties that do differ (with an Evil member) get her 1:141 after Guy's silent 1:19 instead, which looks as if the two might have been meant the other way round. Rarely, it also plays at stage 3 for a party with an Evil member that hasn't been introduced to Guy's party but knows Lilia, as the 1 in 5 second speaker after Guy's 1:6.",
+  "evidence": "greet_guy block 28 (inside the compatible branch, greet_flags 0x100 set, 0x40 clear): talk_str_b, show 12, say 13, say 123, sets met bit 12; block 40 (incompatible) = say 19, say 141; incompatible, not introduced, met Lilia, rand 4 -> talk_str_a 0xd, block 22"
+ },
+ {
+  "ref": "1:14",
+  "note": "First-meeting greetings, unnamed",
+  "verdict": "wrong",
+  "actual": "It's Fritillaria's named line, not an unnamed one, and it isn't a first meeting. It plays at stage 2 in two cases. (1) After Guy's 1:2 or 1:6, on a meeting with a party that hasn't been introduced to Guy's party and has never met Fritillaria: always, in place of the random second speaker. The name tag shows even though they've never met him, and \"Oh, it's just you guys!\" doesn't fit strangers; the met check looks reversed (see 1:10). This is the usual way a stage-2 party that hasn't been introduced sees him. (2) A party with an Evil member that has been introduced to Guy's party and knows Fritillaria, as the 1 in 5 second speaker after Guy's 1:18 (\"What is it?\").",
+  "evidence": "greet_guy blocks 9 and 17 (not introduced, greet_flags 0x80 clear): say 2/6, show 14, say 14; block 34 (incompatible, introduced, met Fritillaria, rand 4 -> talk_str_a 0xe)"
+ },
+ {
+  "ref": "1:16",
+  "note": "Named greetings",
+  "verdict": "incomplete",
+  "actual": "Guy's greeting to a party that has been introduced to his party and has no Evil member, when every member has met Guy and none is a tavern recruit (a character with a special portrait): 1:16 or 1:17 at random. A recruit in the party gets 1:114, a member who hasn't met him 1:113, and a party with an Evil member 1:18/1:19. He speaks alone or a member follows: Linaria 1:46-52, Alstron 1:53-64, Lychee 1:65-72, Fritillaria at stage 2, Lilia at stage 3.",
+  "evidence": "FUN_800bd4a4: no unmet member, no member with portrait != 0 -> talk_str_b 0x10 or 0x11 (rand_upto(1)); called from greet_guy's compatible, introduced branch (blocks 23-30)"
+ },
+ {
+  "ref": "1:17",
+  "note": "Named greetings",
+  "verdict": "incomplete",
+  "actual": "Same case as 1:16, picked 50/50 with it: Guy's greeting to a party that has been introduced to his party and has no Evil member, when every member has met Guy and none is a tavern recruit. Alone or followed by a member's line (Linaria 1:46-52, Alstron 1:53-64, Lychee 1:65-72, Fritillaria at stage 2, Lilia at stage 3).",
+  "evidence": "FUN_800bd4a4: rand_upto(1) = 0 -> talk_str_b 0x11; greet_guy blocks 23-30"
+ },
+ {
+  "ref": "1:18",
+  "note": "Named greetings",
+  "verdict": "incomplete",
+  "actual": "Guy's curt greeting to a party with an Evil member that has been introduced to his party, at stages 1 and 2 (at stage 3 he says 1:19 instead). Alone (1 in 4 at stage 1, 1 in 5 at stage 2), or followed by Linaria 1:20, Alstron 1:21 or Lychee 1:22, or at stage 2 by Fritillaria: 1:14 if your party knows him, his self-introduction 1:140 if nobody does. Parties with no Evil member get the friendly 1:16/1:17/1:113/1:114.",
+  "evidence": "greet_guy: incompatible, greet_flags 0x100 set -> blocks 31-34 and 37, all 'say 18' (38/39 also say 18 but are never picked, bugs.md 2.7)"
+ },
+ {
+  "ref": "1:19",
+  "note": "Named greetings",
+  "verdict": "incomplete",
+  "actual": "Guy's silent greeting at stage 3 (Area B on) to a party with an Evil member that has been introduced to his party. Alone (1 in 5), or followed by Linaria 1:20, Alstron 1:21 or Lychee 1:22, or Lilia: her face with 1:15 (the \"Artemisia: Hello.\" slip) if your party knows her, her self-introduction 1:141 if nobody does.",
+  "evidence": "greet_guy: incompatible, stage 3, greet_flags 0x100 set -> blocks 35, 36, 40 (41/42 never picked)"
+ },
+ {
+  "ref": "1:20",
+  "note": "Named greetings",
+  "verdict": "incomplete",
+  "actual": "Linaria's reply after Guy's curt 1:18 (stages 1-2) or silent 1:19 (stage 3), to a party with an Evil member that has been introduced to Guy's party. Picked 1 in 4 at stage 1, 1 in 5 later. At stages 2-3 that's only when your party already knows the fifth member (Fritillaria, later Lilia); otherwise that member's self-introduction plays. Parties with no Evil member hear Linaria's other greetings (1:46-52) instead.",
+  "evidence": "greet_guy: incompatible, introduced, rand = 1 -> talk_str_a = 1+0x13 = 20 (blocks 32, 34, 36)"
+ },
+ {
+  "ref": "1:21",
+  "note": "Named greetings",
+  "verdict": "incomplete",
+  "actual": "Alstron's reply after Guy's curt 1:18 (stages 1-2) or silent 1:19 (stage 3), to a party with an Evil member that has been introduced to Guy's party. Picked 1 in 4 at stage 1, 1 in 5 later. At stages 2-3 that's only when your party already knows the fifth member (Fritillaria, later Lilia); otherwise that member's self-introduction plays. Parties with no Evil member hear Alstron's other greetings (1:53-64) instead.",
+  "evidence": "greet_guy: incompatible, introduced, rand = 2 -> talk_str_a = 2+0x13 = 21 (blocks 32, 34, 36)"
+ },
+ {
+  "ref": "1:22",
+  "note": "Named greetings",
+  "verdict": "incomplete",
+  "actual": "Lychee's reply after Guy's curt 1:18 (stages 1-2) or silent 1:19 (stage 3), to a party with an Evil member that has been introduced to Guy's party. Picked 1 in 4 at stage 1, 1 in 5 later. At stages 2-3 that's only when your party already knows the fifth member (Fritillaria, later Lilia); otherwise that member's self-introduction plays. Parties with no Evil member hear Lychee's other greetings (1:65-72) instead.",
+  "evidence": "greet_guy: incompatible, introduced, rand = 3 -> talk_str_a = 3+0x13 = 22 (blocks 32, 34, 36)"
+ },
+ {
+  "ref": "1:23",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Guy's unnamed (\"Man with a greatsword\") goodbye on Leave, when nobody in your party has been introduced to Guy's party, at any stage. The farewell comes from whichever member the greeting picked as its speaker, so this follows a greeting where Guy spoke (1:0, 1:2 or 1:6). After the greetings with a fixed second speaker (Fritillaria's 1:14, Lilia's face with 1:15) the speaker isn't set and is left over from an earlier talk.",
+  "evidence": "talk_guy 0x800b5694 state 0x5a: no member has met_bits[0] & 0xf == 0xf -> talk_block = talk_speaker (+4 stage 2, +9 stage 3): farewell blocks 0, 4, 9"
+ },
+ {
+  "ref": "1:24",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Linaria's unnamed (\"Brawny woman\") goodbye on Leave, when nobody in your party has been introduced to Guy's party, at any stage. The farewell comes from whichever member the greeting picked as its speaker, so this follows a greeting where Linaria spoke (1:3 or 1:7). After the greetings with a fixed second speaker (Fritillaria's 1:14, Lilia's face with 1:15) the speaker isn't set and is left over from an earlier talk.",
+  "evidence": "talk_guy 0x800b5694 state 0x5a: no member has met_bits[0] & 0xf == 0xf -> talk_block = talk_speaker (+4 stage 2, +9 stage 3): farewell blocks 1, 5, 10"
+ },
+ {
+  "ref": "1:25",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Alstron's unnamed (\"Tall man\") goodbye on Leave, when nobody in your party has been introduced to Guy's party, at any stage. The farewell comes from whichever member the greeting picked as its speaker, so this follows a greeting where Alstron spoke (1:4 or 1:8). After the greetings with a fixed second speaker (Fritillaria's 1:14, Lilia's face with 1:15) the speaker isn't set and is left over from an earlier talk.",
+  "evidence": "talk_guy 0x800b5694 state 0x5a: no member has met_bits[0] & 0xf == 0xf -> talk_block = talk_speaker (+4 stage 2, +9 stage 3): farewell blocks 2, 6, 11"
+ },
+ {
+  "ref": "1:26",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Lychee's unnamed (\"Hooded woman\") goodbye on Leave, when nobody in your party has been introduced to Guy's party, at any stage. The farewell comes from whichever member the greeting picked as its speaker, so this follows a greeting where Lychee spoke (1:5 or 1:9). After the greetings with a fixed second speaker (Fritillaria's 1:14, Lilia's face with 1:15) the speaker isn't set and is left over from an earlier talk.",
+  "evidence": "talk_guy 0x800b5694 state 0x5a: no member has met_bits[0] & 0xf == 0xf -> talk_block = talk_speaker (+4 stage 2, +9 stage 3): farewell blocks 3, 7, 12"
+ },
+ {
+  "ref": "1:27",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Fritillaria's unnamed (\"Short man\") goodbye on Leave at stage 2, when nobody in your party has been introduced to Guy's party and Fritillaria was the greeting's speaker. That only happens after his unnamed greetings 1:10 or 1:12, which are rare (see 1:10), so this line is rare too.",
+  "evidence": "talk_guy state 0x5a: not introduced, stage 2, talk_speaker 4 -> farewell block 8 (load 14, say 27)"
+ },
+ {
+  "ref": "1:28",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Lilia's unnamed (\"Green-haired elf\") goodbye on Leave at stage 3, when nobody in your party has been introduced to Guy's party and Lilia was the greeting's speaker (after her unnamed 1:11 or 1:13).",
+  "evidence": "talk_guy state 0x5a: not introduced, stage 3, talk_speaker 4 -> farewell block 13 (load 12, say 28)"
+ },
+ {
+  "ref": "1:29",
+  "note": "Farewells",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. These shorter named goodbyes (1:29-34) were meant for an introduced party whose alignment doesn't suit Guy's party, but the code reuses the alignment-class number as its 'suits' flag: suiting sets it to 1, and otherwise the class number is kept, which is 0 only for a party with no Evil member. So the plain goodbyes need Guy's party to be Evil while your party has no Evil member, and Guy's party is never Evil (see 1:1). Every introduced party, any alignment, gets the longer goodbyes 1:35-40 (or 1:41-44 with a dead member). An original-game bug.",
+  "evidence": "talk_guy 0x800b82c8-0x800b8320: s6 = alignment class (0/1/2/5), set to 1 if compatible; s6 == 0 -> blocks 14-27 (1:29-34), else 0x800b8394 on (blocks 28-54); Guy Evil never happens (MAZE 0x800a47ec)"
+ },
+ {
+  "ref": "1:30",
+  "note": "Farewells",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. These shorter named goodbyes (1:29-34) were meant for an introduced party whose alignment doesn't suit Guy's party, but the code reuses the alignment-class number as its 'suits' flag: suiting sets it to 1, and otherwise the class number is kept, which is 0 only for a party with no Evil member. So the plain goodbyes need Guy's party to be Evil while your party has no Evil member, and Guy's party is never Evil (see 1:1). Every introduced party, any alignment, gets the longer goodbyes 1:35-40 (or 1:41-44 with a dead member). An original-game bug.",
+  "evidence": "talk_guy 0x800b82c8-0x800b8320: s6 = alignment class (0/1/2/5), set to 1 if compatible; s6 == 0 -> blocks 14-27 (1:29-34), else 0x800b8394 on (blocks 28-54); Guy Evil never happens (MAZE 0x800a47ec)"
+ },
+ {
+  "ref": "1:31",
+  "note": "Farewells",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. These shorter named goodbyes (1:29-34) were meant for an introduced party whose alignment doesn't suit Guy's party, but the code reuses the alignment-class number as its 'suits' flag: suiting sets it to 1, and otherwise the class number is kept, which is 0 only for a party with no Evil member. So the plain goodbyes need Guy's party to be Evil while your party has no Evil member, and Guy's party is never Evil (see 1:1). Every introduced party, any alignment, gets the longer goodbyes 1:35-40 (or 1:41-44 with a dead member). An original-game bug.",
+  "evidence": "talk_guy 0x800b82c8-0x800b8320: s6 = alignment class (0/1/2/5), set to 1 if compatible; s6 == 0 -> blocks 14-27 (1:29-34), else 0x800b8394 on (blocks 28-54); Guy Evil never happens (MAZE 0x800a47ec)"
+ },
+ {
+  "ref": "1:32",
+  "note": "Farewells",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. These shorter named goodbyes (1:29-34) were meant for an introduced party whose alignment doesn't suit Guy's party, but the code reuses the alignment-class number as its 'suits' flag: suiting sets it to 1, and otherwise the class number is kept, which is 0 only for a party with no Evil member. So the plain goodbyes need Guy's party to be Evil while your party has no Evil member, and Guy's party is never Evil (see 1:1). Every introduced party, any alignment, gets the longer goodbyes 1:35-40 (or 1:41-44 with a dead member). An original-game bug.",
+  "evidence": "talk_guy 0x800b82c8-0x800b8320: s6 = alignment class (0/1/2/5), set to 1 if compatible; s6 == 0 -> blocks 14-27 (1:29-34), else 0x800b8394 on (blocks 28-54); Guy Evil never happens (MAZE 0x800a47ec)"
+ },
+ {
+  "ref": "1:33",
+  "note": "Farewells",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. These shorter named goodbyes (1:29-34) were meant for an introduced party whose alignment doesn't suit Guy's party, but the code reuses the alignment-class number as its 'suits' flag: suiting sets it to 1, and otherwise the class number is kept, which is 0 only for a party with no Evil member. So the plain goodbyes need Guy's party to be Evil while your party has no Evil member, and Guy's party is never Evil (see 1:1). Every introduced party, any alignment, gets the longer goodbyes 1:35-40 (or 1:41-44 with a dead member). An original-game bug.",
+  "evidence": "talk_guy 0x800b82c8-0x800b8320: s6 = alignment class (0/1/2/5), set to 1 if compatible; s6 == 0 -> blocks 14-27 (1:29-34), else 0x800b8394 on (blocks 28-54); Guy Evil never happens (MAZE 0x800a47ec)"
+ },
+ {
+  "ref": "1:34",
+  "note": "Farewells / Leaving",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. These shorter named goodbyes (1:29-34) were meant for an introduced party whose alignment doesn't suit Guy's party, but the code reuses the alignment-class number as its 'suits' flag: suiting sets it to 1, and otherwise the class number is kept, which is 0 only for a party with no Evil member. So the plain goodbyes need Guy's party to be Evil while your party has no Evil member, and Guy's party is never Evil (see 1:1). Every introduced party, any alignment, gets the longer goodbyes 1:35-40 (or 1:41-44 with a dead member). An original-game bug.",
+  "evidence": "talk_guy 0x800b82c8-0x800b8320: s6 = alignment class (0/1/2/5), set to 1 if compatible; s6 == 0 -> blocks 14-27 (1:29-34), else 0x800b8394 on (blocks 28-54); Guy Evil never happens (MAZE 0x800a47ec)"
+ },
+ {
+  "ref": "1:35",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Guy's goodbye on Leave once your party has been introduced to Guy's party, at any stage, when Guy was the greeting's speaker and nobody in your party is dead, ashes or lost (otherwise 1:41). It plays for every alignment: the shorter 1:29-34 never come up (see 1:29).",
+  "evidence": "talk_guy state 0x5a: introduced, no member with status >= 0x80 -> farewell blocks 29, 37, 46 by stage"
+ },
+ {
+  "ref": "1:36",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Linaria's goodbye on Leave once your party has been introduced to Guy's party, at any stage, when Linaria was the greeting's speaker and nobody in your party is dead, ashes or lost (otherwise 1:42). It plays for every alignment: the shorter 1:29-34 never come up (see 1:29).",
+  "evidence": "talk_guy state 0x5a: introduced, no member with status >= 0x80 -> farewell blocks 31, 39, 48 by stage"
+ },
+ {
+  "ref": "1:37",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Alstron's goodbye on Leave once your party has been introduced to Guy's party, at any stage, when Alstron was the greeting's speaker and nobody in your party is dead, ashes or lost (otherwise 1:43). It plays for every alignment: the shorter 1:29-34 never come up (see 1:29).",
+  "evidence": "talk_guy state 0x5a: introduced, no member with status >= 0x80 -> farewell blocks 33, 41, 50 by stage"
+ },
+ {
+  "ref": "1:38",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Lychee's goodbye on Leave once your party has been introduced to Guy's party, at any stage, when Lychee was the greeting's speaker and nobody in your party is dead, ashes or lost (otherwise 1:44). It plays for every alignment: the shorter 1:29-34 never come up (see 1:29).",
+  "evidence": "talk_guy state 0x5a: introduced, no member with status >= 0x80 -> farewell blocks 35, 43, 52 by stage"
+ },
+ {
+  "ref": "1:39",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Fritillaria's goodbye on Leave at stage 2 (Underground until Area B), once your party has been introduced to Guy's party, when he was the greeting's speaker. Any alignment. It plays even when someone in your party is dead: he has no dead-member version.",
+  "evidence": "talk_guy state 0x5a: introduced, stage 2, talk_speaker 4 -> block 44 (talk_block ',') with no dead check"
+ },
+ {
+  "ref": "1:40",
+  "note": "Farewells",
+  "verdict": "right",
+  "actual": "Lilia's goodbye on Leave at stage 3 (Area B on), once your party has been introduced to Guy's party, when she was the greeting's speaker and nobody in your party is dead, ashes or lost. Any alignment. With a dead member, Lychee's 1:44 plays in her place (see 1:45).",
+  "evidence": "talk_guy state 0x5a: introduced, stage 3, talk_speaker 4, no dead member -> block 54 (load 12, say 40)"
+ },
+ {
+  "ref": "1:41",
+  "note": "Farewells when one of yours is dead or lost",
+  "verdict": "right",
+  "actual": "Guy's goodbye on Leave once your party has been introduced to Guy's party, when Guy was the greeting's speaker and someone in your party is dead, ashes or lost. {ff12} is the first such member in party order. Any alignment, any stage.",
+  "evidence": "talk_guy state 0x5a: introduced, first member with status > 0x7f copied to 0x80089ac0 -> blocks 28, 36, 45"
+ },
+ {
+  "ref": "1:42",
+  "note": "Farewells when one of yours is dead or lost",
+  "verdict": "right",
+  "actual": "Linaria's goodbye on Leave once your party has been introduced to Guy's party, when Linaria was the greeting's speaker and someone in your party is dead, ashes or lost. {ff12} is the first such member in party order. Any alignment, any stage.",
+  "evidence": "talk_guy state 0x5a: introduced, first member with status > 0x7f copied to 0x80089ac0 -> blocks 30, 38, 47"
+ },
+ {
+  "ref": "1:43",
+  "note": "Farewells when one of yours is dead or lost",
+  "verdict": "right",
+  "actual": "Alstron's goodbye on Leave once your party has been introduced to Guy's party, when Alstron was the greeting's speaker and someone in your party is dead, ashes or lost. {ff12} is the first such member in party order. Any alignment, any stage.",
+  "evidence": "talk_guy state 0x5a: introduced, first member with status > 0x7f copied to 0x80089ac0 -> blocks 32, 40, 49"
+ },
+ {
+  "ref": "1:44",
+  "note": "Farewells when one of yours is dead or lost",
+  "verdict": "incomplete",
+  "actual": "Lychee's goodbye on Leave once your party has been introduced to Guy's party, when someone in your party is dead, ashes or lost; {ff12} is the first such member. It plays when Lychee was the greeting's speaker, and also at stage 3 when Lilia was: Lilia's dead-member slot holds Lychee's portrait and this line instead of Lilia's own 1:45 (an original-game slip). So after Lilia greets, Lychee's face pops up to say goodbye.",
+  "evidence": "talk_guy state 0x5a: introduced, dead member -> blocks 34/42/51 (Lychee), and block 53 for talk_speaker 4 at stage 3 (load 3, say 44)"
+ },
+ {
+  "ref": "1:45",
+  "note": "Farewells when one of yours is dead or lost",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. It's Lilia's dead-member goodbye, but her farewell slot for that case (stage 3, Lilia was the speaker, someone in your party dead) holds Lychee's 1:44 with Lychee's face instead, so no script uses 1:45. An original-game slip; it is not one of the patch's fixes.",
+  "evidence": "farewell array 0x800a22a0 block 53 = load 3, say 44 (block 54 = Lilia's 1:40); no script or store uses 45 (C-talk-lines: not found)"
+ },
+ {
+  "ref": "1:46",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Linaria's ordinary greeting (one of 1:46-48 at random), not a reaction to anything. It plays when your party has been introduced to Guy's party and has no Evil member, and Linaria is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later). It needs at least one member who isn't a tavern recruit (a character with a special portrait), and a party that isn't made up only of boys aged 10-19 (1:51) or only of girls aged 10-19 (1:52). An all-recruit party gets 1:49 instead.",
+  "evidence": "Guy variant 0x800bd898: some member portrait == 0, not all male 10-19, not all female 10-19 -> talk_str_a = 0x2e + rand_upto(2)"
+ },
+ {
+  "ref": "1:48",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Linaria's ordinary greeting (one of 1:46-48 at random), not a reaction to anything. It plays when your party has been introduced to Guy's party and has no Evil member, and Linaria is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later). It needs at least one member who isn't a tavern recruit, and a party that isn't only boys aged 10-19 (1:51) or only girls aged 10-19 (1:52).",
+  "evidence": "Guy variant 0x800bd898: talk_str_a = 0x2e + rand_upto(2) = 0x30"
+ },
+ {
+  "ref": "1:49",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Linaria's remark when every member of your party is a tavern recruit (a ready-made character with a special portrait, not one you created): \"the ones left out\" are those recruits. It plays when your party has been introduced to Guy's party and has no Evil member, and Linaria is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later).",
+  "evidence": "Guy variant 0x800bd898: no member with portrait == 0 -> talk_str_a 0x31 (the alternative random branch needs bVar8 == 7, which can't happen)"
+ },
+ {
+  "ref": "1:50",
+  "note": "Greetings that react to your party",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. It's meant for a party with Good, Neutral and Evil members, but Linaria's alignment check never records an Evil member (the test for Evil compares with Good's value, 0, a second time), so the all-three-alignments case is never seen. An original-game bug; parties that would get it get 1:46-48 or 1:49 instead.",
+  "evidence": "Guy variant 0x800bd898: alignment loop at 0x800bd924-0x800bd950: 0 -> |1, 1 -> |2, then 'bnez v1' (0x800bd948) skips |4 for 2 (Evil); talk_str_a 0x32 needs bVar8 == 7"
+ },
+ {
+  "ref": "1:51",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Linaria's remark when every member of your party is a boy aged 10-19 (with at least one character you created, not a tavern recruit). It plays when your party has been introduced to Guy's party and has no Evil member, and Linaria is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later).",
+  "evidence": "Guy variant 0x800bd898: some portrait == 0, all present members male and 10-19 -> talk_str_a 0x33"
+ },
+ {
+  "ref": "1:52",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Linaria's remark when every member of your party is a girl aged 10-19 (with at least one character you created, not a tavern recruit). It plays when your party has been introduced to Guy's party and has no Evil member, and Linaria is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later).",
+  "evidence": "Guy variant 0x800bd898: some portrait == 0, all present members female and 10-19 -> talk_str_a 0x34"
+ },
+ {
+  "ref": "1:53",
+  "note": "Greetings that react to your party",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game (and the same holds for 1:55). Alstron's plain greetings 1:53-55 are his last fallback, after a check meant to be \"the shop has every item in stock\" (1:61). That check reads one fixed stock byte, for an item numbered 0-6 (the loop index never moves), and those items all have unlimited stock, so the check always passes and 1:61 is his default greeting instead. An original-game bug.",
+  "evidence": "Guy variant 0x800bdc08: loop at 0x800be044-0x800be074 reads boltac_stock[v1] with v1 fixed (the age loop's index 0-6); items 0-6 start at 0xff (unlimited, never decremented; MAIN 0x8001d570 copies item stock); local_10[7] = 1 -> fallback talk_str_a 0x3d; 0x35 + rand_upto(2) only when it's 0"
+ },
+ {
+  "ref": "1:54",
+  "note": "Greetings that react to your party",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game (and the same holds for 1:55). Alstron's plain greetings 1:53-55 are his last fallback, after a check meant to be \"the shop has every item in stock\" (1:61). That check reads one fixed stock byte, for an item numbered 0-6 (the loop index never moves), and those items all have unlimited stock, so the check always passes and 1:61 is his default greeting instead. An original-game bug.",
+  "evidence": "Guy variant 0x800bdc08: loop at 0x800be044-0x800be074 reads boltac_stock[v1] with v1 fixed (the age loop's index 0-6); items 0-6 start at 0xff (unlimited, never decremented; MAIN 0x8001d570 copies item stock); local_10[7] = 1 -> fallback talk_str_a 0x3d; 0x35 + rand_upto(2) only when it's 0"
+ },
+ {
+  "ref": "1:56",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alstron's remark when exactly one member of your party hasn't met him (a new face). It plays when your party has been introduced to Guy's party and has no Evil member, and Alstron is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), and it comes before all his other remarks.",
+  "evidence": "Guy variant 0x800bdc08: local_10[0] (members without met bit 2) == 1 -> talk_str_a 0x38 (fallback chain, first test 0x800be4e8)"
+ },
+ {
+  "ref": "1:57",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alstron's remark when two or more members of your party haven't met him. It plays when your party has been introduced to Guy's party and has no Evil member, and Alstron is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), and comes before all his other remarks.",
+  "evidence": "Guy variant 0x800bdc08: local_10[0] >= 2 -> talk_str_a 0x39"
+ },
+ {
+  "ref": "1:58",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alstron's remark when your party includes a tavern recruit (a ready-made character with a special portrait) and every member has met him. It plays when your party has been introduced to Guy's party and has no Evil member, and Alstron is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later). The name in {ff12} is meant to be the recruit's, but on the usual path the code copies the first member in your party order, recruit or not (an original-game slip; only the near-impossible all-conditions branch searches for the recruit). Guy's own line in the same greeting shares the one name buffer, so if he said 1:114 it shows this name too.",
+  "evidence": "Guy variant 0x800bdc08: local_10[1] (some portrait != 0) -> talk_str_a 0x3a; fallback name loop 0x800be554-0x800be5cc copies the first slot != -1 without testing the portrait"
+ },
+ {
+  "ref": "1:59",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alstron's remark when your party has a girl aged 10-19 ({ff12} is the first such girl). It plays when your party has been introduced to Guy's party and has no Evil member, and Alstron is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), when every member has met him and there's no tavern recruit, no member named 'A' and no member under level 10 with over 99,999 G (those remarks come first).",
+  "evidence": "Guy variant 0x800bdc08: local_10[4] (female, age 10-19) -> talk_str_a 0x3b, name of the first matching member to 0x80089ac0"
+ },
+ {
+  "ref": "1:60",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alstron's remark when a member of your party is named 'A' (the patch's Latin-grid version of the original あ); after it, each member named 'A' gets 100 G. It plays when your party has been introduced to Guy's party and has no Evil member, and Alstron is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), when every member has met him and there's no tavern recruit.",
+  "evidence": "Guy variant 0x800bdc08: local_10[2] (name 0b ff 40 after asm/joke_names.asm) -> talk_str_a 0x3c, +100 G to each match"
+ },
+ {
+  "ref": "1:61",
+  "note": "Greetings that react to your party",
+  "verdict": "wrong",
+  "actual": "Not a reaction: this is in effect Alstron's default greeting. It plays when your party has been introduced to Guy's party and has no Evil member, and Alstron is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), whenever none of his earlier remarks applies (a new face, a tavern recruit, a member named 'A', a rich low-level member, a girl aged 10-19, a young member who knows every spell, a party all aged 20-39). It was meant for when the shop has every item in stock, but that check always passes (see 1:53), so his plain greetings 1:53-55 never appear and the player hears this one instead.",
+  "evidence": "Guy variant 0x800bdc08: local_10[7] always 1 -> talk_str_a 0x3d (0x800be83c-0x800be850)"
+ },
+ {
+  "ref": "1:62",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alstron's remark when a member aged 10-19 knows every spell. It plays when your party has been introduced to Guy's party and has no Evil member, and Alstron is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), when every member has met him and there's no tavern recruit, no member named 'A', no member under level 10 with over 99,999 G and no girl aged 10-19 (a young girl gets 1:59 first).",
+  "evidence": "Guy variant 0x800bdc08: local_10[5] (age 10-19 and all spells_known bits) -> talk_str_a 0x3e"
+ },
+ {
+  "ref": "1:63",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alstron's remark when every member of your party is aged 20-39. It plays when your party has been introduced to Guy's party and has no Evil member, and Alstron is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), when none of his earlier remarks applies (a new face, a recruit, 'A', a rich low-level member, a girl or an all-spells member aged 10-19).",
+  "evidence": "Guy variant 0x800bdc08: local_10[6] (no member below 20 or above 39) -> talk_str_a 0x3f"
+ },
+ {
+  "ref": "1:64",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alstron's remark when a member under level 10 carries over 99,999 G. It plays when your party has been introduced to Guy's party and has no Evil member, and Alstron is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), when every member has met him and there's no tavern recruit and no member named 'A'.",
+  "evidence": "Guy variant 0x800bdc08: local_10[3] (level < 10 and gold > 99999) -> talk_str_a 0x40"
+ },
+ {
+  "ref": "1:65",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Lychee's ordinary greeting (one of 1:65-67 at random), not a reaction. It plays when your party has been introduced to Guy's party and has no Evil member, and Lychee is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later). It needs a Thief in your party (with none she says 1:69), a party that isn't all men or all women aged 40-59 (1:70/1:71), and no member with a name on the rude-name list (1:72).",
+  "evidence": "Guy variant 0x800be88c: no flag set in local_a8 -> talk_str_a = 0x41 + rand_upto(2)"
+ },
+ {
+  "ref": "1:67",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Lychee's ordinary greeting (one of 1:65-67 at random), not a reaction. It plays when your party has been introduced to Guy's party and has no Evil member, and Lychee is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later). It needs a Thief in your party (with none she says 1:69), a party that isn't all men or all women aged 40-59 (1:70/1:71), and no member with a name on the rude-name list (1:72).",
+  "evidence": "Guy variant 0x800be88c: no flag set in local_a8 -> talk_str_a = 0x41 + rand_upto(2)"
+ },
+ {
+  "ref": "1:68",
+  "note": "Greetings that react to your party",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. It's meant for a tavern character named 'Mule' (アイテム), but the check compares the name bytes with the list loaded signed, so the end marker never matches, and it tests the first few roster characters rather than the ones at the tavern. Left open by the patch (bugs.md 2.9).",
+  "evidence": "Guy variant 0x800be88c: 'Mule' loop 0x800bebc4/0x800bebc8 (lbu name, lb list); asm/bugfix_lychee_name_filter.asm leaves it untouched"
+ },
+ {
+  "ref": "1:69",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Lychee's remark when your party has no Thief. It plays when your party has been introduced to Guy's party and has no Evil member, and Lychee is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), and it's her first check, so any party without a Thief hears it.",
+  "evidence": "Guy variant 0x800be88c: no member with class 3 -> local_a8[1] -> talk_str_a 0x45 (the 'Mule' case before it never fires)"
+ },
+ {
+  "ref": "1:70",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Lychee's remark when every member of your party is a man aged 40-59. It plays when your party has been introduced to Guy's party and has no Evil member, and Lychee is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), if the party has a Thief (otherwise 1:69).",
+  "evidence": "Guy variant 0x800be88c: local_a8[2] (all male, age 40-59) -> talk_str_a 0x46"
+ },
+ {
+  "ref": "1:71",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Lychee's remark when every member of your party is a woman aged 40-59. It plays when your party has been introduced to Guy's party and has no Evil member, and Lychee is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), if the party has a Thief (otherwise 1:69).",
+  "evidence": "Guy variant 0x800be88c: local_a8[3] (all female, age 40-59) -> talk_str_a 0x47"
+ },
+ {
+  "ref": "1:72",
+  "note": "Lychee's version of the same joke in Guy's party (same greeting slot) / Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Lychee's reaction to a member whose name is on the rude-name list ({ff12} is the first such member; the patch made the check work and copies the name). It plays when your party has been introduced to Guy's party and has no Evil member, and Lychee is the random speaker after Guy's greeting (1 in 4 at stage 1, 1 in 5 later), only if the party has a Thief (otherwise 1:69 wins) and isn't all men or all women aged 40-59.",
+  "evidence": "Guy variant 0x800be88c: local_a8[4] -> talk_str_a 0x48 at 0x800bf108; asm/bugfix_lychee_name_filter.asm (lbu at 0x800becfc, name copy), list asm/naughty_names.asm"
+ },
+ {
+  "ref": "1:73",
+  "note": "Greetings that react to your party / Greeting, once introduced",
+  "verdict": "incomplete",
+  "actual": "Lilia's ordinary greeting, one of three at random with 1:293 and 1:294, not a reaction. It plays when your party has been introduced to Guy's party and to Lilia and has no Evil member, at stage 3 (Area B on), and Lilia is the random speaker after Guy's greeting (1 in 5), when no member has IQ below 6 and the party isn't all men or all women aged 40-59.",
+  "evidence": "Guy variant 0x800bf3b8: fallback rand_upto(2) = 2 -> talk_str_a 0x49 (0, 1 -> 0x125, 0x126)"
+ },
+ {
+  "ref": "1:74",
+  "note": "Greetings that react to your party / Greeting, a member with low IQ (also 3:47)",
+  "verdict": "right",
+  "actual": "Lilia's remark when a member of your party has IQ below 6; it's her first check. It plays when your party has been introduced to Guy's party and to Lilia and has no Evil member, at stage 3 (Area B on), and Lilia is the random speaker after Guy's greeting (1 in 5).",
+  "evidence": "Guy variant 0x800bf3b8: some member stats[1] < 6 -> talk_str_a 0x4a"
+ },
+ {
+  "ref": "1:75",
+  "note": "Greetings that react to your party / Greeting, a member named 'Richguy' (also 3:48)",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. The 'Richguy' (かねもち) check loads the list signed, so the end marker never matches, and it tests the first roster characters instead of the ones waiting at the tavern (bugs.md 2.9, left open).",
+  "evidence": "Guy variant 0x800bf3b8: name loop 0x800bf5d4/0x800bf5d8 (lbu name, lb list); bVar13 never set -> talk_str_a 0x4b unreachable"
+ },
+ {
+  "ref": "1:76",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Lilia's remark when every member of your party is a man aged 40-59 (and nobody has IQ below 6, which gets 1:74 first). It plays when your party has been introduced to Guy's party and to Lilia and has no Evil member, at stage 3 (Area B on), and Lilia is the random speaker after Guy's greeting (1 in 5).",
+  "evidence": "Guy variant 0x800bf3b8: all male, age 40-59 -> talk_str_a 0x4c"
+ },
+ {
+  "ref": "1:77",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Lilia's remark when every member of your party is a woman aged 40-59 (and nobody has IQ below 6). It plays when your party has been introduced to Guy's party and to Lilia and has no Evil member, at stage 3 (Area B on), and Lilia is the random speaker after Guy's greeting (1 in 5).",
+  "evidence": "Guy variant 0x800bf3b8: all female, age 40-59 -> talk_str_a 0x4d"
+ },
+ {
+  "ref": "1:78",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Fritillaria's remark when a member of your party has over 10,000 kills. It plays when your party has been introduced to Guy's party and to Fritillaria and has no Evil member, at stage 2 (Underground until Area B), and he's the random speaker after Guy's greeting (1 in 5). If someone also has over 10 deaths, it's 50/50 with 1:79.",
+  "evidence": "Guy variant 0x800bf174: kills > 10000 -> talk_str_a 0x4e (with deaths > 10 too: 0x4e + rand_upto(1))"
+ },
+ {
+  "ref": "1:79",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Fritillaria's remark when a member of your party has died more than 10 times; {ff12} is the first such member. It plays when your party has been introduced to Guy's party and to Fritillaria and has no Evil member, at stage 2 (Underground until Area B), and he's the random speaker after Guy's greeting (1 in 5). If someone also has over 10,000 kills, it's 50/50 with 1:78, and on that path the name isn't copied, so {ff12} shows whatever name was left in the buffer (often from Guy's 1:114, or an earlier talk). That's an original-game slip in Guy's party's copy; the patch fixed only Zaril's party's version (5:17).",
+  "evidence": "Guy variant 0x800bf174: deaths > 10 only -> talk_str_a 0x4f + name copy; both -> 0x800bf22c rand_upto(1) + 0x4e, no copy; asm/bugfix_fritillaria_corpse.asm patches 0x800dba44 only"
+ },
+ {
+  "ref": "1:80",
+  "note": "The Jail Ogre rescue",
+  "verdict": "right",
+  "actual": "A fixed meeting in Area A (basement 4, E19 N13), which comes up every time you step there while Guy's party is jailed (from your first trip into Area A until you give the Ruby Slippers or first reach Area D). Guy is alone (\"I'm the only one still alive\"). He opens with this if anyone in your party has met Guy (1:81 if nobody has), then the bottom bar asks 1:82.",
+  "evidence": "handler 9 talk_scene_guy_slippers 0x800c0b68: some member met_bits[0] & 1 -> talk_str_b 0x50, else 0x51; fixed meeting 9 needs npc_flags bit 7 (A-maze.md section 8; set at first Area A entry, cleared on giving or at first Area D entry, MAZE 0x800a45b0)"
+ },
+ {
+  "ref": "1:81",
+  "note": "The Jail Ogre rescue",
+  "verdict": "right",
+  "actual": "A fixed meeting in Area A (basement 4, E19 N13), which comes up every time you step there while Guy's party is jailed (from your first trip into Area A until you give the Ruby Slippers or first reach Area D). Guy is alone (\"I'm the only one still alive\"). He opens with this (\"Man with a greatsword\") if nobody in your party has met Guy (1:80 if someone has), then the bottom bar asks 1:82.",
+  "evidence": "handler 9: no member met Guy -> talk_str_b 0x51"
+ },
+ {
+  "ref": "1:82",
+  "note": "The Jail Ogre rescue",
+  "verdict": "right",
+  "actual": "The yes/no question in the bottom bar after Guy's request (1:80 or 1:81) in the Ruby Slippers scene. Yes with the slippers in a pack gives 1:85, yes without them 1:84, no (or cancel) 1:83.",
+  "evidence": "handler 9 script: say talk_str_b, bar 82; yes/no in state 10"
+ },
+ {
+  "ref": "1:83",
+  "note": "The Jail Ogre rescue",
+  "verdict": "right",
+  "actual": "Guy's answer when you choose No (or cancel) at 1:82 in the Ruby Slippers scene. The scene ends, and comes up again the next time you step on that square while his party is still jailed.",
+  "evidence": "handler 9 state 10: cursor 1 or cancel -> talk_str_b 0x53, state 0xf"
+ },
+ {
+  "ref": "1:84",
+  "note": "The Jail Ogre rescue",
+  "verdict": "right",
+  "actual": "Guy's answer when you choose Yes at 1:82 but nobody in your party carries the Ruby Slippers. The scene comes up again next time while his party is still jailed.",
+  "evidence": "handler 9: yes, no pack slot & 0x1ff == 0x11e -> talk_str_b 0x54"
+ },
+ {
+  "ref": "1:85",
+  "note": "The Jail Ogre rescue",
+  "verdict": "right",
+  "actual": "Guy's thanks when you choose Yes at 1:82 and someone carries the Ruby Slippers: they're taken from the first member who has them, his party is free (it can be met at random again), and the narration 1:303 follows. The money comes later: the next meeting with Guy's party opens with 1:104 and 10,000 G.",
+  "evidence": "handler 9: item 0x11e removed, npc_flags &= ~0x80, flag 20 (met_bits[2] 0x10) set on all, state 0x14 (say 85, then say2 303)"
+ },
+ {
+  "ref": "1:86",
+  "note": "Guy's altar warning",
+  "verdict": "right",
+  "actual": "Guy's warning about the altar statue at a fixed meeting in the Underground (basement 3, E22 N12), at his stage 2, once per game. Guy is alone. He says this if anyone in your party has met him; strangers get 1:295. It's skipped if you reach Area X first.",
+  "evidence": "handler 8 talk_scene_guy_statue_b 0x800c08d0: some member met Guy -> talk_str_b 0x56, else 0x127; sets npc_flags bit 15 (also set by handler 9 and at first Area X entry)"
+ },
+ {
+  "ref": "1:87",
+  "note": "Guy's altar warning",
+  "verdict": "right",
+  "actual": "Guy's warning about the altar statue at a fixed meeting on the Shrine's 1st floor (E11 N8), at his stage 1, once per game, for a party in which nobody has met Guy (for instance new characters after another party had the Shrine-door scene). It only plays because of the patch: the original showed the trap line 1:89 here by mistake. Skipped if you reach the Underground first.",
+  "evidence": "handler 7 talk_scene_guy_statue_a 0x800c064c: no member met Guy -> talk_str_b 0x57 (asm/bugfix_guy_statue_line.asm at 0x800c0814; was 0x59); npc_flags bit 17"
+ },
+ {
+  "ref": "1:88",
+  "note": "Guy's altar warning",
+  "verdict": "right",
+  "actual": "Guy's warning about the altar statue at a fixed meeting on the Shrine's 1st floor (E11 N8), at his stage 1, once per game, if anyone in your party has met Guy (strangers get 1:87). Guy is alone. Skipped if you reach the Underground first.",
+  "evidence": "handler 7: some member met Guy -> talk_str_b 0x58"
+ },
+ {
+  "ref": "1:89",
+  "note": "Guy resting outside a trap room",
+  "verdict": "right",
+  "actual": "The middle line of Guy's \"just taking a breather\" scene for a party in which nobody has met Guy (1:296, this, 1:90): a fixed meeting in Area C (basement 4, E7 N2), once per game, skipped if you reach Area D first. With the patch this is its only use; the original also showed it by mistake at the Shrine statue warning (handler 7).",
+  "evidence": "handler 10 talk_scene_guy_trap 0x800c12f4: nobody met Guy -> block 1 (0x800a2228: 296, 89, 90); asm/bugfix_guy_statue_line.asm moved handler 7 to 1:87"
+ },
+ {
+  "ref": "1:90",
+  "note": "Guy resting outside a trap room",
+  "verdict": "right",
+  "actual": "The last line of Guy's \"just taking a breather\" scene for a party in which nobody has met Guy (after 1:296 and 1:89), a fixed meeting in Area C, basement 4, once per game. The meeting ends after it.",
+  "evidence": "handler 10: block 1 (296, 89, 90), ends with close"
+ },
+ {
+  "ref": "1:91",
+  "note": "Guy resting outside a trap room",
+  "verdict": "right",
+  "actual": "The first line of Guy's \"just taking a breather\" scene (1:91-93) for a party in which someone has met Guy: a fixed meeting in Area C (basement 4, E7 N2), at his stage 3, once per game, skipped if you reach Area D first. Guy is alone; the meeting ends after 1:93.",
+  "evidence": "handler 10: some member met Guy -> block 0 (91, 92, 93), close; npc_flags bit 8"
+ },
+ {
+  "ref": "1:92",
+  "note": "Guy resting outside a trap room",
+  "verdict": "right",
+  "actual": "The middle line of Guy's \"just taking a breather\" scene (1:91-93) for a party in which someone has met Guy: a fixed meeting in Area C (basement 4, E7 N2), at his stage 3, once per game, skipped if you reach Area D first. Guy is alone; the meeting ends after 1:93.",
+  "evidence": "handler 10: some member met Guy -> block 0 (91, 92, 93), close; npc_flags bit 8"
+ },
+ {
+  "ref": "1:93",
+  "note": "Guy resting outside a trap room",
+  "verdict": "right",
+  "actual": "The last line of Guy's \"just taking a breather\" scene (1:91-93) for a party in which someone has met Guy: a fixed meeting in Area C (basement 4, E7 N2), at his stage 3, once per game, skipped if you reach Area D first. Guy is alone; the meeting ends after 1:93.",
+  "evidence": "handler 10: some member met Guy -> block 0 (91, 92, 93), close; npc_flags bit 8"
+ },
+ {
+  "ref": "1:94",
+  "note": "Guy goes Evil, then Good again",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game: Guy's party never becomes Evil (see 1:1). It's greeting block 0, which needs Guy's party Evil and not Good, a party that suits that alignment, has met Guy and had the first meeting.",
+  "evidence": "greet_guy: (greet_flags & 0xc38) == 0x428 and compatible -> block 0; bit 10 is never set (MAZE 0x800a47ec)"
+ },
+ {
+  "ref": "1:95",
+  "note": "Guy goes Evil, then Good again",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. This \"we're Good again\" exchange (1:95-97) is greeting block 1, and no code picks block 1: the greeting picker returns 0 and 2-42 only, and handler 6 (the only other user of the array) plays whatever the picker returns. Guy's party never turns Evil in the first place (see 1:1).",
+  "evidence": "greet_guy 0x800b9ed0 never returns 1 (all return values read in the decompile); talk_guy state 0 and handler 6 take talk_block from greet_guy"
+ },
+ {
+  "ref": "1:96",
+  "note": "Guy goes Evil, then Good again",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. This \"we're Good again\" exchange (1:95-97) is greeting block 1, and no code picks block 1: the greeting picker returns 0 and 2-42 only, and handler 6 (the only other user of the array) plays whatever the picker returns. Guy's party never turns Evil in the first place (see 1:1).",
+  "evidence": "greet_guy 0x800b9ed0 never returns 1 (all return values read in the decompile); talk_guy state 0 and handler 6 take talk_block from greet_guy"
+ },
+ {
+  "ref": "1:97",
+  "note": "Guy goes Evil, then Good again",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. This \"we're Good again\" exchange (1:95-97) is greeting block 1, and no code picks block 1: the greeting picker returns 0 and 2-42 only, and handler 6 (the only other user of the array) plays whatever the picker returns. Guy's party never turns Evil in the first place (see 1:1).",
+  "evidence": "greet_guy 0x800b9ed0 never returns 1 (all return values read in the decompile); talk_guy state 0 and handler 6 take talk_block from greet_guy"
+ },
+ {
+  "ref": "1:98",
+  "note": "The maze changes",
+  "verdict": "right",
+  "actual": "The first line of Guy's party's reaction to the maze change (the walls turned to metal), as the greeting of your first meeting with them after it, once per game, when nobody in your party has met Guy (so the tags are unnamed); 1:101-103 are the named version. Guy, then Lychee, then Guy, and the meeting ends right after (no menu).",
+  "evidence": "greet_guy: story_flags bit 10 set, oneshot_flags bit 1 clear (sets it), met Guy clear -> block 2; block ends with close"
+ },
+ {
+  "ref": "1:99",
+  "note": "The maze changes",
+  "verdict": "right",
+  "actual": "The second line of Guy's party's reaction to the maze change (the walls turned to metal), as the greeting of your first meeting with them after it, once per game, when nobody in your party has met Guy (so the tags are unnamed); 1:101-103 are the named version. Guy, then Lychee, then Guy, and the meeting ends right after (no menu).",
+  "evidence": "greet_guy: story_flags bit 10 set, oneshot_flags bit 1 clear (sets it), met Guy clear -> block 2; block ends with close"
+ },
+ {
+  "ref": "1:100",
+  "note": "The maze changes",
+  "verdict": "right",
+  "actual": "The last line of Guy's party's reaction to the maze change (the walls turned to metal), as the greeting of your first meeting with them after it, once per game, when nobody in your party has met Guy (so the tags are unnamed); 1:101-103 are the named version. Guy, then Lychee, then Guy, and the meeting ends right after (no menu).",
+  "evidence": "greet_guy: story_flags bit 10 set, oneshot_flags bit 1 clear (sets it), met Guy clear -> block 2; block ends with close"
+ },
+ {
+  "ref": "1:101",
+  "note": "The maze changes",
+  "verdict": "right",
+  "actual": "The first line of Guy's party's reaction to the maze change (the walls turned to metal), as the greeting of your first meeting with them after it, once per game, when someone in your party has met Guy; 1:98-100 are the unnamed version. Guy, then Lychee, then Guy, and the meeting ends right after (no menu).",
+  "evidence": "greet_guy: story_flags bit 10 set, oneshot_flags bit 1 clear (sets it), met Guy set -> block 3; block ends with close"
+ },
+ {
+  "ref": "1:102",
+  "note": "The maze changes",
+  "verdict": "right",
+  "actual": "The second line of Guy's party's reaction to the maze change (the walls turned to metal), as the greeting of your first meeting with them after it, once per game, when someone in your party has met Guy; 1:98-100 are the unnamed version. Guy, then Lychee, then Guy, and the meeting ends right after (no menu).",
+  "evidence": "greet_guy: story_flags bit 10 set, oneshot_flags bit 1 clear (sets it), met Guy set -> block 3; block ends with close"
+ },
+ {
+  "ref": "1:103",
+  "note": "The maze changes",
+  "verdict": "right",
+  "actual": "The last line of Guy's party's reaction to the maze change (the walls turned to metal), as the greeting of your first meeting with them after it, once per game, when someone in your party has met Guy; 1:98-100 are the unnamed version. Guy, then Lychee, then Guy, and the meeting ends right after (no menu).",
+  "evidence": "greet_guy: story_flags bit 10 set, oneshot_flags bit 1 clear (sets it), met Guy set -> block 3; block ends with close"
+ },
+ {
+  "ref": "1:104",
+  "note": "The Jail Ogre rescue",
+  "verdict": "incomplete",
+  "actual": "Not part of the rescue scene: it's the greeting at a later meeting with Guy's party after you gave him the Ruby Slippers (1:85). It plays when someone in your party was there when the slippers were given, someone has had the first meeting with Guy's party, and nobody present has had this thank-you yet; only the maze-change greeting comes before it. {ff12} is the first member in your party order, and that member gets the 10,000 G. Then the usual menu follows.",
+  "evidence": "greet_guy: (greet_flags & 0xe) == 10 -> block 4 (say -2 camp_char 104, gold 10000), sets flag 23 on all; talk_guy state 0 sets camp_char to the first member"
+ },
+ {
+  "ref": "1:105",
+  "note": "The sealed door",
+  "verdict": "right",
+  "actual": "The first line of the sealed-door talk (1:105-112, Guy and Alstron): the fixed meeting at the Shrine door on the Grounds, once per game, usually your first meeting with Guy's party. It plays straight after the greeting (normally 1:0) and the stage-1 introductions, with no Talk press. The scene is skipped for good if you get into the Shrine before meeting them there.",
+  "evidence": "handler 6 talk_scene_guy_tablet 0x800bff60: greet_guy block, introduction block by stage (0x800a1f44), then the script at 0x800a219c (105-112, close); sets npc_flags bit 21 (also set at first entry to areas 1-4)"
+ },
+ {
+  "ref": "1:106",
+  "note": "The sealed door",
+  "verdict": "right",
+  "actual": "The 2nd line of the sealed-door talk (1:105-112, Guy and Alstron): the fixed meeting at the Shrine door on the Grounds, once per game, usually your first meeting with Guy's party. It plays straight after the greeting (normally 1:0) and the stage-1 introductions, with no Talk press. The scene is skipped for good if you get into the Shrine before meeting them there.",
+  "evidence": "handler 6 talk_scene_guy_tablet 0x800bff60: greet_guy block, introduction block by stage (0x800a1f44), then the script at 0x800a219c (105-112, close); sets npc_flags bit 21 (also set at first entry to areas 1-4)"
+ },
+ {
+  "ref": "1:107",
+  "note": "The sealed door",
+  "verdict": "right",
+  "actual": "The 3rd line of the sealed-door talk (1:105-112, Guy and Alstron): the fixed meeting at the Shrine door on the Grounds, once per game, usually your first meeting with Guy's party. It plays straight after the greeting (normally 1:0) and the stage-1 introductions, with no Talk press. The scene is skipped for good if you get into the Shrine before meeting them there.",
+  "evidence": "handler 6 talk_scene_guy_tablet 0x800bff60: greet_guy block, introduction block by stage (0x800a1f44), then the script at 0x800a219c (105-112, close); sets npc_flags bit 21 (also set at first entry to areas 1-4)"
+ },
+ {
+  "ref": "1:108",
+  "note": "The sealed door",
+  "verdict": "right",
+  "actual": "The 4th line of the sealed-door talk (1:105-112, Guy and Alstron): the fixed meeting at the Shrine door on the Grounds, once per game, usually your first meeting with Guy's party. It plays straight after the greeting (normally 1:0) and the stage-1 introductions, with no Talk press. The scene is skipped for good if you get into the Shrine before meeting them there.",
+  "evidence": "handler 6 talk_scene_guy_tablet 0x800bff60: greet_guy block, introduction block by stage (0x800a1f44), then the script at 0x800a219c (105-112, close); sets npc_flags bit 21 (also set at first entry to areas 1-4)"
+ },
+ {
+  "ref": "1:109",
+  "note": "The sealed door",
+  "verdict": "right",
+  "actual": "The 5th line of the sealed-door talk (1:105-112, Guy and Alstron): the fixed meeting at the Shrine door on the Grounds, once per game, usually your first meeting with Guy's party. It plays straight after the greeting (normally 1:0) and the stage-1 introductions, with no Talk press. The scene is skipped for good if you get into the Shrine before meeting them there.",
+  "evidence": "handler 6 talk_scene_guy_tablet 0x800bff60: greet_guy block, introduction block by stage (0x800a1f44), then the script at 0x800a219c (105-112, close); sets npc_flags bit 21 (also set at first entry to areas 1-4)"
+ },
+ {
+  "ref": "1:110",
+  "note": "The sealed door",
+  "verdict": "right",
+  "actual": "The 6th line of the sealed-door talk (1:105-112, Guy and Alstron): the fixed meeting at the Shrine door on the Grounds, once per game, usually your first meeting with Guy's party. It plays straight after the greeting (normally 1:0) and the stage-1 introductions, with no Talk press. The scene is skipped for good if you get into the Shrine before meeting them there.",
+  "evidence": "handler 6 talk_scene_guy_tablet 0x800bff60: greet_guy block, introduction block by stage (0x800a1f44), then the script at 0x800a219c (105-112, close); sets npc_flags bit 21 (also set at first entry to areas 1-4)"
+ },
+ {
+  "ref": "1:111",
+  "note": "The sealed door",
+  "verdict": "right",
+  "actual": "The 7th line of the sealed-door talk (1:105-112, Guy and Alstron): the fixed meeting at the Shrine door on the Grounds, once per game, usually your first meeting with Guy's party. It plays straight after the greeting (normally 1:0) and the stage-1 introductions, with no Talk press. The scene is skipped for good if you get into the Shrine before meeting them there.",
+  "evidence": "handler 6 talk_scene_guy_tablet 0x800bff60: greet_guy block, introduction block by stage (0x800a1f44), then the script at 0x800a219c (105-112, close); sets npc_flags bit 21 (also set at first entry to areas 1-4)"
+ },
+ {
+  "ref": "1:112",
+  "note": "The sealed door",
+  "verdict": "right",
+  "actual": "The last line of the sealed-door talk (1:105-112, Guy and Alstron): the fixed meeting at the Shrine door on the Grounds, once per game, usually your first meeting with Guy's party. It plays straight after the greeting (normally 1:0) and the stage-1 introductions, with no Talk press. The scene is skipped for good if you get into the Shrine before meeting them there. The meeting ends after it: this scene has no Talk/Fight/Leave menu.",
+  "evidence": "handler 6 talk_scene_guy_tablet 0x800bff60: greet_guy block, introduction block by stage (0x800a1f44), then the script at 0x800a219c (105-112, close); sets npc_flags bit 21 (also set at first entry to areas 1-4)"
+ },
+ {
+  "ref": "1:113",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Guy's greeting to a party that has been introduced to his party and has no Evil member, when someone present hasn't met Guy (a new member). With a tavern recruit also present it's 50/50 with 1:114. Alone or followed by a member's line; pressing Talk then plays the patch's re-introduction (1:134-139).",
+  "evidence": "FUN_800bd4a4: some member without met bit 0 -> talk_str_b 0x71 (no recruit), or 0x71 + rand_upto(1) (recruit present); greet_guy blocks 23-30 (compatible, introduced)"
+ },
+ {
+  "ref": "1:114",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Guy's greeting to a party that has been introduced to his party and has no Evil member, when it includes a tavern recruit (a ready-made character with a special portrait): always when everyone has met Guy, otherwise 50/50 with 1:113. {ff12} is the first recruit in party order, but the name buffer is shared, so if the second speaker's line also names someone (Alstron's 1:58 or 1:59, Fritillaria's 1:79, Lychee's 1:72), Guy's line shows that name instead.",
+  "evidence": "FUN_800bd4a4: first member with portrait != 0 named to 0x80089ac0 -> talk_str_b 0x72; the member variant runs afterwards in greet_guy and may overwrite 0x80089ac0"
+ },
+ {
+  "ref": "1:115",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Guy opens them (as \"Man with a greatsword\"). Guy's party's introductions, under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows). Same in all three stage versions.",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds)"
+ },
+ {
+  "ref": "1:116",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Alstron introduces himself (still \"Tall man\" in the tag). Guy's party's introductions, under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows). Same in all three stage versions.",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds)"
+ },
+ {
+  "ref": "1:117",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Linaria introduces herself. Guy's party's introductions, under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows). Same in all three stage versions.",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds)"
+ },
+ {
+  "ref": "1:118",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Alstron introduces Lychee. Guy's party's introductions, under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows). Same in all three stage versions.",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds)"
+ },
+ {
+  "ref": "1:119",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Lychee introduces herself. Guy's party's introductions, under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows). Same in all three stage versions.",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds)"
+ },
+ {
+  "ref": "1:120",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Alstron introducing Fritillaria as their newest member: only in the stage-2 version of the introductions (Underground until Area B, while Fritillaria is in Guy's party), right after Lychee's 1:119 and before Fritillaria's 1:121. Part of the introductions, under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows). (The Shrine-door scene is always stage 1, so there it's never reached.)",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds); block 1: say 120, show 14, say 121"
+ },
+ {
+  "ref": "1:121",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Fritillaria's self-introduction, at stage 2 only, in two places. (1) In the stage-2 introductions on Talk, after Alstron's 1:120. (2) As part of a greeting: a party that has already been introduced to Guy's party but not to Fritillaria, with no Evil member, meets them at stage 2. Guy greets, then Fritillaria says 1:12 (\"Short man: ...Don't you know who I am?\") and then this, without any Talk press or bar line. (A party with an Evil member gets his 1:140 there instead.)",
+  "evidence": "introductions block 1; greet_guy block 25 (compatible, introduced, met-Fritillaria bit clear): say 12, say 121, sets met bit 14"
+ },
+ {
+  "ref": "1:122",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Alstron introducing Lilia as their newest member: only in the stage-3 version of the introductions (Area B on), right after Lychee's 1:119 and before Lilia's 1:123. Part of the introductions, under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead).",
+  "evidence": "talk_guy introductions block 2: say 122, show 12, say 123 (handler 6's copy has 120 here, but it only runs at stage 1)"
+ },
+ {
+  "ref": "1:123",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Lilia's self-introduction, at stage 3 only, in two places. (1) In the stage-3 introductions on Talk, after Alstron's 1:122. (2) As part of a greeting: a party that has already been introduced to Guy's party but has never met Lilia, with no Evil member, meets them at stage 3. Guy greets, then Lilia says 1:13 (\"Green-haired elf: ...Don't be mean just 'cause our alignments differ\") and then this, with no Talk press. (A party with an Evil member gets her 1:141 there instead.)",
+  "evidence": "introductions block 2; greet_guy block 28 (compatible, introduced, met-Lilia bit clear): say 13, say 123, sets met bit 12"
+ },
+ {
+  "ref": "1:124",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Guy's \"the leader here is me\" (the closing banter, 1:124-127), which ends every version of the introductions. The introductions play under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows).",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds)"
+ },
+ {
+  "ref": "1:125",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Alstron's reply in the closing banter (1:124-127), which ends every version of the introductions. The introductions play under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows).",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds)"
+ },
+ {
+  "ref": "1:126",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Guy's aside in the closing banter (1:124-127), which ends every version of the introductions. The introductions play under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows).",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds)"
+ },
+ {
+  "ref": "1:127",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Alstron's last word in the closing banter (1:124-127), which ends every version of the introductions. The introductions play under the bottom-bar line \"We asked them who they were.\" They play on the first Talk press with a party in which nobody has met Guy (with the patch; if only some have, the short re-introduction 1:134-139 plays instead), and, with no Talk press, in the Shrine-door scene on the Grounds right after the first greeting (then the sealed-door talk follows).",
+  "evidence": "talk_guy state 0x1e -> introductions array (sp+0x3768) block 0/1/2 by stage; asm/bugfix_reintroductions.asm hook 0x800b62f8 (all unmet -> these blocks); handler 6 copy at 0x800a1f44, run at stage 1 only (the Grounds)"
+ },
+ {
+  "ref": "1:128",
+  "note": "Introductions / Introductions: the second line-up, unused",
+  "verdict": "right",
+  "actual": "Never plays, in the original or the patched game, as the note says. It's part of a second Guy-party line-up (1:128-133) that no code uses; the re-introduction the patch reopened uses 1:134-139, and Chris left 1:128-133 unused (2026-10-11).",
+  "evidence": "C-talk-lines: not found; bugs.md 2.3: 1:128-133 stay unplaced"
+ },
+ {
+  "ref": "1:129",
+  "note": "Introductions / Introductions: the second line-up, unused",
+  "verdict": "right",
+  "actual": "Never plays, in the original or the patched game, as the note says. It's part of a second Guy-party line-up (1:128-133) that no code uses; the re-introduction the patch reopened uses 1:134-139, and Chris left 1:128-133 unused (2026-10-11).",
+  "evidence": "C-talk-lines: not found; bugs.md 2.3: 1:128-133 stay unplaced"
+ },
+ {
+  "ref": "1:130",
+  "note": "Introductions",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. It's part of a second Guy-party line-up (1:128-133) that no code uses; the introductions that do play are 1:115-127, the patch's re-introduction is 1:134-139, and Fritillaria's own self-introductions are 1:121 and 1:140. Chris left 1:128-133 unused (2026-10-11).",
+  "evidence": "C-talk-lines: not found; bugs.md 2.3: 1:128-133 stay unplaced"
+ },
+ {
+  "ref": "1:131",
+  "note": "Introductions / Introductions: the second line-up, unused",
+  "verdict": "right",
+  "actual": "Never plays, in the original or the patched game, as the note says. It's part of a second Guy-party line-up (1:128-133) that no code uses; the re-introduction the patch reopened uses 1:134-139, and Chris left 1:128-133 unused (2026-10-11).",
+  "evidence": "C-talk-lines: not found; bugs.md 2.3: 1:128-133 stay unplaced"
+ },
+ {
+  "ref": "1:132",
+  "note": "Introductions",
+  "verdict": "wrong",
+  "actual": "Never plays, in the original or the patched game. It's part of a second Guy-party line-up (1:128-133) that no code uses; the introductions that do play are 1:115-127, the patch's re-introduction is 1:134-139, and Fritillaria's own self-introductions are 1:121 and 1:140. Chris left 1:128-133 unused (2026-10-11).",
+  "evidence": "C-talk-lines: not found; bugs.md 2.3: 1:128-133 stay unplaced"
+ },
+ {
+  "ref": "1:134",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Part of Guy's party's short re-introduction, which only plays because of the patch: you press Talk with a party in which some members have met Guy and some haven't (new members). It runs under the bar line \"We asked them who they were.\" as Guy 1:134, Alstron 1:135, Linaria 1:136, then Lychee 1:137, 1:138, 1:139, the same at every stage (Fritillaria and Lilia don't appear). The newcomers are then marked as having met the four. In the original game the full introductions played again instead.",
+  "evidence": "asm/bugfix_reintroductions.asm guy_reintro_script (bar 302; 134; 135; 136; 137, 138, 139), chosen at hook 0x800b62f8 when the unmet count is above 0 and below the party size"
+ },
+ {
+  "ref": "1:135",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Part of Guy's party's short re-introduction, which only plays because of the patch: you press Talk with a party in which some members have met Guy and some haven't (new members). It runs under the bar line \"We asked them who they were.\" as Guy 1:134, Alstron 1:135, Linaria 1:136, then Lychee 1:137, 1:138, 1:139, the same at every stage (Fritillaria and Lilia don't appear). The newcomers are then marked as having met the four. In the original game the full introductions played again instead.",
+  "evidence": "asm/bugfix_reintroductions.asm guy_reintro_script (bar 302; 134; 135; 136; 137, 138, 139), chosen at hook 0x800b62f8 when the unmet count is above 0 and below the party size"
+ },
+ {
+  "ref": "1:136",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Part of Guy's party's short re-introduction, which only plays because of the patch: you press Talk with a party in which some members have met Guy and some haven't (new members). It runs under the bar line \"We asked them who they were.\" as Guy 1:134, Alstron 1:135, Linaria 1:136, then Lychee 1:137, 1:138, 1:139, the same at every stage (Fritillaria and Lilia don't appear). The newcomers are then marked as having met the four. In the original game the full introductions played again instead.",
+  "evidence": "asm/bugfix_reintroductions.asm guy_reintro_script (bar 302; 134; 135; 136; 137, 138, 139), chosen at hook 0x800b62f8 when the unmet count is above 0 and below the party size"
+ },
+ {
+  "ref": "1:137",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Part of Guy's party's short re-introduction, which only plays because of the patch: you press Talk with a party in which some members have met Guy and some haven't (new members). It runs under the bar line \"We asked them who they were.\" as Guy 1:134, Alstron 1:135, Linaria 1:136, then Lychee 1:137, 1:138, 1:139, the same at every stage (Fritillaria and Lilia don't appear). The newcomers are then marked as having met the four. In the original game the full introductions played again instead.",
+  "evidence": "asm/bugfix_reintroductions.asm guy_reintro_script (bar 302; 134; 135; 136; 137, 138, 139), chosen at hook 0x800b62f8 when the unmet count is above 0 and below the party size"
+ },
+ {
+  "ref": "1:138",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Part of Guy's party's short re-introduction, which only plays because of the patch: you press Talk with a party in which some members have met Guy and some haven't (new members). It runs under the bar line \"We asked them who they were.\" as Guy 1:134, Alstron 1:135, Linaria 1:136, then Lychee 1:137, 1:138, 1:139, the same at every stage (Fritillaria and Lilia don't appear). The newcomers are then marked as having met the four. In the original game the full introductions played again instead.",
+  "evidence": "asm/bugfix_reintroductions.asm guy_reintro_script (bar 302; 134; 135; 136; 137, 138, 139), chosen at hook 0x800b62f8 when the unmet count is above 0 and below the party size"
+ },
+ {
+  "ref": "1:139",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Part of Guy's party's short re-introduction, which only plays because of the patch: you press Talk with a party in which some members have met Guy and some haven't (new members). It runs under the bar line \"We asked them who they were.\" as Guy 1:134, Alstron 1:135, Linaria 1:136, then Lychee 1:137, 1:138, 1:139, the same at every stage (Fritillaria and Lilia don't appear). The newcomers are then marked as having met the four. In the original game the full introductions played again instead.",
+  "evidence": "asm/bugfix_reintroductions.asm guy_reintro_script (bar 302; 134; 135; 136; 137, 138, 139), chosen at hook 0x800b62f8 when the unmet count is above 0 and below the party size"
+ },
+ {
+  "ref": "1:140",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Not on Talk: it's part of a greeting. At stage 2 (Underground until Area B), a party with an Evil member that has been introduced to Guy's party but nobody in it has met Fritillaria: Guy says \"What is it?\" (1:18), then Fritillaria comes up and introduces himself with this, and everyone is marked as having met him. (The version for parties with no Evil member is 1:12 + 1:121.)",
+  "evidence": "greet_guy block 37 (incompatible, greet_flags 0x4101 == 0x4100 with 0x80 clear): say 18, show 14, say 140; sets met bit 14"
+ },
+ {
+  "ref": "1:141",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Not on Talk: it's part of a greeting. At stage 3 (Area B on), a party with an Evil member that has been introduced to Guy's party but nobody in it has met Lilia: Guy's silent \"......\" (1:19), then Lilia comes up with this, and everyone is marked as having met her. (The version for parties with no Evil member is 1:13 + 1:123.)",
+  "evidence": "greet_guy block 40 (incompatible, greet_flags 0x8101 == 0x8100 with 0x40 clear): say 19, show 12, say 141; sets met bit 12"
+ },
+ {
+  "ref": "1:142",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's healing offer, under the bar line \"We asked them for healing.\" It comes on a Talk press when everyone in your party has met Guy, someone has an ailment or HP at a fifth of max or less, and three coin flips go its way (services, healing, then Guy rather than Alstron), so about 1 Talk in 8 at most. Then you pick a member.",
+  "evidence": "talk_guy state 0x1e: rand_upto(1) != 0, hurt member, rand_upto(1) == 0, rand_upto(1) == 0 -> healing block 0 (bar 299, say 142); 13 = Alstron"
+ },
+ {
+  "ref": "1:143",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's answer when you pick a member who needs nothing (full HP and no ailment, or, with HP full, an ailment that's on neither his cure list nor his refusal list); you can pick again.",
+  "evidence": "talk_guy state 0x32: hp == max_hp and status == 0 -> block 1; also the fall-through when no case applies"
+ },
+ {
+  "ref": "1:144",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's \"I don't know the spell for that\". At stage 1 it's for any ailment (poison, paralysis, stone, death, ashes), before the 20% roll; at stage 2 for poison, stone, death or ashes; at stage 3 for stone, death or ashes. You can pick another member after it.",
+  "evidence": "talk_guy state 0x32: stage 1 status & 0x1e4 -> block 2; stage 2 & 0x1c4 -> 4; stage 3 & 0x1c0 -> 6; state 0x37 returns these to the picker"
+ },
+ {
+  "ref": "1:145",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's Dialko on a paralyzed member, at stages 2 and 3 (Underground on), after the 20% out-of-magic roll.",
+  "evidence": "talk_guy state 0x32: status & 0x20 -> block 5 (stage 2) / 7 (stage 3): say 145, cure 1"
+ },
+ {
+  "ref": "1:146",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's Latumofis on a poisoned member, at stage 3 only (Area B on), after the 20% roll.",
+  "evidence": "talk_guy state 0x32: stage 3, status & 4 -> block 8: say 146, cure 3"
+ },
+ {
+  "ref": "1:147",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy is out of magic: a 20% chance after you pick a member who needs healing (at stage 1 only once the ailment check has passed, so only for HP). The offer ends.",
+  "evidence": "talk_guy state 0x32: rand_upto(99) < 20 -> block 3"
+ },
+ {
+  "ref": "1:148",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's Dios on a member below full HP with no ailment, at stage 1 (before the Underground).",
+  "evidence": "talk_guy state 0x32: stage 1, hp < max_hp -> block 9: say 148, cure 0"
+ },
+ {
+  "ref": "1:149",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Guy's Dial on a member below full HP, at stage 2 (Underground until Area B).",
+  "evidence": "talk_guy state 0x32: stage 2, hp < max_hp -> block 10: say 149, cure 2"
+ }
+]

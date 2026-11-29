@@ -1,0 +1,884 @@
+[
+ {
+  "ref": "2:0",
+  "note": "Greetings / Greeting, first meeting (as \"Man in armor\", before you know his name)",
+  "verdict": "incomplete",
+  "actual": "Balbo's very first ordinary greeting, alone, for a party that isn't of his alignment (no Evil member, or Good and Evil with no Neutral; Balbo is always Evil in practice, see 2:92). It plays once: the first time his party is met at random, it sets a 'seen' flag on everyone present. It doesn't look at introductions, and the two fixed Shrine 3F scenes before it (the two-switch door, 2:72-78, and the thanks, 2:81, which opens his full menu) don't set that flag. So a party that took his thanks and pressed Talk has already been introduced, yet still gets this unnamed 'haven't seen your faces' line at the next meeting. The compatible version is 2:1.",
+  "evidence": "greet_balbo 0x800cbaa8: greet_flags & 3 == 0 (incompatible, talk_flags bit 2 clear) -> block 4 = show(4) face(4,0) say(0), sets talk_flags |= 2 for every member (0x800cc11c-0x800cc1b0). Handler 12 (0x800cea7c) goes straight to talk_balbo state 10 without greet_balbo. C-talk-lines' 'block 18' entry for 2:0 is a dump artifact (talk_str_a was 0 in the RAM dump)."
+ },
+ {
+  "ref": "2:1",
+  "note": "Greetings / Greeting, first meeting, a party of his alignment (as \"Man in armor\", before you know his name)",
+  "verdict": "incomplete",
+  "actual": "Balbo's opener, as 'Man in armor', for a party of his alignment (an Evil member and no Good one, or all three alignments). It's the first ordinary meeting's line (alone), like 2:0, but it also opens every later meeting until someone in your party has been introduced to him, at every stage: then a second member may follow (Alba 2:13, Rosea 2:14, Reiran 2:15 or Gaura 2:16 at stage 1; Alba, Rosea or Artemisia 2:7 at stages 2-3; Artemisia's named 2:12 if someone already knows her). As with 2:0, a party introduced at the Shrine 3F thanks scene (2:81) still gets this unnamed first-meeting line next time.",
+  "evidence": "greet_balbo: compatible and talk_flags bit 2 clear -> block 5 (0x800cc1b4-0x800cc250); compatible, Balbo not met -> blocks 14/15 (stage 1), 16/17/18 (stage 2), 19/20/21 (stage 3), all say(1) first (0x800cc564-0x800cc878)."
+ },
+ {
+  "ref": "2:2",
+  "note": "Greetings / Greeting (as \"Man in armor\", before you know his name)",
+  "verdict": "incomplete",
+  "actual": "Balbo's opener, as 'Man in armor', for a party not of his alignment (no Evil member, or Good and Evil with no Neutral), on every meeting after the first (2:0) until someone in your party has been introduced to him. Sometimes alone, sometimes followed by a second member (Alba 2:13, Rosea 2:14, Reiran 2:15 or Gaura 2:16 at stage 1; Alba, Rosea or Artemisia 2:7 at stages 2-3; Artemisia's named 2:12 if someone already knows her). The compatible party's version is 2:1.",
+  "evidence": "greet_balbo: incompatible, Balbo not met: blocks 6/7 (stage 1, rand_upto(4)), 8/9/10 (stage 2), 11/12/13 (stage 3), all say(2) first (0x800cc258-0x800cc560)."
+ },
+ {
+  "ref": "2:3",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Balbo's opening line for a party of his alignment once introduced, but only when every member has been introduced to him and every member has died at least once (the deaths count on the status screen); then it's a coin flip with 2:4. If anyone has never died, he says 2:95 'Still breathin'?' instead, so this is uncommon. A second member may follow (Alba, Rosea, Reiran or Gaura at stage 1; Alba, Rosea or Artemisia at stages 2-3).",
+  "evidence": "FUN_800ccfac (Balbo's line, talk_str_b): no member lacks met bit 4 and no member has deaths (+0xc4) == 0 -> rand_upto(1): 0 -> 3, 1 -> 4 (0x800cd0c4-0x800cd0ec); used by greeting blocks 30-33, 35, 36."
+ },
+ {
+  "ref": "2:4",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Two uses. (1) Balbo's opener for a party of his alignment at stages 2-3, once introduced to Balbo but with nobody having met Artemisia: Balbo says this, then Artemisia introduces herself as 'Woman with a spear' (2:271), which marks her as met. (2) Otherwise the coin-flip partner of 2:3: introduced, every member introduced and every member has died at least once.",
+  "evidence": "Greeting blocks 34 and 37 = say(4) + show(11) say(271), from greet_balbo 0x800ccdd0/0x800ccf18 (met_bits[1] |= 8); FUN_800ccfac rand branch -> talk_str_b 4."
+ },
+ {
+  "ref": "2:5",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Never plays. No greeting block says string 5 and Balbo's line picker (FUN_800ccfac) only chooses 3, 4, 94 or 95. A party that isn't of his alignment gets 2:6 'Whaddaya want?' instead once introduced.",
+  "evidence": "No say(5) in the greeting array (talkscripts dump, rips/re/work/C/dump_h1.txt); FUN_800ccfac stores only 0x5e, 0x5f, 3, 4; no store of 5 to talk_str_b in MCARD."
+ },
+ {
+  "ref": "2:6",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Balbo's greeting, once your party has been introduced to him, for a party not of his alignment (no Evil member, or Good and Evil with no Neutral). Every such meeting, all stages. Sometimes alone; otherwise a second member adds a cool hello: Alba 2:17, Rosea 2:18, Gaura 2:20 (stage 1) or Artemisia 2:10 (stages 2-3). At stages 2-3, if nobody has met Artemisia yet, she introduces herself after it (2:271).",
+  "evidence": "greet_balbo LAB_800cc87c: incompatible and met Balbo -> blocks 22/23 (stage 1), 24/25/26 (stage 2), 27/28/29 (stage 3), all say(6) first."
+ },
+ {
+  "ref": "2:7",
+  "note": "Greetings / Greeting, first meeting (as \"Woman with a spear\", before you know her name)",
+  "verdict": "wrong",
+  "actual": "Not the first meeting with Balbo's party: the very first meeting is Balbo alone (2:0/2:1). This plays at a later meeting at stages 2-3 (after Artemisia has joined Balbo), while nobody in your party has been introduced to Balbo or has ever met Artemisia, when she's the one picked (1 in 4) to follow Balbo's 2:1 or 2:2. Her 'nice to meet you' does fit, since she hasn't met you. It doesn't mark her as met, so it can come up again at the next such meeting.",
+  "evidence": "greet_balbo: stage 2/3, Balbo not met, met-Artemisia bit clear, rand_upto(3) == 3 -> talk_str_a = 7, portrait 11 -> blocks 10/13 (incompatible) or 18/21 (compatible) (0x800cc3f8, 0x800cc524, 0x800cc6fc, 0x800cc83c)."
+ },
+ {
+  "ref": "2:8",
+  "note": "Greetings / Greeting (as \"Woman with a spear\", before you know her name)",
+  "verdict": "incomplete",
+  "actual": "Never plays. Nothing in Balbo's greeting code stores string 8, and no script block says it. Artemisia's unnamed greeting is always 2:7.",
+  "evidence": "No store of 8 to talk_str_a (0x800795d6) anywhere in MCARD; no say(8) in the dumped arrays."
+ },
+ {
+  "ref": "2:9",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Never plays. Nothing stores string 9 for a greeting; Artemisia's named hellos come from 2:10, 2:12 and her own picker (2:67-71).",
+  "evidence": "No store of 9 to talk_str_a in Balbo's code (the only 'addiu 9' near one is the return value of block 9); no say(9) in the dumped arrays."
+ },
+ {
+  "ref": "2:10",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Artemisia's short hello after Balbo's 'Whaddaya want?' (2:6), for a party not of his alignment, at stages 2-3, once introduced to Balbo and someone has met Artemisia. She's picked 1 time in 4.",
+  "evidence": "greet_balbo: incompatible, met Balbo, stage 2/3, met Artemisia, rand_upto(3) == 3 -> talk_str_a = 10, portrait 11 -> block 25/28 (0x800cca04, 0x800ccb74)."
+ },
+ {
+  "ref": "2:11",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Never plays. Nothing stores string 11; Artemisia's named 'Hi, {name}' greetings are 2:12 and 2:67.",
+  "evidence": "No store of 0xb to talk_str_a in Balbo's code (the one found, 0x800bb338, is Guy's handler, NPC_MES1); no say(11) in the dumped arrays."
+ },
+ {
+  "ref": "2:12",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Plays at stages 2-3 when nobody in your party has been introduced to Balbo but someone has met Artemisia (in Fontana's party, before she moved to Balbo's): after Balbo's 'Man in armor' opener (2:1 or 2:2), Artemisia always adds this, naming the first member in your party order. It repeats at every such meeting until you're introduced. Note that the farewell after it picks its speaker from a value this path never sets (see 2:26).",
+  "evidence": "greet_balbo: stage 2/3, Balbo not met, greet_flags 0x2000 -> camp_char = first occupied slot, block 8/11 (incompatible) or 16/19 (compatible) = ... show(11) say(-2, camp_char, 12)."
+ },
+ {
+  "ref": "2:13",
+  "note": "First meeting, before you know his name / First meeting: Alba's greeting, before you know his name / Greeting, first meeting (as \"Wolfish man\", before you know his name)",
+  "verdict": "wrong",
+  "actual": "Not the first meeting: the very first meeting is Balbo alone (2:0/2:1). Alba says this as 'Wolfish man' at later meetings while nobody in your party has been introduced to Balbo, when he's the member picked to follow Balbo's 'Man in armor' opener (2:1 or 2:2): 1 in 5 at stage 1, 1 in 4 at stages 2-3. Any alignment. His goodbye at the end is 2:22.",
+  "evidence": "greet_balbo: stage 1 talk_str_a = speaker + 0xc (speaker 1) -> blocks 7/15; stages 2-3 talk_str_a = 0xd -> blocks 10, 13, 18, 21."
+ },
+ {
+  "ref": "2:14",
+  "note": "Greetings / Greeting, first meeting (as \"Cat-eared woman\", before you know her name)",
+  "verdict": "wrong",
+  "actual": "Not the first meeting: the very first meeting is Balbo alone (2:0/2:1). Rosea says this as 'Cat-eared woman' at later meetings while nobody in your party has been introduced to Balbo, when she's picked to follow Balbo's opener (2:1 or 2:2): 1 in 5 at stage 1, 1 in 4 at stages 2-3. Any alignment. Her goodbye is 2:23.",
+  "evidence": "greet_balbo: stage 1 speaker 2 -> talk_str_a 14 (blocks 7/15); stages 2-3 talk_str_a = 0xe (blocks 10, 13, 18, 21)."
+ },
+ {
+  "ref": "2:15",
+  "note": "Greetings / Greeting, first meeting (as \"Faerie with a katana\", before you know her name)",
+  "verdict": "wrong",
+  "actual": "Not the first meeting: the very first meeting is Balbo alone (2:0/2:1). Reiran says this as 'Faerie with a katana' at later meetings at stage 1 (she leaves Balbo's party at stage 2), while nobody in your party has been introduced to Balbo, when she's picked (1 in 5) to follow Balbo's opener (2:1 or 2:2). Her goodbye is 2:24.",
+  "evidence": "greet_balbo: stage 1, Balbo not met, speaker 3 -> talk_str_a 15, portrait 7 -> block 7 (0x800cc258) or 15 (0x800cc568)."
+ },
+ {
+  "ref": "2:16",
+  "note": "Greeting before you know his name (as \"Shaggy man\") / Greetings",
+  "verdict": "right",
+  "actual": "Gaura as 'Shaggy man', stage 1 only, at a meeting after the first while nobody in your party has been introduced to Balbo, picked 1 time in 5 to follow Balbo's 'Man in armor' opener (2:1 or 2:2). His goodbye is 2:25.",
+  "evidence": "greet_balbo: stage 1, Balbo not met, speaker 4 -> talk_str_a 16, portrait 8 -> block 7 or 15."
+ },
+ {
+  "ref": "2:17",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Alba's silent greeting for a party not of his alignment (no Evil member, or Good and Evil with no Neutral), once you've been introduced to Balbo, any stage: after Balbo's 'Whaddaya want?' (2:6), when Alba is picked (1 in 4). A party of Balbo's alignment gets Alba's friendlier lines (2:47-51) instead.",
+  "evidence": "greet_balbo LAB_800cc87c: incompatible, met Balbo, speaker 1 -> talk_str_a 0x11, portrait 5 -> blocks 23, 25, 28."
+ },
+ {
+  "ref": "2:18",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Rosea's cool hello for a party not of Balbo's alignment, once introduced to Balbo, any stage: after Balbo's 'Whaddaya want?' (2:6), when Rosea is picked (1 in 4). A party of Balbo's alignment gets her 2:52-57 instead.",
+  "evidence": "greet_balbo LAB_800cc87c: incompatible, met Balbo, speaker 2 -> talk_str_a 0x12, portrait 6 -> blocks 23, 25, 28."
+ },
+ {
+  "ref": "2:19",
+  "note": "Greetings",
+  "verdict": "incomplete",
+  "actual": "Never plays. In the greeting for a party not of Balbo's alignment at stage 1, the code picks a speaker from 0-3 and gives the third slot to Gaura (2:20), so Reiran has no turn and string 19 is never stored. Probably an original-game slip. (The goodbye after a Gaura greeting there is Reiran's 2:30, so the two got crossed.)",
+  "evidence": "greet_balbo 0x800cc87c-0x800cc958: rand_upto(3); 1 -> 0x11, 2 -> 0x12, 3 -> 0x14 with portrait 8; no store of 0x13 to talk_str_a in Balbo's code."
+ },
+ {
+  "ref": "2:20",
+  "note": "Greeting / Greetings",
+  "verdict": "incomplete",
+  "actual": "Gaura's mumble for a party not of Balbo's alignment, stage 1, once introduced to Balbo: after Balbo's 'Whaddaya want?' (2:6), when Gaura is picked (1 in 4). The code gives Gaura Reiran's slot here (see 2:19), so when you leave, the goodbye is Reiran's 'Later!' (2:30, with her portrait), not Gaura's.",
+  "evidence": "greet_balbo: incompatible, met Balbo, stage 1, rand_upto(3) == 3 -> talk_str_a 0x14, portrait 8 -> block 23; farewell state 0x5a: talk_str_b = speaker + 0x1b = 30, portrait speaker + 4 = 7."
+ },
+ {
+  "ref": "2:21",
+  "note": "Farewells / Farewell (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "Leave, when nobody in your party has been introduced to Balbo and Balbo greeted alone (the speaker is whoever gave the greeting). Any stage, any alignment.",
+  "evidence": "talk_balbo state 0x5a: no member has met bit 4 -> talk_str_b = talk_speaker + 0x15 (speaker 0)."
+ },
+ {
+  "ref": "2:22",
+  "note": "First meeting: Alba's goodbye / Farewell (as \"Wolfish man\", before you know his name)",
+  "verdict": "wrong",
+  "actual": "Not the first meeting: the very first meeting's greeting is Balbo alone, so its goodbye is Balbo's 2:21. This is Alba's goodbye as 'Wolfish man' when you leave a later meeting where nobody in your party has been introduced to Balbo, after Alba greeted (2:13). Any stage, any alignment.",
+  "evidence": "talk_balbo state 0x5a: nobody met Balbo -> talk_str_b = speaker + 0x15 (speaker 1), portrait 5."
+ },
+ {
+  "ref": "2:23",
+  "note": "Farewells / Farewell (as \"Cat-eared woman\", before you know her name)",
+  "verdict": "right",
+  "actual": "Rosea's goodbye as 'Cat-eared woman' when you leave a meeting where nobody in your party has been introduced to Balbo, after she greeted (2:14). Any stage, any alignment.",
+  "evidence": "talk_balbo state 0x5a: nobody met Balbo -> speaker 2 -> 0x17, portrait 6."
+ },
+ {
+  "ref": "2:24",
+  "note": "Farewells / Farewell (as \"Faerie with a katana\", before you know her name)",
+  "verdict": "right",
+  "actual": "Reiran's goodbye as 'Faerie with a katana' when you leave a stage-1 meeting where nobody in your party has been introduced to Balbo, after she greeted (2:15).",
+  "evidence": "talk_balbo state 0x5a: nobody met Balbo, stage 1 -> speaker 3 -> 0x18, portrait 7."
+ },
+ {
+  "ref": "2:25",
+  "note": "Farewell before you know his name (as \"Shaggy man\") / Farewells",
+  "verdict": "right",
+  "actual": "Gaura's goodbye as 'Shaggy man' when you leave a stage-1 meeting where nobody in your party has been introduced to Balbo, after he greeted (2:16).",
+  "evidence": "talk_balbo state 0x5a: nobody met Balbo, stage 1 -> speaker 4 -> 0x19, portrait 8."
+ },
+ {
+  "ref": "2:26",
+  "note": "Farewells / Farewell (as \"Woman with a spear\", before you know her name)",
+  "verdict": "right",
+  "actual": "Artemisia's goodbye as 'Woman with a spear' when you leave a stage 2-3 meeting where nobody in your party has been introduced to Balbo, after her unnamed greeting (2:7). One original-game slip: when she greeted you by name instead (2:12, someone already knows her), the greeting code doesn't set the speaker, so the goodbye goes to whoever spoke at some earlier talk; it can be this unnamed line right after she used your name, or a goodbye from someone else.",
+  "evidence": "talk_balbo state 0x5a: nobody met Balbo, stage 2/3, speaker 3 -> portrait 11, talk_str_b 0x1a. greet_balbo's block 8/11/16/19 path (0x800cc318-0x800cc384 and copies) never stores talk_speaker (0x80079b40)."
+ },
+ {
+  "ref": "2:27",
+  "note": "Farewells",
+  "verdict": "incomplete",
+  "actual": "Balbo's goodbye for a party not of his alignment, once introduced to him, when he greeted alone; any stage. 'Not of his alignment' here means no Evil member (a Good-and-Evil party with no Neutral, which his greeting treats as unfriendly, gets the friendly goodbyes 2:33-46 at the end). A party of his alignment gets 2:33, or 2:34-35 with a dead member.",
+  "evidence": "talk_balbo state 0x5a: someone met Balbo; class 0 (no Evil) -> talk_str_b = speaker + 0x1b (speaker 0). Class 5 stays non-zero and goes to the friendly branch."
+ },
+ {
+  "ref": "2:28",
+  "note": "Farewells",
+  "verdict": "incomplete",
+  "actual": "Alba's goodbye for a party with no Evil member (not of Balbo's alignment), once introduced, when Alba was the greeting's second speaker; any stage. The friendly party's version is 2:36.",
+  "evidence": "talk_balbo state 0x5a: class 0 -> speaker 1 -> 0x1c."
+ },
+ {
+  "ref": "2:29",
+  "note": "Farewells",
+  "verdict": "incomplete",
+  "actual": "Rosea's goodbye for a party with no Evil member (not of Balbo's alignment), once introduced, when Rosea was the greeting's second speaker; any stage. The friendly version is 2:38.",
+  "evidence": "talk_balbo state 0x5a: class 0 -> speaker 2 -> 0x1d."
+ },
+ {
+  "ref": "2:30",
+  "note": "Farewells",
+  "verdict": "incomplete",
+  "actual": "Reiran's goodbye for a party with no Evil member (not of Balbo's alignment), once introduced, stage 1. Because of a slip in the greeting code it usually follows Gaura's greeting (2:20), not one of Reiran's: in that greeting the third speaker slot shows Gaura, but the goodbye code gives that slot to Reiran. It also follows Reiran's unnamed 2:15 when you were introduced in the same meeting. The friendly version is 2:40.",
+  "evidence": "talk_balbo state 0x5a: class 0, stage 1 -> speaker 3 -> 0x1e, portrait 7; greet_balbo incompatible-met stage 1 speaker 3 is Gaura (0x800cc91c)."
+ },
+ {
+  "ref": "2:31",
+  "note": "Farewell / Farewells",
+  "verdict": "incomplete",
+  "actual": "Gaura's goodbye for a party with no Evil member, stage 1, once introduced. Rare: the introduced-party greeting for such a party never picks Gaura's slot (speaker 4), so it only comes after a meeting that opened with Gaura's unnamed 2:16 and in which you then pressed Talk and were introduced. The friendly version is 2:42.",
+  "evidence": "talk_balbo state 0x5a: class 0, stage 1 -> speaker 4 -> 0x1f; greet_balbo's incompatible-met branch uses rand_upto(3) (speakers 0-3); speaker 4 only from the not-introduced branch (rand_upto(4))."
+ },
+ {
+  "ref": "2:32",
+  "note": "Farewells",
+  "verdict": "incomplete",
+  "actual": "Artemisia's goodbye, named, for a party with no Evil member (not of Balbo's alignment), once introduced to Balbo, stages 2-3, when she was the greeting's second speaker. The friendly version is 2:44-45.",
+  "evidence": "talk_balbo state 0x5a: class 0, stage 2/3, speaker 3 -> portrait 11, talk_str_b 0x20."
+ },
+ {
+  "ref": "2:33",
+  "note": "Leaving: the usual goodbye (Balbo) / Farewells",
+  "verdict": "incomplete",
+  "actual": "Balbo's goodbye for a party of his alignment (an Evil member and no Good one, or all three; also Good and Evil with no Neutral), once introduced, when he greeted alone and nobody in your party is dead or ashes. Any stage. With a dead member he says 2:34-35; a party with no Evil member gets the curter 2:27.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, no member with status > 0x7f, speaker 0 -> talk_str_b 0x21, block 0."
+ },
+ {
+  "ref": "2:34",
+  "note": "Leaving, when one of your party is dead (Balbo) / Farewells when one of yours is dead or lost",
+  "verdict": "right",
+  "actual": "Balbo's goodbye when someone in your party is dead or ashes, naming the first such member in party order; for a party of his alignment, once introduced, when he greeted alone. Any stage. 2:35 follows straight after in the same speech. (A party with no Evil member gets 2:27 even with a dead member.)",
+  "evidence": "talk_balbo state 0x5a: friendly branch, first member with status > 0x7f -> name copied to 0x80089ac0, talk_str_b 0x22, talk_str_a 0x23, block 1 (two say ops)."
+ },
+ {
+  "ref": "2:35",
+  "note": "Leaving, when one of your party is dead, straight after (Balbo) / Farewells when one of yours is dead or lost",
+  "verdict": "right",
+  "actual": "Straight after 2:34, in the same goodbye: Balbo, embarrassed at having wished your dead member well. Same conditions as 2:34.",
+  "evidence": "talk_balbo state 0x5a: talk_str_a = 0x23 with talk_block 1; farewell block 1 = say(talk_str_b) say(talk_str_a)."
+ },
+ {
+  "ref": "2:36",
+  "note": "Leaving: the usual goodbye (Alba) / Farewells when one of yours is dead or lost",
+  "verdict": "wrong",
+  "actual": "Alba's ordinary goodbye, with nobody dead (the 'dead or lost' note is wrong; with a dead member he says 2:37). For a party of Balbo's alignment, once introduced, when Alba was the greeting's second speaker; any stage. A party with no Evil member gets 2:28.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, no member status > 0x7f, speaker 1 -> 0x24."
+ },
+ {
+  "ref": "2:37",
+  "note": "Leaving, when one of your party is dead (Alba) / Farewells when one of yours is dead or lost",
+  "verdict": "right",
+  "actual": "Alba's goodbye when someone in your party is dead or ashes (the first such member is named), for a party of Balbo's alignment, once introduced, when Alba was the second speaker; any stage.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, dead member found, speaker 1 -> 0x25."
+ },
+ {
+  "ref": "2:38",
+  "note": "Leaving: the usual goodbye (Rosea) / Farewells when one of yours is dead or lost",
+  "verdict": "wrong",
+  "actual": "Rosea's ordinary goodbye, with nobody dead (the 'dead or lost' note is wrong; with a dead member she says 2:39). For a party of Balbo's alignment, once introduced, when Rosea was the second speaker; any stage.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, no dead member, speaker 2 -> 0x26."
+ },
+ {
+  "ref": "2:39",
+  "note": "Leaving, when one of your party is dead (Rosea) / Farewells when one of yours is dead or lost",
+  "verdict": "right",
+  "actual": "Rosea's goodbye when someone in your party is dead or ashes (the first such member is named), for a party of Balbo's alignment, once introduced, when Rosea was the second speaker; any stage.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, dead member, speaker 2 -> 0x27."
+ },
+ {
+  "ref": "2:40",
+  "note": "Leaving: the usual goodbye (Reiran) / Farewells when one of yours is dead or lost",
+  "verdict": "wrong",
+  "actual": "Reiran's ordinary goodbye, with nobody dead (the 'dead or lost' note is wrong; with a dead member she says 2:41). Stage 1, for a party of Balbo's alignment, once introduced, when Reiran was the second speaker.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, stage 1, no dead member, speaker 3 -> 0x28."
+ },
+ {
+  "ref": "2:41",
+  "note": "Leaving, when one of your party is dead (Reiran) / Farewells when one of yours is dead or lost",
+  "verdict": "right",
+  "actual": "Reiran's goodbye when someone in your party is dead or ashes (the first such member is named). Stage 1, for a party of Balbo's alignment, once introduced, when Reiran was the second speaker.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, stage 1, dead member, speaker 3 -> 0x29."
+ },
+ {
+  "ref": "2:42",
+  "note": "The usual goodbye / Leaving: the usual goodbye (Gaura)",
+  "verdict": "right",
+  "actual": "Gaura's ordinary goodbye (nobody dead). Stage 1, for a party of Balbo's alignment, once introduced, when Gaura was the second speaker. With a dead member he says 2:43.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, stage 1, no dead member, speaker 4 -> 0x2a."
+ },
+ {
+  "ref": "2:43",
+  "note": "Goodbye when one of yours is dead / Leaving, when one of your party is dead (Gaura)",
+  "verdict": "right",
+  "actual": "Gaura's goodbye when someone in your party is dead or ashes (the first such member is named). Stage 1, for a party of Balbo's alignment, once introduced, when Gaura was the second speaker.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, stage 1, dead member, speaker 4 -> 0x2b."
+ },
+ {
+  "ref": "2:44",
+  "note": "Leaving: the usual goodbye (Artemisia) / Farewells when one of yours is dead or lost",
+  "verdict": "wrong",
+  "actual": "Artemisia's ordinary goodbye, with nobody dead (the 'dead or lost' note is wrong; with a dead member she says 2:46). Stages 2-3, for a party of Balbo's alignment, once introduced, when she was the second speaker. 2:45 follows straight after in the same speech.",
+  "evidence": "talk_balbo state 0x5a: friendly branch, stage 2/3, speaker 3, no dead member -> talk_str_b 0x2c, talk_str_a 0x2d, block 1."
+ },
+ {
+  "ref": "2:45",
+  "note": "Leaving: the usual goodbye, straight after (Artemisia) / Farewells when one of yours is dead or lost",
+  "verdict": "wrong",
+  "actual": "Straight after 2:44 in Artemisia's ordinary goodbye, when nobody in your party is dead (not a dead-or-lost line). Stages 2-3, a party of Balbo's alignment, once introduced.",
+  "evidence": "talk_balbo state 0x5a: talk_str_a = 0x2d with block 1 (say talk_str_b, then say talk_str_a), only on the no-dead-member path."
+ },
+ {
+  "ref": "2:46",
+  "note": "Leaving, when one of your party is dead (Artemisia) / Farewells when one of yours is dead or lost",
+  "verdict": "right",
+  "actual": "Artemisia's goodbye when someone in your party is dead or ashes (the first such member is named). Stages 2-3, a party of Balbo's alignment, once introduced, when she was the second speaker. It's said alone (not followed by 2:45).",
+  "evidence": "talk_balbo state 0x5a: friendly branch, stage 2/3, speaker 3, dead member -> talk_str_b 0x2e, block 0."
+ },
+ {
+  "ref": "2:47",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Not a reaction: Alba's ordinary hello, a coin flip with 2:48. It plays when your party is of Balbo's alignment (an Evil member and no Good one, or all three alignments), has been introduced to Balbo, and Alba is the member picked to follow Balbo's own greeting (1 in 5 at stage 1, 1 in 4 at stages 2-3), unless the whole party is aged 40-59 (that's 2:51).",
+  "evidence": "FUN_800cd104 (Alba's picker): fallback rand_upto(1) == 0 -> talk_str_a 0x2f (0x800cd5b8); called from greet_balbo blocks 31 (stage 1), 33, 36 (stages 2-3)."
+ },
+ {
+  "ref": "2:48",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Not a reaction: Alba's other ordinary hello, the coin flip with 2:47. Same conditions: party of Balbo's alignment, introduced, Alba picked after Balbo's greeting, not everyone aged 40-59.",
+  "evidence": "FUN_800cd104: fallback rand_upto(1) == 1 -> talk_str_a 0x30."
+ },
+ {
+  "ref": "2:49",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Effectively never plays (original-game bug). It was meant for a party wearing Evil-only gear, but the check is broken: it only looks at the last member in the party, starts a count at 5 and subtracts one for every pack slot that has any of the bits of the equipped flag or of four item numbers set (it tests the bits with AND instead of comparing item numbers), and needs the count to end at exactly 1. Every empty slot and nearly every item matches, so the count almost always ends far below 1; it would take a last member carrying exactly four ordinary items or empty slots and six unequipped copies of item 0 or 0x100.",
+  "evidence": "FUN_800cd104 0x800cd164-0x800cd208: t1 = 5 per member, t1 -= 1 when (item & 0x2058 | & 0x20c3 | & 0x20c6 | & 0x20b7) != 0, over 10 slots; talk_str_a 0x31 only when t1 == 1 (0x800cd4c8, 0x800cd558). Pack word: 0x1ff id, 0x2000 equipped (G-records)."
+ },
+ {
+  "ref": "2:50",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Never plays, in the original or the patched game. The name check for a tavern character called 'Appraiser' can't match (bugs.md 2.9), and even when it 'matches' it only sets a value that blocks 2:49; the flag that would pick this line (t7) is never set to anything but 0.",
+  "evidence": "FUN_800cd104: match -> t1 = 2 (0x800cd514); talk_str_a 0x32 only when t7 == 1 (0x800cd51c, 0x800cd584), and t7 is only ever 0 (0x800cd10c)."
+ },
+ {
+  "ref": "2:51",
+  "note": "Alba's greeting that reacts to your party / Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Alba's greeting for a party in which every member is aged 40 to 59 (Reiran's 2:63 tests the same thing). Party of Balbo's alignment, introduced, Alba picked after Balbo's greeting; any stage.",
+  "evidence": "FUN_800cd104: t4 = no present member aged < 40 or > 59 (0x800cd448-0x800cd4c4) -> talk_str_a 0x33 (0x800cd5a0)."
+ },
+ {
+  "ref": "2:52",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Rosea's ordinary hello, a coin flip with 2:53, in the patched game only (in the original it never played; bugs.md 1.18). It plays when your party is of Balbo's alignment, introduced, Rosea is picked after Balbo's greeting, and none of her special cases applies: nobody knows Loktofeit or carries the Ruby Slippers, no character is on the 'last three lost' list, no member has a name on the rude-name list, and no man aged 16-25.",
+  "evidence": "FUN_800cd600 with asm/bugfix_rosea_greeting.asm: no a3, no t1, no rude name, no t2 -> rand_upto(1) == 0 -> 0x34 (0x800cda20-0x800cda3c)."
+ },
+ {
+  "ref": "2:53",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Rosea's other ordinary hello, the coin flip with 2:52. Patched game only; same conditions as 2:52.",
+  "evidence": "FUN_800cd600 patched: rand_upto(1) == 1 -> 0x35 (0x800cda40-0x800cda48)."
+ },
+ {
+  "ref": "2:54",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Rosea's Loktofeit warning: plays when someone in your party knows Loktofeit or carries the Ruby Slippers (a party of Balbo's alignment, introduced, Rosea picked after Balbo's greeting). If at the same time a character is on the 'last three lost' list and there's a man aged 16-25, it's 1 of 4 random picks (with 2:55, 2:56 or this again, 2:57).",
+  "evidence": "FUN_800cd600: a3 (spells_known +0x5a bit 1, or item 0x11e) without t1&t2 -> 0x36 (0x800cd8f4-0x800cd910); with both, rand_upto(3) == 0 -> 0x36, and in the patched game case 2 without a rude name -> 0x36."
+ },
+ {
+  "ref": "2:55",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Rosea's rumor about a lost character, naming one from the game's list of the last three characters lost (that list is kept for the rest of the game, so once anyone has been lost this can keep coming up). Plays when nobody in your party knows Loktofeit or carries the Ruby Slippers, for a party of Balbo's alignment, introduced, Rosea picked after Balbo's greeting. With Loktofeit or the Slippers it's only a 1-in-4 pick, and only if there's also a man aged 16-25.",
+  "evidence": "FUN_800cd600: no a3, t1 (lost_names 0x80096720 has an entry) -> name copied, 0x37 (0x800cd914-0x800cd9e8); a3 path case 1 jumps there in the patched build."
+ },
+ {
+  "ref": "2:56",
+  "note": "Rosea's default greeting once you've been introduced: the one she uses when nobody of yours is lost and her Loktofeit-warning check doesn't trip (MCARD 800cd600), so it comes up a lot. The name is one of your characters'. / Greetings that react to your party",
+  "verdict": "wrong",
+  "actual": "Out of date for the patched game. In the original it was Rosea's default (bugs.md 1.18), but the patch wrote the missing name check: now it plays only when a member of your party has a name on the rude-name list, and names that member. Conditions: a party of Balbo's alignment, introduced, Rosea picked after Balbo's greeting, nobody knows Loktofeit or carries the Ruby Slippers, no character on the lost list (with Loktofeit or the Slippers, a lost character and a man aged 16-25, it's a 1-in-4 pick).",
+  "evidence": "asm/bugfix_rosea_greeting.asm: 0x800cd798 jal rosea_dirty; 0x800cda00 j rosea_copy (name copy, 0x38); 0x800cd8c4 case 2 -> rosea_copy or 2:54."
+ },
+ {
+  "ref": "2:57",
+  "note": "Rosea's greeting meant for a party with a man aged 16 to 25 (MCARD 0x800cd600, confirmed in the machine code). As the original runs, it only shows as a 1-in-4 pick when someone can also cast Loktofeit (or carries the Ruby Slippers) and one of yours is lost; the path meant to show it otherwise is unreachable. / Greetings that react to your party",
+  "verdict": "wrong",
+  "actual": "Out of date for the patched game. With the patch's name check in place, this now plays for any party of Balbo's alignment with a man aged 16 to 25 in it, once introduced, when Rosea is picked after Balbo's greeting, and no earlier case applies (nobody knows Loktofeit or carries the Ruby Slippers, no character on the lost list, no rude name). So it's common, not a rare 1-in-4 pick.",
+  "evidence": "FUN_800cd600 patched: no a3, no t1, rosea_dirty a0 == 0, t2 (age_years 16-25 and class_sex bit 0x80 clear) -> 0x39 (0x800cda08-0x800cda1c)."
+ },
+ {
+  "ref": "2:58",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Not a reaction: Reiran's ordinary hello, a coin flip with 2:59. Stage 1 only, a party of Balbo's alignment, introduced, Reiran picked (1 in 5) after Balbo's greeting, and none of her cases applies (not all boys or all girls aged 10-19, not all aged 40-59, no Ninja aged 10-19). Once you've completed the card collection (2:60), that line replaces these.",
+  "evidence": "FUN_800cda60 (patched by bugfix_reiran_ninja_greeting.asm): story_flags bit 28 clear, no trait -> rand_upto(1) == 0 -> 0x3a; called only from greet_balbo block 31 (stage 1)."
+ },
+ {
+  "ref": "2:59",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Not a reaction: Reiran's other ordinary hello, the coin flip with 2:58. Same conditions (stage 1, party of Balbo's alignment, introduced, Reiran picked, no special case, card collection not complete).",
+  "evidence": "FUN_800cda60: rand_upto(1) == 1 -> 0x3b."
+ },
+ {
+  "ref": "2:60",
+  "note": "Greeting when you've collected every card for the Card Master / Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Reiran's hello once the card collection is complete (story_flags bit 28, set by the card game when every card bit is set). Stage 1, a party of Balbo's alignment, introduced, Reiran picked after Balbo's greeting. It replaces her ordinary hellos; if one of her party-trait lines would apply (all girls, all boys, all 40-59, a young Ninja), it's a coin flip between that line and this.",
+  "evidence": "FUN_800cda60: bit 28 set -> 0x3c unless a trait and rand_upto(1) == 1; CMENU 0x800b7ee8 sets bit 28 when the five collection bytes from 0x8008a263 are all 0xff."
+ },
+ {
+  "ref": "2:61",
+  "note": "Reiran's greeting when everyone in your party is a girl under 20 (the code tests 10-19, but new characters start at 15-20, so 15-19 in play; MCARD 800cda60). Reiran is 18. Copy in Fontana's file (3:63) follows. / Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Reiran's greeting when every member is female and aged 10-19 (15-19 in play). Stage 1, a party of Balbo's alignment, introduced, Reiran picked after Balbo's greeting. With the card collection complete it's a coin flip with 2:60.",
+  "evidence": "FUN_800cda60: bVar1 true (not all young males), bVar2 false (all female 10-19) -> 0x3d."
+ },
+ {
+  "ref": "2:62",
+  "note": "Reiran's greeting when everyone in your party is a boy under 20 (15-19 in play). Copy in Fontana's file follows. / Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Reiran's greeting when every member is male and aged 10-19 (15-19 in play). Stage 1, a party of Balbo's alignment, introduced, Reiran picked. Checked first, before the girls and the 40-59 tests. Coin flip with 2:60 once the card collection is complete.",
+  "evidence": "FUN_800cda60: bVar1 false -> 0x3e."
+ },
+ {
+  "ref": "2:63",
+  "note": "Reiran's greeting for a party that's all middle-aged (by my reading of MCARD 800cda60, everyone 40 to 59). Copy in Fontana's file follows. / Greetings that react to your party",
+  "verdict": "right",
+  "actual": "Reiran's greeting when every member is aged 40-59. Stage 1, a party of Balbo's alignment, introduced, Reiran picked. Coin flip with 2:60 once the card collection is complete.",
+  "evidence": "FUN_800cda60: bVar1, bVar2 true, bVar3 false (no member < 40 or > 59) -> 0x3f."
+ },
+ {
+  "ref": "2:64",
+  "note": "Greeting for a Ninja under 20 in your party (15-19 in play: new characters start at 15-20); the code never checks for the dagger itself. Can't show in the original game, see the summary / Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "In the patched game this plays (bugs.md 1.17): Reiran names a Ninja aged 10-19 in your party. Stage 1, a party of Balbo's alignment, introduced, Reiran picked, and the all-boys, all-girls and all-40-59 tests come first (an all-young-male party with a Ninja gets 2:62). Coin flip with 2:60 once the card collection is complete. The code doesn't check for the dagger.",
+  "evidence": "FUN_800cda60 patched (andi 0x7f at the class tests; bit-28-clear branch jumps to the name copy at 0x800cddf0) -> 0x40, name to 0x80089ac0."
+ },
+ {
+  "ref": "2:65",
+  "note": "Greeting that reacts to your party / Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Not a reaction: Gaura's hello, a plain coin flip with 2:66. Stage 1 only, a party of Balbo's alignment, introduced, Gaura picked (1 in 5) after Balbo's greeting.",
+  "evidence": "FUN_800cf878: rand_upto(1) == 0 -> talk_str_a 0x41; called only from greet_balbo block 31."
+ },
+ {
+  "ref": "2:66",
+  "note": "Greeting that reacts to your party / Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Not a reaction: Gaura's other hello, the coin flip with 2:65. Same conditions.",
+  "evidence": "FUN_800cf878: rand_upto(1) == 1 -> 0x42."
+ },
+ {
+  "ref": "2:67",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Not a reaction: one of Artemisia's three ordinary hellos (1 in 3, with 2:68 and 2:69), naming the first member in party order. Stages 2-3, a party of Balbo's alignment, introduced to Balbo and to Artemisia, Artemisia picked (1 in 4) after Balbo's greeting, and only when all members' experience points are within 9 of the first member's and nobody is under 10 (otherwise 2:71 or 2:70).",
+  "evidence": "FUN_800cdfd4 (Artemisia's picker): no member age < 10, no exp gap >= 10 -> rand_upto(2) == 0 -> 0x43, first occupied slot's name copied; called from greet_balbo blocks 33 and 36."
+ },
+ {
+  "ref": "2:68",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Not a reaction: Artemisia's plain 'Hello.' (1 in 3 with 2:67, 2:69). Same conditions as 2:67: stages 2-3, compatible, introduced, all members' experience within 9 of the first member's, nobody under 10.",
+  "evidence": "FUN_800cdfd4: rand_upto(2) == 1 -> 0x44."
+ },
+ {
+  "ref": "2:69",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Not a reaction: Artemisia's 'Hello...' (1 in 3 with 2:67, 2:68). Same conditions as 2:67.",
+  "evidence": "FUN_800cdfd4: rand_upto(2) == 2 -> 0x45."
+ },
+ {
+  "ref": "2:70",
+  "note": "Greeting that reacts to your party: the leader's age is unknown (Artemisia) / Greetings that react to your party",
+  "verdict": "wrong",
+  "actual": "The code doesn't test the leader or an 'unknown' age: it looks for any member under 10 years old and names the first one in party order. Characters start at 15-20 and age only goes up (except items that move age by a year, not checked), so this probably never shows in normal play. When it does: stages 2-3, a party of Balbo's alignment, introduced, Artemisia picked; always if experience points are all close, else a coin flip with 2:71.",
+  "evidence": "FUN_800cdfd4: t1 = some member age_years < 10 (0x800ce004-0x800ce060); t1 && (no gap or rand 0) -> 0x46 with that member's name."
+ },
+ {
+  "ref": "2:71",
+  "note": "Greetings that react to your party",
+  "verdict": "incomplete",
+  "actual": "Artemisia's 'training up juniors' line: plays when some member's experience points differ from the first member's by 10 or more (newer members, or someone who missed fights while dead; a party that has always fought together has equal experience). Probably her most frequent greeting. Stages 2-3, a party of Balbo's alignment, introduced, Artemisia picked after Balbo's greeting.",
+  "evidence": "FUN_800cdfd4 0x800ce0a8-0x800ce17c: |exp(first) - exp(other)| >= 10 -> a3 = 1 -> talk_str_a 0x47 (coin flip with 2:70 if someone is under 10)."
+ },
+ {
+  "ref": "2:72",
+  "note": "The two-switch door (as \"Man in armor\", before you know his name)",
+  "verdict": "incomplete",
+  "actual": "The two-switch door scene (Shrine 3F, a fixed meeting), for a party not of Balbo's alignment (no Evil member, or Good and Evil with no Neutral). A yes/no follows: yes gives 2:73, no 2:74. A party of his alignment gets 2:75-76 instead, which adds the 'same alignment' pitch.",
+  "evidence": "talk_scene_balbo_switch 0x800ce4ec: compatibility test as greet_balbo; not compatible -> talk_block 0."
+ },
+ {
+  "ref": "2:73",
+  "note": "The two-switch door, Shrine 3F, after you agree to help (for contrast; no change proposed) / The two-switch door: you agree",
+  "verdict": "right",
+  "actual": "The two-switch door, a party not of Balbo's alignment, after you answer Yes to 2:72. The talk then ends with talk_state -3, and the maze plays the countdown and the door unlocking from the event file (EV 301-302, the same Japanese as 2:79-80).",
+  "evidence": "talk_scene_balbo_switch: yes from block 0 -> block 1, then talk_state -3. MAZE 0x800aca08 event_show(0x12d) and 0x800c1070 case 0x36 event_show(0x12e) (the link from -3 to these is inferred)."
+ },
+ {
+  "ref": "2:74",
+  "note": "The two-switch door: you refuse",
+  "verdict": "right",
+  "actual": "The two-switch door, a party not of Balbo's alignment, when you answer No (or cancel) at 2:72's question. The talk ends with talk_state -4.",
+  "evidence": "talk_scene_balbo_switch: no or cancel from block 0 -> block 2, then talk_state -4."
+ },
+ {
+  "ref": "2:75",
+  "note": "The two-switch door, a party of his alignment (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "The two-switch door scene's opening line for a party of Balbo's alignment (an Evil member and no Good one, or all three alignments). 2:76 follows in the same block, then the yes/no.",
+  "evidence": "talk_scene_balbo_switch: compatible -> talk_block 3 = say(75) say(76)."
+ },
+ {
+  "ref": "2:76",
+  "note": "The two-switch door, an Evil party (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "Straight after 2:75, for a party of Balbo's alignment: an Evil member and no Good one, or all three alignments (so 'an Evil party' is close but not exact). Then the yes/no: yes 2:77, no 2:78.",
+  "evidence": "talk_scene_balbo_switch: block 3."
+ },
+ {
+  "ref": "2:77",
+  "note": "The two-switch door: an Evil party agrees",
+  "verdict": "right",
+  "actual": "The two-switch door, a party of Balbo's alignment, after Yes. Then talk_state -3 and the maze's countdown (EV 301-302).",
+  "evidence": "talk_scene_balbo_switch: yes from block 3 -> block 4, talk_state -3."
+ },
+ {
+  "ref": "2:78",
+  "note": "The two-switch door: an Evil party refuses",
+  "verdict": "right",
+  "actual": "The two-switch door, a party of Balbo's alignment, after No (or cancel). The talk ends with talk_state -4.",
+  "evidence": "talk_scene_balbo_switch: no or cancel from block 3 -> block 5, talk_state -4."
+ },
+ {
+  "ref": "2:79",
+  "note": "The two-switch door",
+  "verdict": "incomplete",
+  "actual": "Never plays from this file. No talk script or code uses NPC_MES2 79. After you agree, the maze shows the event file's copy of this narration (EV 301, the same Japanese). Only matters for keeping the two copies consistent.",
+  "evidence": "No say/bar of 79 in any dumped Balbo array; MAZE 0x800aca08 calls event_show(0x12d) (= EV 301)."
+ },
+ {
+  "ref": "2:80",
+  "note": "The two-switch door",
+  "verdict": "incomplete",
+  "actual": "Never plays from this file. No talk script or code uses NPC_MES2 80; the maze shows the event file's copy (EV 302) after the switches, and sets npc_flags bit 18 there.",
+  "evidence": "No use of 80 in Balbo's arrays; MAZE 0x800c1070 case 0x36: event_show(0x12e), npc_flags |= 0x40000."
+ },
+ {
+  "ref": "2:81",
+  "note": "Later, after the switch door opened (the same man, still unnamed) / After the door, thanks (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "The fixed meeting at Shrine 3F E11 N6 after the switch door, always as 'Man in armor'. After the line, Balbo's normal menu opens (no greeting), so a party can be introduced to him here; the next ordinary meeting still opens with the 'first meeting' line 2:0/2:1. The meeting is only placed while npc_flags bit 18 is clear, and the switch event sets that bit, so it's met on the same visit to the floor as the switches (inferred from the placement rule).",
+  "evidence": "talk_scene_balbo_thanks 0x800cea7c: say 2:81, then talk_menu 7, talk_state 10, npc_flags |= 0x80000, then talk_balbo. npc_availability (MAIN 0x80018bd4): fixed meeting 0xc while npc_flags bit 0x12 clear; MAZE 0x800c1070 case 0x36 sets 0x40000."
+ },
+ {
+  "ref": "2:82",
+  "note": "Progress report: the blue stone (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "Fixed meeting at Underground B2F E3 N14: one line from 'Man in armor', then the talk closes (no menu). This version plays when nobody in your party has been introduced to Balbo; otherwise 2:83. Once only (sets npc_flags bit 16).",
+  "evidence": "talk_scene_balbo_stone 0x800cebc8: no member with met bit 4 -> talk_str_b 0x52; script load/show/say/hide/close; npc_flags |= 0x10000."
+ },
+ {
+  "ref": "2:83",
+  "note": "Progress report: Underground B2F, across the waterway, after the blue stone / Progress report: the blue stone",
+  "verdict": "right",
+  "actual": "Same fixed meeting at Underground B2F E3 N14, the named version: someone in your party has been introduced to Balbo. One line, then the talk closes. Once only.",
+  "evidence": "talk_scene_balbo_stone: some member met Balbo -> 0x53."
+ },
+ {
+  "ref": "2:84",
+  "note": "Progress report: the center of something (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "Fixed meeting in Area X (E15 N12): one line from 'Man in armor', then the talk closes. Nobody in your party has been introduced to Balbo; otherwise 2:85. Once only (npc_flags bit 12).",
+  "evidence": "talk_scene_balbo_center 0x800cee54: 0x54 / 0x55; npc_flags |= 0x1000."
+ },
+ {
+  "ref": "2:85",
+  "note": "Progress report: Area X, the central computer room / Progress report: the center of something",
+  "verdict": "right",
+  "actual": "The same Area X fixed meeting (E15 N12), named version: someone in your party knows Balbo. One line, then the talk closes. Once only.",
+  "evidence": "talk_scene_balbo_center: some member met Balbo -> 0x55."
+ },
+ {
+  "ref": "2:86",
+  "note": "Progress report at the iron bars (man in armor, before you know Balbo's name) / Progress report: the iron bars (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "Fixed meeting at Area A B4F (E17 N12): one line from 'Man in armor', then the talk closes. Nobody in your party has been introduced to Balbo; otherwise 2:87. Once only (npc_flags bit 10).",
+  "evidence": "talk_scene_balbo_bars 0x800cf0dc: 0x56 / 0x57; npc_flags |= 0x400."
+ },
+ {
+  "ref": "2:87",
+  "note": "Progress report at the iron bars (Balbo) / Progress report: Area A B4F, the Jail Ogre's iron bars / Progress report: the iron bars",
+  "verdict": "right",
+  "actual": "The same Area A B4F fixed meeting, named version: someone in your party knows Balbo. One line, then the talk closes. Once only.",
+  "evidence": "talk_scene_balbo_bars: some member met Balbo -> 0x57."
+ },
+ {
+  "ref": "2:88",
+  "note": "Progress report at the three discs (man in armor) / Progress report: the three discs (as \"Man in armor\", before you know his name)",
+  "verdict": "right",
+  "actual": "Fixed meeting at Area B B5F (E7 N11): one line from 'Man in armor', then the talk closes. Nobody in your party has been introduced to Balbo; otherwise 2:89. Once only (npc_flags bit 26).",
+  "evidence": "talk_scene_balbo_discs 0x800cf364: 0x58 / 0x59; npc_flags |= 0x4000000."
+ },
+ {
+  "ref": "2:89",
+  "note": "Progress report at the three discs (Balbo) / Progress report: Area B, the door with three discs / Progress report: the three discs",
+  "verdict": "right",
+  "actual": "The same Area B B5F fixed meeting, named version: someone in your party knows Balbo. One line, then the talk closes. Once only.",
+  "evidence": "talk_scene_balbo_discs: some member met Balbo -> 0x59."
+ },
+ {
+  "ref": "2:92",
+  "note": "Balbo's alignment flips",
+  "verdict": "incomplete",
+  "actual": "Never plays (original-game bug). The greeting needs Balbo to be Good (oneshot_flags bit 12 set, bit 13 clear). The maze sets bit 13 (Evil) on your first visit to the Grounds and nothing ever clears it; the flip to Good on first reaching Area X only happens 'if bit 13 is clear', and the later flip back sets both bits. So Balbo stays Evil all game, and this and 2:93 can't play. Nothing in the patch touches this.",
+  "evidence": "greet_balbo: block 0 needs greet_flags & 0x8186 == 0x8082 (0x100 = bit 13 clear). MAZE 0x800a45b0: area 0 sets bits 11 and 13 (0x800a46e4 -> 0x800a4a94); area 0x12: set bit 12 only if bit 13 clear (0x800a485c); areas 0x17-0x1b: if bit 12, set 12 and 13 (0x800a4a80). Only other writers of 0x80079b28: greetings' own bits 1-4, the King's 0x40000, save load/reset."
+ },
+ {
+  "ref": "2:93",
+  "note": "Balbo's alignment flips: he greets you after turning Evil / Balbo's alignment flips",
+  "verdict": "incomplete",
+  "actual": "Never plays. It needs flag 31 on a member (set only by 2:92's greeting) and Balbo Evil again; since 2:92 can't play (Balbo never turns Good, see 2:92), this can't either.",
+  "evidence": "greet_balbo: block 1 needs greet_flags & 0xc186 == 0x8106 (talk_flags 0x80, set only at 0x800cbfec in block 0's branch)."
+ },
+ {
+  "ref": "2:94",
+  "note": "Lineup-change greetings / Greeting when your line-up has changed",
+  "verdict": "right",
+  "actual": "Balbo's opening line for a party of his alignment that has been introduced to him, when at least one member hasn't been (a newcomer). If anyone in the party has never died it's a coin flip with 2:95, otherwise always this. Any stage; a second member may follow.",
+  "evidence": "FUN_800ccfac: a member without met bit 4 -> 0x5e, or rand_upto(1) between 0x5e and 0x5f when some member has deaths == 0."
+ },
+ {
+  "ref": "2:95",
+  "note": "Lineup-change greetings / Greeting when your line-up has changed",
+  "verdict": "wrong",
+  "actual": "Not about line-up changes. This is Balbo's usual greeting for a party of his alignment once introduced: it plays whenever anyone in your party has never died (the deaths count on the status screen), which is nearly always. With a newcomer present it's a coin flip with 2:94. Only a party in which every member has died at least once gets 2:3 or 2:4 instead.",
+  "evidence": "FUN_800ccfac 0x800ccfac-0x800cd100: a1 = some member with deaths (+0xc4) == 0; all met and a1 -> 0x5f; newcomer and a1 -> rand between 0x5e and 0x5f."
+ },
+ {
+  "ref": "2:96",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Talk, when nobody in your party has been introduced to Balbo: the party introduces itself, Balbo first. Bottom bar 'We asked them who they were.' This is the set that actually plays at every stage (Balbo is always Evil; the 2:102 set never plays). Followed by Alba 2:97 and Rosea 2:98, then Reiran 2:99 and Gaura 2:100 at stage 1, or Artemisia 2:101 at stages 2-3.",
+  "evidence": "talk_balbo state 0x1e (0x800c8ff8-0x800c9058): all members unmet and oneshot bit 13 -> block 0/1/2 by stage; introductions blocks 0-2 start bar(270) say(96)."
+ },
+ {
+  "ref": "2:97",
+  "note": "Introduction (no class given) / Introductions",
+  "verdict": "right",
+  "actual": "Alba's part of the introductions (after Balbo's 2:96), every stage, when nobody in your party had been introduced. Bottom bar 'We asked them who they were.'",
+  "evidence": "Introductions blocks 0-2: say(97)."
+ },
+ {
+  "ref": "2:98",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Rosea's part of the introductions, every stage, when nobody in your party had been introduced. Bottom bar 'We asked them who they were.'",
+  "evidence": "Introductions blocks 0-2: say(98)."
+ },
+ {
+  "ref": "2:99",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Reiran's part of the introductions, stage 1 only (she's left by stage 2), when nobody in your party had been introduced. Bottom bar 'We asked them who they were.' Gaura's 2:100 follows.",
+  "evidence": "Introductions block 0: say(99)."
+ },
+ {
+  "ref": "2:100",
+  "note": "Introductions: first meeting",
+  "verdict": "right",
+  "actual": "Gaura's part of the introductions, the last line, stage 1 only, when nobody in your party had been introduced (not necessarily the first meeting; it's whichever meeting you first press Talk). Bottom bar 'We asked them who they were.'",
+  "evidence": "Introductions block 0: say(100), end."
+ },
+ {
+  "ref": "2:101",
+  "note": "Introductions",
+  "verdict": "right",
+  "actual": "Artemisia's part of the introductions at stages 2-3 (she replaces Reiran and Gaura), the last line, when nobody in your party had been introduced. Bottom bar 'We asked them who they were.'",
+  "evidence": "Introductions blocks 1-2: say(101)."
+ },
+ {
+  "ref": "2:102",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Never plays (original-game bug). This set (2:102-107) is for Balbo while Good, and Balbo never turns Good (see 2:92): every introduction uses the 2:96 set.",
+  "evidence": "talk_balbo state 0x1e: blocks 3-5 only when oneshot bit 13 is clear and bit 12 set (0x800c905c-0x800c90a8); bit 13 is never cleared."
+ },
+ {
+  "ref": "2:103",
+  "note": "Introduction (with his class) / Introductions",
+  "verdict": "incomplete",
+  "actual": "Never plays: part of the 'Balbo is Good' introductions (blocks 3-5), and Balbo never turns Good (see 2:92). Alba's 2:97 plays instead.",
+  "evidence": "Introductions blocks 3-5: say(103); see 2:102."
+ },
+ {
+  "ref": "2:105",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Never plays: part of the 'Balbo is Good' introductions (block 3, stage 1), and Balbo never turns Good (see 2:92). Reiran's 2:99 plays instead.",
+  "evidence": "Introductions block 3: say(105); see 2:102."
+ },
+ {
+  "ref": "2:106",
+  "note": "Introductions: with class",
+  "verdict": "incomplete",
+  "actual": "Never plays: part of the 'Balbo is Good' introductions (block 3, stage 1); Balbo never turns Good (see 2:92). Gaura's 2:100 plays instead. (The same words do play as his re-introduction, 2:112.)",
+  "evidence": "Introductions block 3: say(106); see 2:102."
+ },
+ {
+  "ref": "2:107",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Never plays: part of the 'Balbo is Good' introductions (blocks 4-5, stages 2-3); Balbo never turns Good (see 2:92). Artemisia's 2:101 plays instead.",
+  "evidence": "Introductions blocks 4-5: say(107); see 2:102."
+ },
+ {
+  "ref": "2:108",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "The re-introduction, not the first one: Talk, when some but not all of your party have been introduced to Balbo (a newcomer has joined). Balbo first; then Alba 2:109, Rosea 2:110, and Reiran 2:111 and Gaura 2:112 (stage 1) or Artemisia 2:113 (stages 2-3). Bottom bar 'We asked them who they were.' Plays the same whatever Balbo's alignment.",
+  "evidence": "talk_balbo state 0x1e: 0 < unmet count < party count -> blocks 6/7/8 by stage (0x800c90ac-0x800c90f0)."
+ },
+ {
+  "ref": "2:109",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Alba's part of the re-introduction: Talk when some but not all of your party know Balbo. Every stage. Bottom bar 'We asked them who they were.'",
+  "evidence": "Introductions blocks 6-8: say(109)."
+ },
+ {
+  "ref": "2:110",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Rosea's part of the re-introduction: Talk when some but not all of your party know Balbo. Every stage. Bottom bar 'We asked them who they were.'",
+  "evidence": "Introductions blocks 6-8: say(110)."
+ },
+ {
+  "ref": "2:111",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Reiran's part of the re-introduction, stage 1: Talk when some but not all of your party know Balbo. Bottom bar 'We asked them who they were.'",
+  "evidence": "Introductions block 6: say(111)."
+ },
+ {
+  "ref": "2:112",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Gaura's part of the re-introduction, the last line, stage 1: Talk when some but not all of your party know Balbo. Bottom bar 'We asked them who they were.'",
+  "evidence": "Introductions block 6: say(112)."
+ },
+ {
+  "ref": "2:113",
+  "note": "Introductions",
+  "verdict": "incomplete",
+  "actual": "Artemisia's part of the re-introduction, the last line, stages 2-3: Talk when some but not all of your party know Balbo. Bottom bar 'We asked them who they were.'",
+  "evidence": "Introductions blocks 7-8: say(113)."
+ },
+ {
+  "ref": "2:114",
+  "note": "Healing: his offer (for contrast; no change proposed) / Healing",
+  "verdict": "right",
+  "actual": "Balbo's heal offer. It comes up on a Talk press once everyone has been introduced, when someone in your party has a status ailment or HP at a fifth of max or less (50% for services, then 50% for the offer, then Balbo or Rosea at 50/50). Bottom bar 'We asked them for healing.', then you pick a member.",
+  "evidence": "talk_balbo state 0x1e: rand_upto(1), hurt member, rand_upto(1), rand_upto(1) -> talk_block 0 or 12, state 0x2d; healing block 0 = bar(267) say(114)."
+ },
+ {
+  "ref": "2:115",
+  "note": "Healing: nobody needs it (for contrast; no change proposed) / Healing",
+  "verdict": "incomplete",
+  "actual": "After Balbo's offer, when the member you pick is at full HP with no ailment (or only one he doesn't look at, like sleep or fear, with full HP). It doesn't end the offer: you're asked to pick again.",
+  "evidence": "talk_balbo state 0x32: hp == max_hp and status 0 -> block 1, or fallthrough -> block 1; state 0x37 returns to 0x32 after block 1."
+ },
+ {
+  "ref": "2:116",
+  "note": "Healing",
+  "verdict": "incomplete",
+  "actual": "Balbo can't treat what the picked member has, by his stage: stage 1 any of poison, paralysis, stone, dead or ashes; stage 2 poison, stone, dead or ashes; stage 3 stone, dead or ashes. You're then asked to pick again. (It comes after the 20% 'out of spells' roll, 2:119.)",
+  "evidence": "talk_balbo state 0x32: stage bits 0x10/0x20/0x40 with status & 0x1e4 / 0x1c4 / 0x1c0 -> blocks 3/4/5, all say(116); 0x37 returns to the picker after 3-5."
+ },
+ {
+  "ref": "2:117",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Balbo cures paralysis with Dialko, stages 2-3 (at stage 1 paralysis gets 2:116). Ends the healing.",
+  "evidence": "talk_balbo state 0x32: (npc_stage & 0x60) and status & 0x20 -> block 6 = say(117) cure(1)."
+ },
+ {
+  "ref": "2:118",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Balbo cures poison with Latumofis, stage 3 only (at stages 1-2 poison gets 2:116).",
+  "evidence": "talk_balbo state 0x32: stage 3 and status & 4 -> block 7 = say(118) cure(3)."
+ },
+ {
+  "ref": "2:119",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Balbo's 20% 'out of spells' after you pick a member who needs something; rolled before he looks at what's wrong. Ends the healing.",
+  "evidence": "talk_balbo state 0x32: rand_upto(99) < 20 -> block 2."
+ },
+ {
+  "ref": "2:120",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Balbo's HP heal at stage 1: Dios (+2d4).",
+  "evidence": "talk_balbo state 0x32: stage 1, hp < max_hp -> block 8 = say(120) cure(0)."
+ },
+ {
+  "ref": "2:121",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Balbo's HP heal at stage 2: Dial (+2d8).",
+  "evidence": "talk_balbo state 0x32: stage 2, hp < max_hp -> block 9 = say(121) cure(2)."
+ },
+ {
+  "ref": "2:122",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Balbo's HP heal at stage 3. He calls it 'Madial'; the cure cast is Dialma (+3d8).",
+  "evidence": "talk_balbo state 0x32: stage 3, hp < max_hp -> block 10 = say(122) cure(4)."
+ },
+ {
+  "ref": "2:123",
+  "note": "Healing: you turn his offer down / Healing",
+  "verdict": "right",
+  "actual": "You cancel the member picker after Balbo's offer. Ends the healing.",
+  "evidence": "talk_balbo state 0x32: DAT_80079566 == 3 with block 0 -> block 11."
+ },
+ {
+  "ref": "2:124",
+  "note": "Healing: Rosea's offer (for context; no change proposed) / Healing",
+  "verdict": "right",
+  "actual": "Rosea's heal offer, same conditions as Balbo's (2:114), picked 50/50 with his. Bottom bar 'We asked them for healing.'",
+  "evidence": "Healing block 12 = bar(267) load(6) show(6) say(124)."
+ },
+ {
+  "ref": "2:125",
+  "note": "Healing",
+  "verdict": "incomplete",
+  "actual": "After Rosea's offer, when the picked member is at full HP with no ailment; you're asked to pick again. Original-game slip: at stages 1-2 she has no check for stone, so a stoned member at full HP also gets 'They look perfectly healthy' (and a stoned member who's lost HP gets an HP heal and stays stoned). Members with only minor ailments (sleep, fear) and full HP get this too.",
+  "evidence": "talk_balbo state 0x32, Rosea branch: hp == max and status 0 -> block 13; stages 1-2 test only 0x180, 0x20, 4; fallthrough with full HP -> block 13."
+ },
+ {
+  "ref": "2:127",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Rosea cures paralysis with Dialko, stages 1-2. Certain (her 20% roll comes after the ailment checks).",
+  "evidence": "talk_balbo state 0x32: (npc_stage & 0x30) and status & 0x20 -> block 15."
+ },
+ {
+  "ref": "2:128",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Rosea cures poison with Latumofis, stages 1-2 (a member both paralyzed and poisoned gets only the paralysis cure).",
+  "evidence": "talk_balbo state 0x32: (npc_stage & 0x30), status & 4 (after the 0x20 test) -> block 16."
+ },
+ {
+  "ref": "2:129",
+  "note": "Healing",
+  "verdict": "right",
+  "actual": "Rosea at stage 3, for a member who is poisoned, paralyzed or stoned: Madi.",
+  "evidence": "talk_balbo state 0x32: stage 3, status & 0x64 -> block 17 = say(129) cure(5)."
+ }
+]

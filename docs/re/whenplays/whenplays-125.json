@@ -10,7 +10,7 @@
   "ref": "1:15",
   "note": "First-meeting greetings, unnamed",
   "verdict": "incomplete",
-  "actual": "Plays at Guy's stage 3 (after Lilia has joined his party), on a meeting where your party hasn't been introduced to Guy's party and nobody has met Lilia: Guy greets (1:2, or 1:6 if your alignment doesn't suit them), then Lilia's portrait comes up and says this. The name box reads \"Artemisia\" because the Japanese line is a copy of Artemisia's (2:10, 3:40), but the face shown is Lilia's, and Artemisia is never in Guy's party. So the player sees Lilia's face with Artemisia's name on a plain \"Hello.\" (an original-game slip; docs/npc-map.md's guess that it's unused is wrong).",
+  "actual": "Plays at Guy's stage 3 (after Lilia has joined his party), on a meeting where your party hasn't been introduced to Guy's party and nobody has met Lilia: Guy greets (1:2, or 1:6 if your alignment doesn't suit them), then Lilia's portrait comes up and says this. The name box reads \"Artemisia\" because the Japanese line is a copy of Artemisia's (2:10, 3:40), but the face shown is Lilia's, and Artemisia is never in Guy's party. So the player sees Lilia's face with Artemisia's name on a plain \"Hello.\" (an original-game slip; docs/npc-map.md's guess that it's unused is wrong). Also (second pass): at stage 3 it plays for introduced parties with an Evil member, after Guy's silent 1:19, when your party knows Lilia.",
   "evidence": "greet_guy 0x800b9ed0: stage 3, met-Lilia bit clear -> load portrait 0xc (Lilia), block 12 (compatible) / 20 (not); blocks: show 12 | say 15"
  },
  {
@@ -24,7 +24,7 @@
   "ref": "1:55",
   "note": "Greetings that react to your party",
   "verdict": "incomplete",
-  "actual": "Alstron's ordinary greeting (one of 1:53-55 at random), used when none of his remarks about your party applies. It plays when your party has been introduced to Guy's party and suits their alignment, and Alstron is the random speaker after Guy. Everyone present must already know Alstron, and there must be no tavern recruit, no joke-named member, no rich member under level 10, no girl aged 10-19, no 10-19-year-old who knows every spell, and not a party entirely aged 20-39 (each of those gets its own line, 1:56-64).",
+  "actual": "Never plays in practice. Alstron's ordinary greetings 1:53-55 sit behind his 'the shop has everything' check, which reads one fixed stock byte for an item that always has unlimited stock, so his default becomes 1:61 instead (second pass, 2026-11-28, whenplays-r-1a.json 1:61).",
   "evidence": "Guy variant 0x800bdc08: fallback branch, talk_str_a = 0x35 + rand_upto(2)"
  },
  {
