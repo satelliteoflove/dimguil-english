@@ -1,7 +1,11 @@
 #!/bin/sh
-# Install a built disc as the suite's disc under test and run a full suite round on it.
+# Install a built disc as the suite's disc under test and run a suite round on it.
 #
 #   scripts/suite_round.sh BUILD_DIR LABEL "NOTE" [regress.py options...]
+#
+# The tier is the one the disc needs (scripts/harness/tiers.py need: quick when only the
+# NPC talk code or text changed since the last full pass, else full), unless the options
+# give --tier. Before a release, give --tier full.
 #
 # BUILD_DIR is a build's rips/iso (dimguil-en.bin, dimguil-en.cue and the dimguil/ file
 # tree). LABEL names the build in BUILD.txt and in the archive folder later, usually the
@@ -38,5 +42,10 @@ fi
 # t5bad's event box cases write strings at their offsets in the disc's own EVENTMES
 mkdir -p "$D/dimguil/DATA06" && cp "$BUILD/dimguil/DATA06/EVENTMES.BIN" "$D/dimguil/DATA06/EVENTMES.BIN"
 [ "$(md5sum "$D/dimguil-en.bin" | cut -d' ' -f1)" = "$MD5" ] || { echo "install mismatch" >&2; exit 1; }
+case " $* " in
+  *" --tier "*) TIER= ;;
+  *) NEED=$(python3 scripts/harness/tiers.py need "$BUILD"); echo "tier: $NEED"
+     TIER="--tier ${NEED%% *}" ;;
+esac
 echo "disc $LABEL md5 $MD5 installed; starting round"
-exec python3 -u scripts/harness/regress.py --note "$NOTE" "$@"
+exec python3 -u scripts/harness/regress.py --note "$NOTE" $TIER "$@"

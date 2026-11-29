@@ -5,6 +5,8 @@ self-improving system", not stumbling through tests).
     python3 scripts/harness/regress.py              # run every case, log a round
     python3 scripts/harness/regress.py --trials 10  # T2 trials per macro (default 10)
     python3 scripts/harness/regress.py --only stuck # just the stuck-state cases
+    python3 scripts/harness/regress.py --tier quick # the quick tier (scripts/harness/tiers.py)
+    python3 scripts/harness/regress.py --pick-quick # choose quick.json's stuck cases
     python3 scripts/harness/regress.py --collect    # add stuck states not yet in cases
 
 The loop: a run gets stuck -> the stuck state is saved and added here as a case
@@ -25,7 +27,9 @@ Cases live in rips/harness/regress/cases.jsonl, one JSON object per line:
             disc under test's DsPacket words over MAIN and expect 'read' wants a normal
             read), 'friendly' (a battle state at or just before "A friendly monster
             appears": battle.fight must choose Leave, with no fight rounds, and end
-            back in the maze), or 'boot' (made each round, not saved: see below)
+            back in the maze), 'talk' (made each round, not saved: an NPC party's talk on
+            the disc's MCARD, scripts/harness/talkcase.py) or 'boot' (made each round,
+            not saved: see below)
 Every case that loads a state gets the disc under test's 14 DsPacket fix words
 (asm/bugfix_dspacket_race.asm) laid over its MAIN on each load (overlay_main): a state
 keeps the MAIN it was saved with, and the t3/t4 states predate the fix (0ef275c), so
@@ -69,6 +73,7 @@ OUTR = os.path.join(ROOT, 'rips/harness')
 REG = os.path.join(OUTR, 'regress')
 CASES = os.path.join(REG, 'cases.jsonl')
 ROUNDS = os.path.join(REG, 'rounds.jsonl')
+QUICK = os.path.join(REG, 'quick.json')     # the quick tier's stuck cases (--pick-quick)
 MAX_PROCS = 10
 BUDGET = 90000            # frames per stuck case (about 7 minutes of game time)
 
@@ -352,6 +357,43 @@ def run_stuck(case):
     return dict(result=r if r in (True, False) else str(r), frames=g.frame - f0)
 
 
+def run_talk(case):
+    from harness import talkcase
+    return talkcase.run(case)
+
+
+def pick_quick():
+    """quick.json: for each (chapter, goal kind) of stuck case, the one whose time in the
+    latest full round was the median, leaving out cases under 5 s (goals that end at once
+    and test nothing). The power-on party case is always in."""
+    from harness import tiers
+    last = next((r for r in reversed(tiers.rounds()) if tiers.passed(r) and tiers.tier_of(r) == 'full'), None)
+    if not last:
+        sys.exit('no passing full round')
+    res = os.path.join(REG, 'results-%s.jsonl' % last['date'].replace(':', ''))
+    wall = {}
+    for line in open(res):
+        r = json.loads(line)
+        wall[r['id']] = r['wall']
+    groups = {}
+    for c in load_cases():
+        if c['kind'] != 'stuck' or c['id'] not in wall:
+            continue
+        g = c['goal']
+        key = (c.get('chapter', 1), 'pillar' if g.startswith('pillar') else g.split('_')[0])
+        groups.setdefault(key, []).append(c['id'])
+    pick = []
+    for key, ids in sorted(groups.items()):
+        real = sorted((i for i in ids if wall[i] >= 5), key=lambda i: (wall[i], i))
+        if key[1] == 'party':
+            real = sorted(ids, key=lambda i: (wall[i], i))
+        if real:
+            pick.append(real[len(real) // 2])
+    json.dump(pick, open(QUICK, 'w'), indent=1)
+    print('quick.json: %d stuck cases, %d s of case time (from %s)'
+          % (len(pick), round(sum(wall[i] for i in pick)), res))
+
+
 def run_trial(case):
     from harness import trials
     from harness.game import Game
@@ -376,7 +418,8 @@ def run_case(case):
                 run_boot(case) if case['kind'] == 'boot' else \
                 run_pick(case) if case['kind'] == 'pick' else \
                 run_cdrace(case) if case['kind'] == 'cdrace' else \
-                run_friendly(case) if case['kind'] == 'friendly' else run_trial(case)
+                run_friendly(case) if case['kind'] == 'friendly' else \
+                run_talk(case) if case['kind'] == 'talk' else run_trial(case)
         rec.update(r)
         ok = r['result'] is True if case.get('expect') in ('proof', 'stall', 'read') else True
         if case.get('expect') == 'frozen':
@@ -477,29 +520,42 @@ def main():
 def _main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--trials', type=int, default=10, help='T2 trials per macro')
-    ap.add_argument('--only', choices=['stuck', 'trial', 'screen', 'boot', 'pick', 'cdrace', 'friendly'])
+    ap.add_argument('--only', choices=['stuck', 'trial', 'screen', 'boot', 'pick', 'cdrace', 'friendly',
+                                       'talk'])
+    ap.add_argument('--tier', choices=['full', 'quick'], default='full',
+                    help='quick: every game case, one stuck case per goal kind (quick.json), '
+                         'one trial per macro, the power-on party case, no cold boots. '
+                         'scripts/harness/tiers.py says which a disc needs')
+    ap.add_argument('--pick-quick', action='store_true',
+                    help="write quick.json from the latest full round's results")
     ap.add_argument('--boots', type=int, default=len(BOOTS), help='cold-boot chapter 1 cases')
     ap.add_argument('--procs', type=int, default=MAX_PROCS)
     ap.add_argument('--collect', action='store_true')
     ap.add_argument('--note', default='')
-    ap.add_argument('--quick', action='store_true',
-                    help='fast feedback, about a quarter of the time: every boot, pick, cdrace, '
-                         'friendly and screen case, 2 trials per macro, and every 8th stuck case. '
-                         "Recorded as partial; it can't count for a publish or a commit")
     a = ap.parse_args()
-    if a.quick:
-        a.trials = min(a.trials, 2)
+    if a.pick_quick:
+        return pick_quick()
+    quick = a.tier == 'quick'
+    full_trials = 1 if quick else 10
+    if quick:
+        a.trials = min(a.trials, 1)
     added = collect()
     if a.collect:
         print('added', added)
         return
     saved = load_cases()
     cases = []
-    if a.only in (None, 'boot'):
+    if a.only in (None, 'boot') and not quick:
         cases += boot_cases(a.boots)
     if a.only in (None, 'stuck'):
         stuck = sorted((c for c in saved if c['kind'] == 'stuck'), key=lambda c: c['id'])
-        cases += stuck[::8] if a.quick else stuck
+        if quick:
+            pick = set(json.load(open(QUICK)))
+            stuck = [c for c in stuck if c['id'] in pick]
+        cases += stuck
+    if a.only in (None, 'talk'):
+        from harness import talkcase
+        cases += talkcase.cases()
     if a.only in (None, 'screen'):
         cases += [c for c in saved if c['kind'] == 'screen']
     if a.only in (None, 'pick'):
@@ -517,7 +573,7 @@ def _main():
     procs = min(a.procs, MAX_PROCS)
     hash0 = code_hash()
     ROUND.update(hash0=hash0, note=a.note, planned=len(cases), t0=time.time(), disc=disc_build(),
-                 disc_md5=disc_md5())
+                 disc_md5=disc_md5(), tier=a.tier)
     t0 = time.time()
     recs = []
     ROUND['recs'] = recs
@@ -544,15 +600,17 @@ def _main():
         valid = False
         print('WARNING: the disc changed during this round (%s -> %s): invalid'
               % (ROUND.get('disc_md5'), md5_end), flush=True)
+    from harness import tiers
     rnd = dict(date=stamp, code=hash0, code_end=hash1, valid=valid, disc=ROUND.get('disc'),
                disc_md5=ROUND.get('disc_md5'), disc_md5_end=md5_end,
+               tier=a.tier, code_md5s=tiers.code_md5s(os.path.join(OUTR, 'disc', 'dimguil')),
                note=a.note, cases=len(recs),
-               partial=bool(a.only or a.quick or a.boots < len(BOOTS) or a.trials < 10),
+               partial=bool(a.only or a.boots < len(BOOTS) or a.trials < full_trials),
                passed=len(recs) - len(failed), failed=failed,
                by_kind={k: dict(n=sum(1 for r in recs if r['kind'] == k),
                                 ok=sum(1 for r in recs if r['kind'] == k and r['ok']))
                         for k in ('boot', 'stuck', 'trial', 'screen', 'pick', 'cdrace',
-                                  'friendly')},
+                                  'friendly', 'talk')},
                frames=sum(r.get('frames', 0) for r in recs), wall=round(time.time() - t0),
                stuck_causes=latest_stuck_causes())
     ROUND['written'] = True

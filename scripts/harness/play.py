@@ -22,6 +22,7 @@ HEAL_PICK = 0x32                     # the heal offer's "Whom shall I heal?" (C-
 PICK_COL, PICK_ROW = 0x800796cc, 0x800796cd   # its cursor: party slot = row x 3 + col (talk_cresson 0x800d65c8)
 RAISE_TALKS = 40                     # mode 'raise': Talk presses before giving up (~560 frames each)
 TALKS = [0]
+CHATS = 3                            # mode 'chat': Talk presses before Leave (the suite's talk cases)
 
 
 def raise_target(g):
@@ -42,6 +43,8 @@ def talk(g, mode='leave', limit=20000):
     nothing is printing, tap right; if the menu cursor moves, the icon row (Talk, Fight,
     Leave) is up. A circle there would pick Talk and start another chat (T3: a random
     meeting with Guy's party chatted for ever).
+
+    mode 'chat' (the suite's talk cases, regress.py): Talk CHATS times, then Leave.
 
     mode 'raise' (revision 9, agent 14): Talk instead of Leave while a member is dead or
     ashed, up to RAISE_TALKS times, and at a heal offer pick that member: an NPC's Kadorto
@@ -97,6 +100,9 @@ def talk(g, mode='leave', limit=20000):
                 want = opts.index(2) if 2 in opts else len(opts) - 1
                 if mode == 'raise' and 0 in opts and TALKS[0] < RAISE_TALKS and raise_target(g) is not None:
                     want = opts.index(0)
+                    TALKS[0] += 1
+                if mode == 'chat' and 0 in opts and TALKS[0] < CHATS:
+                    want = opts.index(0)      # Talk again: greeting, chat topics, offers
                     TALKS[0] += 1
                 if mode == 'fight' and 1 in opts:
                     # a meeting that has to be fought (chapter 8: the Jail Ogre comes as
