@@ -1093,3 +1093,15 @@ save, the game stopped on the town logo over six "Empty" boxes, every time.
   as his normal greeting does (Chris approved). Before/after shots:
   rips/re/work/namechecks/out/big/t01_sp2_0_* and out/big_fixed/t01_sp2_20_*.
 - Commits: 81feda1 (fix), 219496a (results), fcbe9cc (the mixed-party arm).
+
+## Re-closing four reopened-content fixes (2026-11-28)
+
+The "when it plays" check of the reviewed lines turned up trouble in fixes that went
+beyond letting one broken test work. The chat-specials fix kept reopened special topics
+90% of the time, so for Balbo's party each ordinary topic would come up about once in 120
+chats, and it still didn't reach Guy's gossip in normal play. Chris decided that fixes
+which change which lines players see, and how often, come out: chat specials (bugs.md
+1.8), Zaril's healing (2.2), Guy's and Fontana's re-introductions (2.3) and Fontana's chat
+block 8 (2.5). Fixes that only let one line play stay (Lychee's, Rosea's, Reiran's,
+Cresson's and Bergamot's checks). All 18 former patch sites match the original disc again
+(46077e9). The translations of the closed lines stay in the text files.

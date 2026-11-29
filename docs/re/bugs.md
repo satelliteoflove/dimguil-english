@@ -135,6 +135,8 @@ reader of its own, so nothing else changes. `asm/bugfix_decipher_flag.asm`, 3e36
 
 ### 1.8 Special chat topics with low block numbers are always rerolled
 
+**Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. (asm file removed in 46077e9.)
+
 Guy's, Balbo's and Fontana's Talk first sets `talk_block` to a random topic, then
 overwrites it with a special topic if the location, stage or a story flag calls for
 one, then keeps a special 90% of the time. A special is recognized by its number being
@@ -655,6 +657,8 @@ lines stay in the files, unused.
 
 ### 2.2 Zaril's healing
 
+**Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. (asm file removed in 46077e9.)
+
 5:35-42 are a whole healing table for Zaril (the offer, "nothing wrong", "can't", Dialko,
 Latumofis, Dialma, out of spells). His handler (MCARD 0x800d9b34) has no heal offer at
 all, and "We asked them for healing." (5:114) is unused too. [code]
@@ -724,6 +728,8 @@ the sale didn't. The paralysis, Dialma and dead cases were rerun on this build w
 same results as above (`r2_*`).
 
 ### 2.3 Guy and Fontana never re-introduce themselves
+
+**Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. (asm file removed in 46077e9.)
 
 Balbo's, Cresson's and Zaril's handlers play a short re-introduction when only some of
 your party have met them. Guy's and Fontana's replay the full introductions instead, so
@@ -842,6 +848,8 @@ RNG state varied until Cresson spoke the greeting. Four level-5 members. [emu]
 Contact sheet: `cr/sheet.png`.
 
 ### 2.5 Fontana's chat block 8 (NPC_MES3 197-200)
+
+**Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. (asm file removed in 46077e9.)
 
 Fontana's stage-1 specials are picked from a list of seven (6, 7, 9, 10, 15, 16, 19 at
 0x800d130c-0x800d1384). Block 8, Fontana and Cephala on Zaril's new party, isn't in
@@ -1293,10 +1301,10 @@ The second pass covered the 736 lines already reviewed (results in
 re-read by me or tried in the emulator; none is fixed, and each needs Chris's call.
 
 Patch-side (our own fixes), to check first:
-- **The chat-specials fix (1.8) may make ordinary chat rare.** Reopened special topics
+- (Moot: the chat-specials fix was re-closed, 46077e9.) **The chat-specials fix (1.8) may make ordinary chat rare.** Reopened special topics
   are kept 90% of the time, so at Balbo's stages 1-2 each ordinary topic would come up
   about 1 chat in 120 (whenplays-r-2b).
-- **The same fix doesn't reopen Guy's gossip about Fontana's and Balbo's parties
+- (Moot, re-closed.) **The same fix doesn't reopen Guy's gossip about Fontana's and Balbo's parties
   (1:195-206) in natural play**: it needs Guy's stage 1 and the Underground's winding
   drum wound in, but the drum is in the Underground and the first step there moves Guy
   to stage 2. The fix's test used RAM writes (whenplays-r-1b).
