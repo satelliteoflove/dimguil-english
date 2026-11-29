@@ -3,10 +3,10 @@ disc under test's MCARD code and talk text.
 
 RAM-write setup, as in the talk tests under rips/re/work: start in a real talk
 (rips/states/npc_talkmode.state), lay the disc's file tables and MCARD.BIN into RAM,
-switch the talk to the party's handler (talk_party 0-4: Guy, Balbo, Fontana, the
-scholars, Zaril) and restart it. 'met' marks every member as introduced to everyone (the
-greeting, chat topics and offers), 'stranger' as introduced to nobody (the
-introductions). The party then picks Talk CHATS times and Leaves (play.talk mode
+(keeping KEEP's runtime words), switch the talk to the party's handler (talk_party 0-4: Guy, Balbo, Fontana, the
+scholars, Zaril) and restart it. 'met' marks every member as introduced to everyone and as
+having seen the party before (the named greeting, chat topics and offers), 'stranger' as
+neither (the unnamed greeting and the introductions). The party then picks Talk CHATS times and Leaves (play.talk mode
 'chat'); the case passes if the talk ends back in a calm maze with lines shown. The
 stage flags are the state's own. Test setup only; nothing here is for public shots.
 """
@@ -25,6 +25,12 @@ PARTY_IDS = 0x8007e812
 REC = lambda r: 0x8007d708 + r * 0xd0
 TALK_PARTY = 0x80079797
 RNG = 0x80079558
+# MCARD words the game changes as it runs, kept from the state when the disc's MCARD is
+# laid over it: with 0x800ad640 reset to the file's value the talk menu's cursor never
+# moves (found by bisecting the bytes that differ, 2026-11-28)
+KEEP = [(0x800ad640, 4)]
+# talk_flags (+0xc9) bit for each party's selector, "seen before" (C-talk.md: flags 24-28)
+SEEN = {0: 0x01, 1: 0x02, 2: 0x04, 3: 0x08, 4: 0x10}
 
 
 def cases():
@@ -41,11 +47,15 @@ def setup(g, party, who, seed):
     w = g.e.write
     lo, hi = TABLES
     w(lo, exe[lo - 0x80010000 + 0x800: hi - 0x80010000 + 0x800])
+    keep = {a: g.e.read(a, n) for a, n in KEEP}
     w(MCARD, mc)
+    for a, v in keep.items():
+        w(a, v)
     members = [r for r in g.e.read(PARTY_IDS, 6) if r != 0xff]
     for r in members:
         a = REC(r)
-        w(a + 0xc9, bytes([g.u8(a + 0xc9) | 8]))                     # seen before
+        seen = SEEN[party]                                   # the party's seen-before flag
+        w(a + 0xc9, bytes([g.u8(a + 0xc9) | seen if who == 'met' else g.u8(a + 0xc9) & ~seen & 0xff]))
         if who == 'met':
             w(a + 0xc6, b'\xff\xff' + bytes([g.u8(a + 0xc8) | 0x0f]))   # met characters 0-19
         else:
