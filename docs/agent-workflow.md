@@ -26,12 +26,25 @@ briefs point here instead of repeating them.
 - **Only the suite runner writes `rips/harness/regress/`.** An agent with new cases
   writes them to `rips/harness/regress/pending/NAME.jsonl`; they're added between rounds.
   (A sandbox once appended cases to the live list mid-round.)
-- **Quick rounds** (`--quick`: every boot, pick, cdrace, friendly and screen case, 2
-  trials per macro, every 8th stuck case; about a quarter of the time) are for fast
-  feedback while working. They're recorded as `partial` and never count.
+- **Tiers** (Chris, 2026-11-28: the full round mostly retested the bot, not the change).
+  `scripts/harness/tiers.py need BUILD_DIR` compares a disc's code files (the executable,
+  its file tables left out, and the code overlays) with the last disc that passed a full
+  round. If only MCARD.BIN (the NPC talk code) or text changed, the **quick** tier will do:
+  every game case (screen, pick, cdrace, friendly, talk), one stuck case per goal kind
+  (`rips/harness/regress/quick.json`, from `regress.py --pick-quick`), one trial per
+  macro and the power-on party case, about 10 minutes. Anything else needs the **full**
+  tier: everything, with the four cold boots from power-on (about 40 minutes; the only
+  cases that run a change to MAIN), all stuck cases and 10 trials per macro. Every
+  release gets a full round too (`--tier full`). `suite_round.sh` picks the tier itself.
+- **Talk cases** (`scripts/harness/talkcase.py`, 10 cases): each of the five NPC
+  parties' talk, as strangers (introductions) and as old friends (greeting, three chat
+  topics, Leave), on the disc's own MCARD and text. They catch a talk that hangs, loops or
+  shows no lines, not a wrong line: a fix that changes which line plays still needs its
+  own targeted test.
 - **Publishing:** `scripts/publish_test.sh BUILD_DIR` copies a build to Chris's playtest
-  image only if a full, valid round passed every case on that md5. Any change to game
-  code gets that round first.
+  image only if a valid round of the tier it needs passed every case on that md5.
+- **The targeted test of the change itself** (an emulator script on the fixed code path)
+  is required whatever the tier; it's the part that checks the work.
 - **Save states keep old code.** A state keeps MAIN's code from the build it was made on,
   and the MAZE or MCARD code it last loaded until the next fight or town trip reloads
   it. To test a fix, make fresh states on the new disc (or start from power-on), and

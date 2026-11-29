@@ -5,9 +5,9 @@
 #
 # BUILD_DIR holds dimguil-en.bin and dimguil-en.cue (default rips/iso). The disc is
 # named by its bin md5, and it's published only if a valid round in
-# rips/harness/regress/rounds.jsonl passed every case on that md5 (the rule in
-# docs/agent-workflow.md: a build is published only after a full suite round on that
-# exact disc). --text-only skips that check, for a build whose only change is text
+# rips/harness/regress/rounds.jsonl passed every case on that md5, of the tier the disc
+# needs (scripts/harness/tiers.py: quick when only the NPC talk code or text changed
+# since the last full pass, else full; docs/agent-workflow.md). --text-only skips that check, for a build whose only change is text
 # that the fit checkers cover; say so when reporting.
 set -e
 cd "$(dirname "$0")/.."
@@ -24,21 +24,7 @@ BIN="$BUILD/dimguil-en.bin"
 [ -f "$BIN" ] || { echo "no $BIN" >&2; exit 1; }
 MD5=$(md5sum "$BIN" | cut -d' ' -f1)
 if [ -z "$SKIP" ]; then
-  python3 - "$MAIN/rips/harness/regress/rounds.jsonl" "$MD5" <<'EOF' || { echo "refused: no passing round on md5 $MD5" >&2; exit 1; }
-import json, sys
-path, md5 = sys.argv[1], sys.argv[2]
-for line in open(path):
-    try:
-        r = json.loads(line)
-    except ValueError:
-        continue
-    if (r.get('disc_md5') == md5 and r.get('valid') and not r.get('aborted')
-            and not r.get('partial')
-            and r.get('cases') and r.get('passed') == r.get('cases')):
-        print(f"round {r['date']}: {r['passed']} of {r['cases']} on {md5}")
-        sys.exit(0)
-sys.exit(1)
-EOF
+  python3 "$MAIN/scripts/harness/tiers.py" covered "$BUILD" || { echo "refused: no passing round of the tier this disc needs" >&2; exit 1; }
 fi
 DEST="$MAIN/../Wizardry - Dimguil (English WIP)"
 # Copy, then rename into place: a game already running from the old image (say, over an
