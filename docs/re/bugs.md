@@ -135,6 +135,8 @@ reader of its own, so nothing else changes. `asm/bugfix_decipher_flag.asm`, 3e36
 
 ### 1.8 Special chat topics with low block numbers are always rerolled
 
+**Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. (asm file removed in 46077e9.)
+
 Guy's, Balbo's and Fontana's Talk first sets `talk_block` to a random topic, then
 overwrites it with a special topic if the location, stage or a story flag calls for
 one, then keeps a special 90% of the time. A special is recognized by its number being
@@ -655,6 +657,8 @@ lines stay in the files, unused.
 
 ### 2.2 Zaril's healing
 
+**Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. (asm file removed in 46077e9.)
+
 5:35-42 are a whole healing table for Zaril (the offer, "nothing wrong", "can't", Dialko,
 Latumofis, Dialma, out of spells). His handler (MCARD 0x800d9b34) has no heal offer at
 all, and "We asked them for healing." (5:114) is unused too. [code]
@@ -724,6 +728,8 @@ the sale didn't. The paralysis, Dialma and dead cases were rerun on this build w
 same results as above (`r2_*`).
 
 ### 2.3 Guy and Fontana never re-introduce themselves
+
+**Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. (asm file removed in 46077e9.)
 
 Balbo's, Cresson's and Zaril's handlers play a short re-introduction when only some of
 your party have met them. Guy's and Fontana's replay the full introductions instead, so
@@ -842,6 +848,8 @@ RNG state varied until Cresson spoke the greeting. Four level-5 members. [emu]
 Contact sheet: `cr/sheet.png`.
 
 ### 2.5 Fontana's chat block 8 (NPC_MES3 197-200)
+
+**Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. (asm file removed in 46077e9.)
 
 Fontana's stage-1 specials are picked from a list of seven (6, 7, 9, 10, 15, 16, 19 at
 0x800d130c-0x800d1384). Block 8, Fontana and Cephala on Zaril's new party, isn't in
@@ -1242,6 +1250,34 @@ None is fixed; each needs Chris's call.
      publish_test.sh; log it in bugs.md, engine-notes and writeup-notes.
   4:12's English says "Marguda and Arabik"; it would change to Margda and Alavik, a
   translation edit for Chris to approve.
+
+  **Restored** (Chris, 2026-11-28: both checks, Margda and Alavik, any capitalization).
+  `asm/bugfix_name_checks.asm`: each loop's list load is now a `jal name_fold` with the
+  load, unsigned, in its delay slot; name_fold (7 words at 0x800a82a8, the rest of
+  Cresson's chat array after 2.4's code) turns a lowercase letter into its capital. The
+  lists hold MARGDA and ALAVIK; Alavik's loop compares 8 bytes, not 7. 4:12's English
+  names them Margda and Alavik. [code]
+
+  Emulator (`rips/re/work/namechecks/namecheck_test.py`, output in `out/`; the scholars'
+  greeting from npc_talkmode.state by RAM writes, as in 2.4's test; 12 trials a case,
+  Bergamot 6 of them, Cresson 4): Margda + alavik and MARGDA + ALAVIK with the Decipher
+  table started got 4:12 on 6 of 6; Margda alone, or Margd + Alaviks, got his usual 4:134;
+  Margda + Alavik with the table untouched got 4:11, as the code orders it. Dimguil and
+  dimguil got Cresson's 4:14 on 4 of 4; Dimguils and a party with no such name got 4:20.
+  DIMGUIL with max HP 10,000, everyone level 100 and the table finished (40 trials,
+  Cresson 14): 4:14, 4:15, 4:16 and 4:21 (4 times). [emu]
+
+  **Found by the test, then fixed:** in that last case Cresson four times showed 4:0
+  ("Robed elf: Oh? More visitors?") under his own portrait. The DIMGUIL branch's fourth
+  pick is the boys/girls choice from 2.4 without its mixed-party arm: s0 clear gives 4:18,
+  s1 clear 4:19, and with both set (a mixed party, since 2.4's fix) it jumps to the end
+  at 0x800d8ef8 (`bnez v0, 0x800d9014`) without storing talk_str_a, so whatever was there
+  plays. Before 2.4 the branch always gave 4:18, and before this fix nothing reached it.
+  The one-word fix is to retarget that branch to 0x800d8fa4, the main chain's s1 test,
+  which then goes on to 4:20 "my good fellows" for a mixed party. **Fixed** (Chris,
+  2026-11-28; fcbe9cc, in bugfix_name_checks.asm). Same 40 trials on the fixed build:
+  Cresson 4:14, 4:15, 4:16, 4:20 (4 times, where 4:0 had been) and 4:21; no stale line.
+  Margda + alavik and Dimguil re-run: unchanged (4:12 6 of 6, 4:14 4 of 4). [emu]
 - **Cresson's "frightening person" topic (4:111-113) can't come up**: it needs the
   WAREHOUSE word typed in Area X (story_flags bit 6), but the test runs only for parties
   that haven't entered Area X yet (0x800d788c-0x800d78ec).
@@ -1265,10 +1301,10 @@ The second pass covered the 736 lines already reviewed (results in
 re-read by me or tried in the emulator; none is fixed, and each needs Chris's call.
 
 Patch-side (our own fixes), to check first:
-- **The chat-specials fix (1.8) may make ordinary chat rare.** Reopened special topics
+- (Moot: the chat-specials fix was re-closed, 46077e9.) **The chat-specials fix (1.8) may make ordinary chat rare.** Reopened special topics
   are kept 90% of the time, so at Balbo's stages 1-2 each ordinary topic would come up
   about 1 chat in 120 (whenplays-r-2b).
-- **The same fix doesn't reopen Guy's gossip about Fontana's and Balbo's parties
+- (Moot, re-closed.) **The same fix doesn't reopen Guy's gossip about Fontana's and Balbo's parties
   (1:195-206) in natural play**: it needs Guy's stage 1 and the Underground's winding
   drum wound in, but the drum is in the Underground and the first step there moves Guy
   to stage 2. The fix's test used RAM writes (whenplays-r-1b).

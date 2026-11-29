@@ -44,6 +44,7 @@ Each is original code, present on the Japanese disc. Commit hashes from `git log
    Fontana's stage-1 specials (3:181-196). Now: they come up, kept 90% of the time like the
    other specials. Emulator (Guy only): 0 before, 20/22 after.
    [bugs.md 1.8; asm/bugfix_chat_specials.asm; a9ed605]
+   **Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. [46077e9]
 9. **Failed raise from ashes at the Temple.** Before: the party table scrambled (in the
    test, a current member dropped out and a non-member took her place); a fallen party
    could end up listing nobody who's there, so its bodies couldn't be found (that part
@@ -105,11 +106,13 @@ Reopened by decision (each reached by new code modeled on the game's own):
    doesn't come up: 25% of presses when no sale is possible, 12.5% when one is. His sale
    keeps its original odds. One healer: Dialko, Latumofis, Dialma, 20% "out of spells".
    [bugs.md 2.2; decisions 2; asm/bugfix_zaril_heal.asm; 9135ef5, then 98b0c5e]
+   **Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. [46077e9]
 2. **Guy's and Fontana's re-introductions** (NPC_MES1 134-139, NPC_MES3 117-123). Before:
    with only some members having met the leader, Guy replayed the full introductions and
    Fontana introduced nobody. Now: the short "didn't we do this already?" version, as
    Balbo's party has; newcomers are marked as having met them.
    [bugs.md 2.3; decisions 3; asm/bugfix_reintroductions.asm; 7498b1c]
+   **Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. [46077e9]
 3. **Cresson's "girls" and "my good fellows"** (NPC_MES4 19, 20). Before: every party was
    "boys". Now: no women "boys", only women "girls", mixed "my good fellows".
    [bugs.md 2.4; decisions 4; asm/bugfix_cresson_greeting.asm; 7166f5d]
@@ -117,6 +120,7 @@ Reopened by decision (each reached by new code modeled on the game's own):
    at Fontana's stage 3 (after the split) only; each other stage-3 topic goes from 12.5% to
    11.1%. Stages 1 and 2 unchanged. [bugs.md 2.5; decisions 5;
    asm/bugfix_fontana_chat8.asm; 7c99607]
+   **Re-closed 2026-11-28** (Chris): it changed which lines players see and how often, in a game where meetings with the other parties aren't that common. The patch file was removed; the original behavior is back. [46077e9]
 5. **Reiran's cut-off line** (NPC_MES2 200). In the original an end-of-string code after
    her first sentence hid the rest; both pages now show. Text-file change, no code.
    [tn "Reiran's cut-off line"; c5dee12]
