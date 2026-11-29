@@ -15,7 +15,7 @@
 ; what the developers meant it for isn't recoverable from the code (bugs.md 2.4).
 ;
 ; Hook: the loop's level load (0x800d8dbc); the code sits in the never-run end of
-; Cresson's chat array, after bugfix_reintroductions.asm. docs/re/bugs.md 2.4.
+; Cresson's chat array (bugs.md 2.3). docs/re/bugs.md 2.4.
 .psx
 .open "dirty/dimguil/MCARD.BIN", 0x800a1000
 
